@@ -231,6 +231,29 @@ html[data-theme="dark"] .tag.dday{background:#3B1414;color:#FCA5A5}
 html[data-theme="dark"] .tag.info{background:#152547;color:#9CC0FF}
 .tag.warn{background:var(--amber-bg);color:var(--amber)}
 .tag.calm{background:var(--teal-bg);color:var(--teal)}
+/* ── 관련주 · 업종 정리 ─────────────────── */
+.e-rel{margin-top:10px;background:var(--paper);border:1px solid var(--line-soft);border-radius:10px;padding:9px 11px 10px}
+.e-rel-g{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px;font-size:11.5px;line-height:1.45;color:var(--ink-2)}
+.e-rel-g + .e-rel-g{margin-top:5px}
+.e-rel-l{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:-.01em;color:var(--accent);background:rgba(29,78,216,.09);border-radius:4px;padding:1px 5px;white-space:nowrap}
+html[data-theme="dark"] .e-rel-l{background:rgba(127,168,255,.16)}
+.e-rel-l.caut{color:var(--amber);background:var(--amber-bg)}
+html[data-theme="dark"] .e-rel-l.caut{color:#FCD34D;background:#3A2A08}
+.e-rel-v{min-width:0;flex:1 1 200px}
+.e-rel-v b{font-weight:700;color:var(--ink)}
+.e-rel-list{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding:0}
+.e-rel-list li{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 5px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-size:11.5px;line-height:1.3}
+.e-rel-list .nm{font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.e-rel-list .px{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);letter-spacing:-.03em}
+.e-rel-list .sp{font-size:10.5px;color:var(--muted)}
+.e-rel-list .sp.up{color:var(--up);font-weight:700}
+.e-rel-list .sp.caut{color:var(--amber);font-weight:700}
+html[data-theme="dark"] .e-rel-list .sp.caut{color:#FCD34D}
+/* 속보 구분선 */
+.e-split{display:flex;align-items:center;gap:8px;padding:10px 20px;background:var(--paper);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+.e-split::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--up);box-shadow:0 0 0 3px rgba(220,38,38,.14);flex:0 0 auto}
+.e-split span{flex:1 1 auto;min-width:0}
+.e-split em{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0;white-space:nowrap}
 
 /* themes */
 .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -365,6 +388,9 @@ footer{margin-top:40px;background:var(--navy);color:#B7C6DB;padding:32px 0 28px}
   .sec-title h2{font-size:16.5px}
   .sec-title .hint{display:none}
   .event{padding:13px 15px;gap:11px}
+  .e-rel{padding:8px 9px 9px}
+  .e-split{padding:9px 15px;font-size:11px}
+  .e-rel-list li{padding:3px 7px}
   .theme{padding:16px}
   .pick-top{padding:15px 16px 14px}
   .p-metric{padding:10px 16px}
@@ -650,9 +676,10 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
         <h1>오늘의 테마와 수급을 <em>한 장</em>으로</h1>
         <p>장전에 잡은 빅이벤트, 장중에 점수가 바뀐 테마, 수급으로 걸러낸 집중 종목을 같은 화면에 정리합니다.</p>
         <div class="hero-meta">
-          <span class="chip"><span class="dot"></span>2026.12.15 07:30 기준</span>
+          <span class="chip"><span class="dot"></span>2026.12.15 08:30 기준</span>
           <span class="chip">화요일 개장 전</span>
           <span class="chip">테마 4종 · 신규 후보 3건</span>
+          <span class="chip">속보·공시 3건 추가</span>
           <span class="chip">주별 테마 15거래일 · 12월 일정 32건</span>
         </div>
       </div>
@@ -712,7 +739,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       <button class="tab" role="tab" aria-selected="false" data-filter="theory">이론·쇼츠</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="contact">문의·구독</button>
     </div>
-    <div class="controls-note"><b>2026.12.15 07:30</b> 스냅샷 · 개장 전 갱신</div>
+    <div class="controls-note"><b>2026.12.15 08:30</b> 스냅샷 · 개장 전 갱신</div>
   </div>
 
   <main>
@@ -723,7 +750,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
           <div class="sec-title">
             <span class="sec-num">01</span>
             <h2>오늘의 빅이벤트 · 주요 이슈</h2>
-            <span class="hint">4건 · 개장 전 기준</span>
+            <span class="hint">7건 · 08:30 기준 · 관련주 포함</span>
           </div>
         </div>
         <div class="card events">
@@ -733,6 +760,18 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
               <div class="e-title">OpenAI ‘Skydive’ · 구글 ‘Gemini Agent’ 한국 동시 출시</div>
               <p class="e-desc">말로 지시하면 마우스·키보드를 10배 빠르게 대신 조작하는 OpenAI ‘Skydive’와, Gmail·캘린더·결제까지 처리하는 구글 ‘Gemini Agent’가 미국·캐나다·호주와 함께 아시아에서 유일하게 한국에 무료로 풀렸습니다. 솔트룩스(애프터마켓 +6.46%)·코난테크놀로지·마음AI 같은 에이전트주와 네이버·카카오 대응이 부각될 수 있지만, 국내 상장사 수주 공시는 아직 없습니다.</p>
               <div class="e-tags"><span class="tag dday">신규 테마</span><span class="tag info">AI 에이전트</span><span class="tag info">빅테크</span></div>
+              <div class="e-rel">
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">AI 에이전트 · 업무자동화 SW · 인터넷 플랫폼</span></div>
+                <ul class="e-rel-list">
+                  <li><span class="nm">솔트룩스</span><span class="px">19,320원</span><span class="sp">기관 +8.7만주</span><span class="sp up">애프터 +6.46%</span></li>
+                  <li><span class="nm">코난테크놀로지</span><span class="px">16,770원</span><span class="sp">기관 +5.9만주</span></li>
+                  <li><span class="nm">한글과컴퓨터</span><span class="px">19,590원</span><span class="sp">외인 +56.7만주</span></li>
+                  <li><span class="nm">마음AI</span><span class="px">10,080원</span></li>
+                  <li><span class="nm">폴라리스오피스</span><span class="px">3,155원</span></li>
+                  <li><span class="nm">카카오</span><span class="px">31,900원</span><span class="sp">외인 +38.7만주</span></li>
+                  <li><span class="nm">NAVER</span><span class="px">159,200원</span></li>
+                </ul>
+              </div>
             </div>
           </article>
           <article class="event">
@@ -741,6 +780,17 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
               <div class="e-title">미 BIS 양자·반도체 4개 기술 수출통제 오늘 발효 &amp; 배터리 232조 조사 12/16 게재</div>
               <p class="e-desc">헬륨 냉동기·극저온 ECAD·초안정 공진기·후면 전력공급(BSPD)이 전 세계 수출허가 대상이 됩니다. 16일 연방관보에는 양극·음극·셀·ESS(BESS)를 망라한 배터리 232조 안보 조사 의견수렴이 게재될 예정입니다. 양자·극저온(케이씨에스·한국첨단소재)과 미국 생산 비중이 큰 배터리 3사가 연결되지만, 관세 부과는 아직 미정입니다.</p>
               <div class="e-tags"><span class="tag dday">D-Day</span><span class="tag info">수출통제</span><span class="tag info">배터리·ESS</span></div>
+              <div class="e-rel">
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">양자암호(PQC) · 반도체(BSPD) · 2차전지/ESS 미국 현지생산</span></div>
+                <ul class="e-rel-list">
+                  <li><span class="nm">엑스게이트</span><span class="px">31,600원</span><span class="sp">외인 +39.8만주</span></li>
+                  <li><span class="nm">우리로</span><span class="px">6,570원</span><span class="sp">외인+기관 동반</span></li>
+                  <li><span class="nm">케이씨에스</span><span class="px">13,790원</span></li>
+                  <li><span class="nm">한국첨단소재</span><span class="px">2,435원</span></li>
+                  <li><span class="nm">LG에너지솔루션</span><span class="px">343,000원</span><span class="sp">외인+기관 동반</span></li>
+                  <li><span class="nm">삼성SDI</span><span class="px">483,000원</span><span class="sp">외인 +43.4만주</span></li>
+                </ul>
+              </div>
             </div>
           </article>
           <article class="event">
@@ -749,6 +799,15 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
               <div class="e-title">아스트라제네카, 리듬파마 105억 달러 인수 임박 → LG화학 3,755억 결정권</div>
               <p class="e-desc">주당 130달러·총 105억 달러(약 13.4조 원)로 이번 주 발표될 수 있다는 WSJ 보도입니다. 희귀비만 신약(LB54640) 파트너인 LG화학이 잔여 선급금 3,755억 원을 현금으로 받을지 로열티 상향으로 돌릴지 선택할 자리에 섰습니다. 다만 본계약 서명 전 협상 단계입니다.</p>
               <div class="e-tags"><span class="tag info">M&amp;A</span><span class="tag info">바이오</span><span class="tag warn">본계약 전</span></div>
+              <div class="e-rel">
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">비만·희귀질환 신약 · 제약/바이오</span></div>
+                <ul class="e-rel-list">
+                  <li><span class="nm">LG화학</span><span class="px">260,000원</span><span class="sp">기관 +17만주</span><span class="sp">직접 파트너 · 3,755억 결정권</span></li>
+                  <li><span class="nm">펩트론</span><span class="px">75,400원</span><span class="sp">외인 +23만주</span><span class="sp">비만치료제 동반</span></li>
+                  <li><span class="nm">디앤디파마텍</span><span class="px">35,650원</span><span class="sp">외인 +25.8만주</span><span class="sp">비만치료제 동반</span></li>
+                  <li><span class="nm">한미약품</span><span class="px">472,000원</span></li>
+                </ul>
+              </div>
             </div>
           </article>
           <article class="event">
@@ -757,6 +816,61 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
               <div class="e-title">로이터 — MS 취약점 악용 ‘AI 해킹’, 미 정부 80여 기관 침해</div>
               <p class="e-desc">AI가 공격 속도를 100배로 높여 오크리지 국립연구소·NASA·에너지부 등 80여 기관(잠재 300여 곳)을 뚫었다는 단독 보도입니다. 어제 국내 보안주가 상한가 4곳을 낸 재료라 새롭지는 않지만, 오늘 14:00 KISA 1,200억 사업설명회와 맞물려 보안 섹터 지속 여부를 가르는 촉매입니다.</p>
               <div class="e-tags"><span class="tag info">보안</span><span class="tag info">로이터</span><span class="tag calm">KISA 14:00</span></div>
+              <div class="e-rel">
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">사이버보안 · 제로트러스트 · 인증/클라우드 보안</span></div>
+                <ul class="e-rel-list">
+                  <li><span class="nm">안랩</span><span class="px">266,500원</span><span class="sp caut">투자경고 주의</span></li>
+                  <li><span class="nm">지니언스</span><span class="px">74,200원</span><span class="sp">기관 +14.4만주</span></li>
+                  <li><span class="nm">샌즈랩</span><span class="px">10,060원</span><span class="sp">외인+기관 동반</span></li>
+                  <li><span class="nm">한국전자인증</span><span class="px">6,150원</span><span class="sp">기관 +20.2만주</span></li>
+                  <li><span class="nm">휴네시온</span><span class="px">5,460원</span></li>
+                  <li><span class="nm">엔키화이트햇</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <div class="e-split"><span>08:30 개장 직전 추가 속보 · 공시</span><em>08:30 UPDATE</em></div>
+
+          <article class="event">
+            <div class="e-num">5</div>
+            <div class="e-body">
+              <div class="e-title">[속보] SK하이닉스, 일본 미야기현에 첫 반도체 후공정(패키징) 공장 추진</div>
+              <p class="e-desc">수천억 엔 규모 투자가 거론되는 일본 현지 후공정 공장 건입니다. 성사되면 국내 반도체 기업이 일본에 제조기지를 두는 첫 사례가 됩니다. 발표는 중장기 증설·공급망 재료인데, 오늘 프리마켓에서는 SK하이닉스가 1%대 약세로 출발해 수급이 어느 쪽으로 반응하는지가 먼저입니다. 확정 공시는 아직 없습니다.</p>
+              <div class="e-tags"><span class="tag dday">속보</span><span class="tag info">반도체·후공정</span><span class="tag warn">프리마켓 1%대 약세</span></div>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="e-num">6</div>
+            <div class="e-body">
+              <div class="e-title">[단독] 현대차, 광주에 ‘로보택시’ 거점 마련 — 자체 AI 레벨4 검증 시동</div>
+              <p class="e-desc">광주 빛그린산단에 로보택시 R&amp;D 거점을 등록하고 자체 AI로 레벨4 검증에 들어간다는 단독 보도입니다. 완성차와 소프트웨어 계열사, 라이다·센서 밸류체인이 한 줄로 묶이는 재료라 장중 거래대금 유입 여부를 봅니다.</p>
+              <div class="e-tags"><span class="tag dday">단독</span><span class="tag info">로보택시</span><span class="tag calm">광주 빛그린</span></div>
+              <div class="e-rel">
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">자율주행(레벨4) · 로보택시 · 라이다/센서</span></div>
+                <ul class="e-rel-list">
+                  <li><span class="nm">현대차</span><span class="sp">거점 등록 주체</span></li>
+                  <li><span class="nm">현대오토에버</span><span class="sp">자율주행 SW</span></li>
+                  <li><span class="nm">퓨런티어</span><span class="sp">라이다·센서</span></li>
+                  <li><span class="nm">라닉스</span><span class="sp">라이다·센서</span></li>
+                  <li><span class="nm">에스오에스랩</span><span class="sp">라이다·센서</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="event">
+            <div class="e-num">7</div>
+            <div class="e-body">
+              <div class="e-title">장전 주요 공시 · 애프터마켓 변동 (주의 포함)</div>
+              <p class="e-desc">건설 대형 수주와 전일 애프터마켓 급등, 상장폐지 의결이 한꺼번에 나왔습니다. 수주는 오늘 건설 업종 수급으로, 자사주 소각·VI 돌파는 단기 수급으로 확인할 재료입니다. 상장폐지 의결 종목은 보유 시 매매 정지와 정리 절차를 먼저 확인해야 합니다.</p>
+              <div class="e-tags"><span class="tag dday">공시</span><span class="tag info">수주·자사주</span><span class="tag warn">상폐 의결 주의</span></div>
+              <div class="e-rel">
+                <div class="e-rel-g"><span class="e-rel-l">건설 수주</span><span class="e-rel-v"><b>대우건설</b> 2조 4,350억 · <b>HDC현대산업개발</b> 9,375억</span></div>
+                <div class="e-rel-g"><span class="e-rel-l">애프터 급등</span><span class="e-rel-v"><b>대신증권</b> 552억 자사주 소각 (+10%대) · <b>DB하이텍</b> 8만 원선 돌파 VI</span></div>
+                <div class="e-rel-g"><span class="e-rel-l caut">주의</span><span class="e-rel-v">상장폐지 의결 — <b>모바일어플라이언스</b> · <b>아이톡시</b></span></div>
+              </div>
             </div>
           </article>
         </div>
@@ -1526,7 +1640,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
         <p class="f-desc">매일 장전·장중 핵심 테마, 빅이벤트, 수급 선별 종목을 한 화면에 정리하는 공개 리서치 보드입니다.</p>
       </div>
       <div class="f-right">
-        <b>2026.12.15 07:30 기준</b>
+        <b>2026.12.15 08:30 기준</b>
         개장 전 스냅샷 · 장중 갱신
       </div>
     </div>
