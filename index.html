@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>같은폼다른공 · 마켓 보드 | 2026.12.14 장중 브리핑</title>
+<meta name="description" content="매일 장전·장중 핵심 테마, 빅이벤트, 수급 선별 종목에 더해 투자이론·쇼츠 아카이브와 알림 구독까지 한 화면에 담은 공개 리서치 보드입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{
+  font-family:"Pretendard Local";
+  src:url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2-variations");
+  font-weight:45 920;font-display:swap;
+}
+@font-face{
+  font-family:"JetBrains Mono";
+  src:url("https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.2.5/files/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-weight:400;font-display:swap;
+}
+@font-face{
+  font-family:"JetBrains Mono";
+  src:url("https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.2.5/files/jetbrains-mono-latin-600-normal.woff2") format("woff2");
+  font-weight:600;font-display:swap;
+}
+:root{
+  --navy:#0B1E39;
+  --navy-2:#12294C;
+  --paper:#F4F6FA;
+  --card:#FFFFFF;
+  --line:#E2E7F0;
+  --line-soft:#EDF1F7;
+  --ink:#0F172A;
+  --ink-2:#33445C;
+  --muted:#64748B;
+  --up:#DC2626;
+  --down:#2563EB;
+  --accent:#1D4ED8;
+  --amber:#B45309;
+  --amber-bg:#FEF3C7;
+  --teal:#0F766E;
+  --teal-bg:#CCFBF1;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18);
+  --radius:14px;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;
+  --sans:"Pretendard Local","Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+html[data-theme="dark"]{
+  --navy:#060F1F;
+  --navy-2:#0B1B33;
+  --paper:#0B1220;
+  --card:#111C2E;
+  --line:#22304A;
+  --line-soft:#1A2740;
+  --ink:#E8EEF8;
+  --ink-2:#C2CEDF;
+  --muted:#8FA0B8;
+  --up:#FF6B6B;
+  --down:#6EA8FF;
+  --accent:#7FA8FF;
+  --amber:#FBBF24;
+  --amber-bg:#3A2A08;
+  --teal:#5EEAD4;
+  --teal-bg:#0B3A36;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:450;
+  font-size:15px;line-height:1.55;letter-spacing:-.01em;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  transition:background .2s ease,color .2s ease;
+}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.025em;font-weight:700}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+b,strong{font-weight:700}
+.mono{font-family:var(--mono);font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ── header ─────────────────────────────── */
+.top{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 320px at 12% -30%, rgba(29,78,216,.55), transparent 62%),
+    linear-gradient(160deg,#0B1E39 0%,#0E2547 52%,#0A1830 100%);
+  color:#EAF0FA;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.top::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+  background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(700px 240px at 78% 0%, #000 0%, transparent 78%);
+          mask-image:radial-gradient(700px 240px at 78% 0%, #000 0%, transparent 78%);
+}
+.nav{position:relative;z-index:2;display:flex;align-items:center;gap:18px;padding:18px 0 0}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{
+  width:36px;height:36px;border-radius:10px;flex:0 0 auto;
+  display:grid;place-items:center;
+  background:linear-gradient(150deg,#3B82F6,#1D4ED8 60%,#1E3A8A);
+  box-shadow:0 6px 16px -8px rgba(59,130,246,.9), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.mark svg{width:19px;height:19px;display:block}
+html[data-theme="dark"] .mark{background:linear-gradient(150deg,#2563EB,#1D4ED8 60%,#152C6B)}
+.brand-txt{min-width:0}
+.brand-name{
+  font-size:16.5px;font-weight:700;letter-spacing:-.02em;color:#fff;white-space:nowrap;
+}
+.brand-name span{color:#8FB4F5;font-weight:600}
+.brand-sub{font-size:12px;color:#9DB0CC;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.menu{display:flex;align-items:center;gap:2px}
+.menu a{
+  color:#B9C7DD;text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 11px;border-radius:8px;
+  transition:background .15s,color .15s;white-space:nowrap;
+}
+.menu a:hover{background:rgba(255,255,255,.08);color:#fff}
+.theme-btn{
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#DCE6F5;
+  font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:999px;
+  transition:background .15s,border-color .15s;
+}
+.theme-btn:hover{background:rgba(255,255,255,.16)}
+.theme-btn svg{width:14px;height:14px;display:block}
+.hero{position:relative;z-index:2;padding:26px 0 86px;display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero-left{min-width:0;flex:1 1 520px}
+.hero-mark{flex:0 0 auto;text-align:right;color:#fff;opacity:.085;user-select:none;padding-bottom:4px}
+.hero-mark b{display:block;font-family:var(--mono);font-size:96px;font-weight:600;line-height:.82;letter-spacing:-.07em}
+.hero-mark span{display:block;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.32em;margin-top:10px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:#A9C2E8;margin-bottom:12px;
+}
+.live{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 0 rgba(52,211,153,.75);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(24px,3.1vw,34px);font-weight:800;color:#fff;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:#93B8F7}
+.hero p{margin-top:11px;color:#AEC0D9;font-size:14.5px;max-width:640px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:#CFDCF0;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  padding:5px 10px;border-radius:8px;
+}
+.chip .dot{width:5px;height:5px;border-radius:50%;background:#7FA8FF}
+
+/* ── market bar ─────────────────────────── */
+.market{margin-top:-60px;position:relative;z-index:3}
+.market-card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;
+}
+.quote{padding:17px 20px 16px;border-right:1px solid var(--line-soft);position:relative;min-width:0}
+.quote:last-child{border-right:0}
+.quote-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.q-name{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-tag{font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap;flex:0 0 auto}
+.q-values{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.q-price{font-family:var(--mono);font-size:23px;font-weight:600;letter-spacing:-.045em;color:var(--ink);white-space:nowrap}
+.q-price small{font-size:12px;font-weight:400;color:var(--muted);margin-left:1px;letter-spacing:0}
+.q-chg{font-family:var(--mono);font-size:12.5px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.up{color:var(--up)}
+.down{color:var(--down)}
+.q-note{font-size:11px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── filter tabs ────────────────────────── */
+.controls{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin:26px 0 6px;
+}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:11px;box-shadow:var(--shadow)}
+.tab{
+  appearance:none;border:0;background:transparent;cursor:pointer;
+  font-family:inherit;font-size:13.5px;font-weight:600;color:var(--muted);
+  padding:8px 15px;border-radius:8px;transition:all .16s ease;white-space:nowrap;
+}
+.tab:hover{color:var(--ink);background:var(--line-soft)}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff;box-shadow:0 4px 12px -6px rgba(11,30,57,.7)}
+html[data-theme="dark"] .tab[aria-selected="true"]{background:var(--accent);color:#08111F}
+.controls-note{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.controls-note b{color:var(--ink-2);font-weight:700}
+
+/* ── sections ───────────────────────────── */
+main{padding:14px 0 10px}
+.sec{margin:34px 0 0;scroll-margin-top:20px}
+.sec[hidden]{display:none!important}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}
+.sec-title{display:flex;align-items:center;gap:10px;min-width:0}
+.sec-num{
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--accent);
+  background:rgba(29,78,216,.08);border:1px solid rgba(29,78,216,.18);
+  padding:2px 7px;border-radius:6px;letter-spacing:.04em;
+}
+html[data-theme="dark"] .sec-num{background:rgba(127,168,255,.12);border-color:rgba(127,168,255,.28)}
+.sec-title h2{font-size:18.5px;font-weight:750;color:var(--ink)}
+.sec-title .hint{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:2px}
+.sec-aside{font-size:12px;color:var(--muted);font-family:var(--mono);white-space:nowrap}
+
+/* events */
+.grid-2{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap}
+.col-main{flex:2 1 560px;min-width:0}
+.col-side{flex:1 1 320px;min-width:0;display:flex;flex-direction:column}
+.col-side .card{flex:1 1 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.events{padding:6px 0}
+.event{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:15px 20px;border-top:1px solid var(--line-soft)}
+.event:first-child{border-top:0}
+.e-num{
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:12.5px;font-weight:600;
+  background:linear-gradient(160deg,#EFF5FF,#E3ECFB);color:var(--accent);border:1px solid #D8E4F8;
+}
+html[data-theme="dark"] .e-num{background:#16233A;border-color:#25395C}
+.e-body{min-width:0}
+.e-title{font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.45}
+.e-desc{font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.55}
+.e-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:-.01em;white-space:nowrap}
+.tag.dday{background:#FDECEC;color:#B91C1C}
+html[data-theme="dark"] .tag.dday{background:#3B1414;color:#FCA5A5}
+.tag.info{background:#EEF3FB;color:#1D4ED8}
+html[data-theme="dark"] .tag.info{background:#152547;color:#9CC0FF}
+.tag.warn{background:var(--amber-bg);color:var(--amber)}
+.tag.calm{background:var(--teal-bg);color:var(--teal)}
+
+/* themes */
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 19px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.theme::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
+.theme[data-hot="1"]::before{background:linear-gradient(180deg,#DC2626,#F97316)}
+.theme[data-hot="0"]::before{background:linear-gradient(180deg,#94A3B8,#CBD5E1)}
+.theme-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.t-name{font-size:15.5px;font-weight:750;letter-spacing:-.025em;color:var(--ink);line-height:1.4}
+.t-score{display:flex;align-items:baseline;gap:2px;flex:0 0 auto;font-family:var(--mono)}
+.t-score b{font-size:22px;font-weight:600;letter-spacing:-.05em;color:var(--ink)}
+.t-score span{font-size:11.5px;color:var(--muted);font-weight:400}
+.meter{display:flex;gap:5px;margin:12px 0 0;max-width:190px}
+.meter i{height:6px;flex:1;border-radius:3px;background:var(--line);box-shadow:inset 0 0 0 1px rgba(15,23,42,.04)}
+.meter i.on{background:linear-gradient(90deg,#DC2626,#EF4444);box-shadow:none}
+.meter.mid i.on{background:linear-gradient(90deg,#D97706,#F59E0B)}
+.theme-flag{margin-top:11px;display:flex;gap:6px;flex-wrap:wrap}
+.t-desc{font-size:13px;color:var(--ink-2);margin-top:10px;line-height:1.6}
+.t-stocks{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:13px}
+.stock{font-size:11.5px;font-weight:600;color:var(--ink-2);background:var(--line-soft);border:1px solid var(--line);padding:3px 8px;border-radius:6px;white-space:nowrap}
+
+/* picks */
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.pick-top{padding:17px 19px 15px;border-bottom:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(29,78,216,.045),transparent 78%)}
+.p-row1{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.p-rank{font-family:var(--mono);font-size:10.5px;font-weight:600;color:#fff;background:var(--navy);padding:2px 6px;border-radius:5px;letter-spacing:.04em}
+html[data-theme="dark"] .p-rank{background:#1E3A8A}
+.p-kind{font-size:11.5px;font-weight:700;color:var(--accent);background:rgba(29,78,216,.08);border-radius:5px;padding:2px 7px}
+html[data-theme="dark"] .p-kind{background:rgba(127,168,255,.13);color:#9CC0FF}
+.p-score{margin-left:auto;display:flex;align-items:baseline;gap:2px;font-family:var(--mono)}
+.p-score b{font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.04em}
+.p-score span{font-size:10.5px;color:var(--muted)}
+.p-name{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.p-name h3{font-size:20px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.p-code{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:0}
+.p-quote{display:flex;align-items:baseline;gap:9px;margin-top:7px;flex-wrap:wrap}
+.p-price{font-family:var(--mono);font-size:23px;font-weight:600;letter-spacing:-.045em;color:var(--ink)}
+.p-chg{font-family:var(--mono);font-size:13px;font-weight:600}
+.p-meta{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-2);background:var(--line-soft);border:1px solid var(--line);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.p-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.p-metric{background:var(--card);padding:11px 19px}
+.p-metric dt{font-size:11px;color:var(--muted);font-weight:600}
+.p-metric dd{margin:2px 0 0;font-family:var(--mono);font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.p-body{padding:15px 19px 17px}
+.p-why{font-size:12.5px;color:var(--ink-2);line-height:1.65}
+.p-why li{position:relative;padding-left:13px;margin-top:5px}
+.p-why li:first-child{margin-top:0}
+.p-why li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.7}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.level{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--line-soft)}
+.level dt{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+.level dd{margin:2px 0 0;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.level.res{border-color:#F3D3D3;background:#FDF3F3}
+html[data-theme="dark"] .level.res{border-color:#4A2020;background:#2A1515}
+.level.res dd{color:var(--up)}
+html[data-theme="dark"] .level.res dd{color:#FCA5A5}
+.level.sup dd{color:var(--down)}
+html[data-theme="dark"] .level.sup dd{color:#9CC0FF}
+
+/* schedule */
+.sched{padding:4px 0 6px;display:flex;flex-direction:column;justify-content:space-between}
+.day{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:13px 18px;border-top:1px solid var(--line-soft)}
+.day:first-child{border-top:0}
+.day.today{background:linear-gradient(90deg,rgba(29,78,216,.06),transparent 70%)}
+.d-date{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;padding-top:1px}
+.d-date em{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:1px}
+.day.today .d-date em{color:var(--accent)}
+.d-items{min-width:0}
+.d-item{font-size:12.8px;color:var(--ink-2);line-height:1.55;display:flex;gap:7px;margin-top:4px}
+.d-item:first-child{margin-top:0}
+.d-time{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);flex:0 0 auto;padding-top:2px;min-width:38px}
+.day.today .d-time{color:var(--accent)}
+
+/* footnote */
+.note{
+  margin-top:16px;display:flex;gap:10px;align-items:flex-start;
+  font-size:12px;color:var(--muted);line-height:1.6;
+  background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 15px;
+}
+.note svg{flex:0 0 auto;width:15px;height:15px;margin-top:2px;color:var(--muted)}
+
+/* footer */
+footer{margin-top:40px;background:var(--navy);color:#B7C6DB;padding:32px 0 28px}
+.f-top{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start}
+.f-brand{display:flex;align-items:center;gap:10px}
+.f-brand .mark{width:30px;height:30px;border-radius:8px;font-size:14px}
+.f-brand span{color:#fff;font-weight:700;font-size:14.5px}
+.f-desc{margin-top:10px;font-size:12.5px;color:#93A6C0;max-width:520px;line-height:1.65}
+.f-right{font-size:12px;color:#93A6C0;text-align:right;min-width:180px}
+.f-right b{display:block;color:#D6E1F0;font-family:var(--mono);font-size:13px;font-weight:600;margin-bottom:3px}
+.disclaimer{
+  margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+  font-size:11.8px;line-height:1.75;color:#8296B1;
+}
+.disclaimer strong{color:#C2D0E4;font-weight:700}
+
+/* ── responsive ─────────────────────────── */
+@media (max-width:1024px){
+  .market-card{grid-template-columns:repeat(2,1fr)}
+  .quote:nth-child(2){border-right:0}
+  .quote:nth-child(-n+2){border-bottom:1px solid var(--line-soft)}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .hero-mark{display:none}
+  .menu{display:none}
+  .themes,.picks{grid-template-columns:minmax(0,1fr)}
+  .hero{padding:22px 0 78px}
+  .col-main,.col-side{flex:1 1 100%}
+  .controls-note{margin-left:0;width:100%}
+}
+@media (max-width:560px){
+  body{font-size:14.5px}
+  .wrap{padding:0 16px}
+  .nav{padding:14px 0 0;gap:10px}
+  .brand-sub{display:none}
+  .brand-name{font-size:15px}
+  .mark{width:32px;height:32px;font-size:14px}
+  .hero{padding:18px 0 72px}
+  .hero p{font-size:13.5px}
+  .market{margin-top:-52px}
+  .market-card{grid-template-columns:repeat(2,1fr)}
+  .quote{padding:13px 14px 12px}
+  .q-price{font-size:19px}
+  .q-note{font-size:10.5px}
+  .tabs{width:100%;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:8px 11px;font-size:13px}
+  .sec{margin-top:26px}
+  .sec-aside{display:none}
+  .sec-title h2{font-size:16.5px}
+  .sec-title .hint{display:none}
+  .event{padding:13px 15px;gap:11px}
+  .theme{padding:16px}
+  .pick-top{padding:15px 16px 14px}
+  .p-metric{padding:10px 16px}
+  .p-body{padding:14px 16px 16px}
+  .p-name h3{font-size:18px}
+  .p-price{font-size:20px}
+  .levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .level{padding:7px 8px}
+  .level dd{font-size:12px}
+  .day{grid-template-columns:64px minmax(0,1fr);gap:10px;padding:12px 15px}
+  .f-right{text-align:left}
+  .disclaimer{font-size:11.2px}
+}
+@media print{
+  .controls,.theme-btn,.hero-meta{display:none}
+  body{background:#fff}
+  .top{background:#0B1E39 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ── 05 이론 · 쇼츠 아카이브 ─────────────── */
+.sec-link{
+  font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap;
+  border-bottom:1px solid rgba(29,78,216,.22);padding-bottom:1px;flex:0 0 auto;
+}
+.sec-link:hover{border-bottom-color:var(--accent)}
+html[data-theme="dark"] .sec-link{border-bottom-color:rgba(127,168,255,.3)}
+.theory-list .e-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.th-cat{
+  font-size:11px;font-weight:700;color:var(--accent);background:rgba(29,78,216,.08);
+  border-radius:5px;padding:2px 7px;letter-spacing:-.01em;white-space:nowrap;
+}
+html[data-theme="dark"] .th-cat{background:rgba(127,168,255,.13);color:#9CC0FF}
+.th-more{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:700;color:var(--ink-2);text-decoration:none;
+  background:var(--line-soft);border:1px solid var(--line);border-radius:6px;padding:3px 9px 3px 8px;
+  transition:color .15s,border-color .15s,background .15s;
+}
+.th-more:hover{color:var(--accent);border-color:rgba(29,78,216,.35);background:rgba(29,78,216,.06)}
+.th-more svg{width:10px;height:10px;display:block;opacity:.8}
+
+.sub-head{display:flex;align-items:center;gap:10px;margin:24px 0 12px}
+.sub-head h3{font-size:15px;font-weight:750;color:var(--ink);letter-spacing:-.025em;white-space:nowrap}
+.sub-head span{font-size:12px;color:var(--muted);white-space:nowrap}
+.sub-head .line{flex:1 1 auto;height:1px;background:var(--line);min-width:20px}
+
+.shorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.short{
+  display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-decoration:none;color:inherit;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.short:hover{transform:translateY(-2px);box-shadow:0 16px 32px -20px rgba(15,23,42,.5);border-color:#C9D6EA}
+html[data-theme="dark"] .short:hover{border-color:#31456A}
+.short-thumb{position:relative;aspect-ratio:16/9;background:#0B1E39;overflow:hidden}
+.short-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.short:hover .short-thumb img{transform:scale(1.035)}
+.short-badge{
+  position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;color:#fff;background:#DC2626;padding:2px 6px;border-radius:4px;
+}
+.short-play{
+  position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(11,30,57,.68);
+  border:1px solid rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(3px);
+  transition:background .15s,transform .15s;
+}
+.short:hover .short-play{background:rgba(29,78,216,.9);transform:scale(1.06)}
+.short-play svg{width:11px;height:11px;margin-left:1px;display:block}
+.short-body{padding:12px 14px 13px;display:flex;flex-direction:column;gap:9px;flex:1 1 auto}
+.short-title{
+  font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:-.02em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.short-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;font-size:11.5px;color:var(--muted)}
+.short-go{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--accent);white-space:nowrap}
+
+/* ── 06 문의 · 구독 ─────────────────────── */
+.contact{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap}
+.c-side{flex:1 1 300px;min-width:0;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.c-side h3{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.4}
+.c-side p{font-size:13px;color:var(--ink-2);line-height:1.7}
+.c-list{display:flex;flex-direction:column;gap:11px}
+.c-list li{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--line);padding-left:11px}
+.c-list li b{font-size:12.5px;font-weight:750;color:var(--ink);letter-spacing:-.02em}
+.c-list li span{font-size:12px;color:var(--muted);line-height:1.55}
+.c-fine{margin-top:auto;font-size:11.5px;color:var(--muted);line-height:1.65;border-top:1px dashed var(--line);padding-top:12px}
+.c-form{flex:1.5 1 430px;min-width:0;padding:20px 22px}
+.c-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+.field label i{font-style:normal;color:var(--up);margin-left:2px}
+.field input,.field select,.field textarea{
+  font-family:inherit;font-size:14px;font-weight:450;color:var(--ink);letter-spacing:-.01em;
+  background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+  outline:none;width:100%;min-width:0;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.85}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:#C9D6EA}
+html[data-theme="dark"] .field input:hover,html[data-theme="dark"] .field select:hover,html[data-theme="dark"] .field textarea:hover{border-color:#31456A}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px rgba(29,78,216,.13);
+}
+html[data-theme="dark"] .field input:focus,html[data-theme="dark"] .field select:focus,html[data-theme="dark"] .field textarea:focus{box-shadow:0 0 0 3px rgba(127,168,255,.18)}
+.field textarea{min-height:104px;resize:vertical;line-height:1.6}
+.field select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:34px;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;background-size:15px 15px;
+}
+.c-actions{display:flex;align-items:center;gap:12px;margin-top:15px;flex-wrap:wrap}
+.btn-send{
+  appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.01em;
+  color:#fff;background:linear-gradient(150deg,#2563EB,#1D4ED8 70%);padding:11px 24px;border-radius:10px;
+  box-shadow:0 10px 20px -12px rgba(29,78,216,.95),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .12s ease,box-shadow .16s ease,filter .16s;
+}
+.btn-send:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.btn-send:active{transform:translateY(0)}
+html[data-theme="dark"] .btn-send{color:#08111F;background:linear-gradient(150deg,#8FB4F5,#6E9BFF 70%)}
+.c-actions span{font-size:11.5px;color:var(--muted);line-height:1.5}
+.form-ok{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;padding:26px 4px;min-height:362px}
+.form-ok[hidden]{display:none!important}
+.ok-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--teal-bg);color:var(--teal)}
+.ok-ico svg{width:22px;height:22px;display:block}
+.ok-title{font-size:17.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.ok-desc{font-size:13.5px;color:var(--ink-2);line-height:1.7;max-width:520px}
+.ok-again{
+  margin-top:4px;appearance:none;border:1px solid var(--line);background:transparent;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink-2);padding:7px 13px;border-radius:8px;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.ok-again:hover{background:var(--line-soft);color:var(--ink);border-color:#C9D6EA}
+
+@media (max-width:860px){
+  .shorts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c-side,.c-form{flex:1 1 100%}
+}
+@media (max-width:560px){
+  .shorts{grid-template-columns:minmax(0,1fr)}
+  .c-grid{grid-template-columns:minmax(0,1fr)}
+  .c-side,.c-form{padding:17px 16px}
+  .form-ok{min-height:280px}
+  .sec-link{display:none}
+  .sub-head{margin:20px 0 10px}
+  .sub-head span{display:none}
+  .tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:4px;padding:4px}
+  .tab{padding:8px 4px;font-size:12.5px;text-align:center;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <!-- 사이트명 교체 지점: 아래 .brand-name / .brand-sub -->
+        <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="13.4" width="3.6" height="7.4" rx="1.2" fill="#fff" opacity=".62"/><rect x="10.2" y="9.2" width="3.6" height="11.6" rx="1.2" fill="#fff" opacity=".82"/><rect x="17.2" y="3.6" width="3.6" height="17.2" rx="1.2" fill="#fff"/></svg></div>
+        <div class="brand-txt">
+          <div class="brand-name">같은폼다른공 <span>· 마켓 보드</span></div>
+          <div class="brand-sub">매일 장전·장중 핵심 테마, 빅이벤트, 수급 선별 종목을 한눈에</div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="menu">
+          <a href="#issue">이슈</a>
+          <a href="#theme">테마</a>
+          <a href="#pick">추천</a>
+          <a href="#schedule">일정</a>
+          <a href="#theory">이론·쇼츠</a>
+          <a href="#contact">문의·구독</a>
+        </div>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="다크 모드 전환">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+          <span id="themeLabel">라이트</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-left">
+        <div class="eyebrow"><span class="live"></span>KOSPI · KOSDAQ 장중 브리핑</div>
+        <h1>오늘의 테마와 수급을 <em>한 장</em>으로</h1>
+        <p>장전에 잡은 빅이벤트, 장중에 점수가 바뀐 테마, 수급으로 걸러낸 집중 종목을 같은 화면에 정리합니다.</p>
+        <div class="hero-meta">
+          <span class="chip"><span class="dot"></span>2026.12.14 13:30 기준</span>
+          <span class="chip">월요일 장중</span>
+          <span class="chip">테마 4종 · 종목 2종</span>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true"><b>12.14</b><span>MON · 2026</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 시장 요약 -->
+  <section class="market" aria-label="시장 한눈에 보기">
+    <div class="market-card">
+      <div class="quote">
+        <div class="quote-top"><span class="q-name">코스피</span><span class="q-tag">KOSPI</span></div>
+        <div class="q-values">
+          <span class="q-price">5,127</span>
+          <span class="q-chg up">▲ 1.25%</span>
+        </div>
+        <div class="q-note">전일 대비 상승 · 장중</div>
+      </div>
+      <div class="quote">
+        <div class="quote-top"><span class="q-name">코스닥</span><span class="q-tag">KOSDAQ</span></div>
+        <div class="q-values">
+          <span class="q-price">729.8</span>
+          <span class="q-chg up">▲ 3.10%</span>
+        </div>
+        <div class="q-note">중소형 성장주 강세</div>
+      </div>
+      <div class="quote">
+        <div class="quote-top"><span class="q-name">코스피200</span><span class="q-tag">KOSPI200</span></div>
+        <div class="q-values">
+          <span class="q-price">789.72</span>
+          <span class="q-chg up">▲ 1.74%</span>
+        </div>
+        <div class="q-note">대형주 동반 상승</div>
+      </div>
+      <div class="quote">
+        <div class="quote-top"><span class="q-name">브렌트유</span><span class="q-tag">BRENT</span></div>
+        <div class="q-values">
+          <span class="q-price">84.77<small>달러</small></span>
+          <span class="q-chg down">▼ 6.0%</span>
+        </div>
+        <div class="q-note">유가 급락 → 운송·항공 수혜</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="tabs" role="tablist" aria-label="게시물 필터">
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">전체</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="issue">이슈</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="theme">테마</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="pick">추천</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="schedule">일정</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="theory">이론·쇼츠</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="contact">문의·구독</button>
+    </div>
+    <div class="controls-note"><b>2026.12.14 13:30</b> 스냅샷 · 장 마감 후 갱신</div>
+  </div>
+
+  <main>
+    <!-- 01 이슈 + 일정 -->
+    <div class="grid-2" id="row-top">
+      <section class="col-main sec" id="issue" data-cat="issue">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">01</span>
+            <h2>오늘의 빅이벤트 · 주요 이슈</h2>
+            <span class="hint">4건 · 중요도순</span>
+          </div>
+        </div>
+        <div class="card events">
+          <article class="event">
+            <div class="e-num">1</div>
+            <div class="e-body">
+              <div class="e-title">미중 정상 마러라고 만찬 D-1 &amp; 美 하원 반도체법(NDAA) 오늘 재논의</div>
+              <p class="e-desc">정상회담 전날과 미 하원의 반도체 지원법 재논의가 겹친 하루. 대중 수출 규제·보조금 향방이 반도체·장비주 방향을 가릅니다.</p>
+              <div class="e-tags"><span class="tag dday">D-1</span><span class="tag info">반도체</span><span class="tag info">미중</span></div>
+            </div>
+          </article>
+          <article class="event">
+            <div class="e-num">2</div>
+            <div class="e-body">
+              <div class="e-title">오늘 밤 오라클 실적 발표</div>
+              <p class="e-desc">AI 인프라 투자가 이어지는지 확인하는 1차 분수령. 클라우드 설비투자 가이던스에 따라 AI 서버·전력·냉각 체인 반응이 갈립니다.</p>
+              <div class="e-tags"><span class="tag info">실적</span><span class="tag info">AI 인프라</span></div>
+            </div>
+          </article>
+          <article class="event">
+            <div class="e-num">3</div>
+            <div class="e-body">
+              <div class="e-title">제조·클라우드 보안 투자 확산</div>
+              <p class="e-desc">LG엔솔 87시간 셧다운을 계기로 현대차·HD현대·방산까지 보안 점검 확대. 15일 KISA 1,200억 보안사업 설명회를 하루 앞두고 관련주에 관심이 붙습니다.</p>
+              <div class="e-tags"><span class="tag dday">D-1</span><span class="tag info">보안</span><span class="tag info">PQC</span></div>
+            </div>
+          </article>
+          <article class="event">
+            <div class="e-num">4</div>
+            <div class="e-body">
+              <div class="e-title">스틱인베스트먼트, 유수홀딩스 주당 13,000원 공개매수</div>
+              <p class="e-desc">상장폐지를 목표로 한 공개매수. 공개매수가와 시장가의 괴리, 잔여 지분 처리 방식이 향후 주가를 결정합니다.</p>
+              <div class="e-tags"><span class="tag warn">공개매수</span><span class="tag info">상장폐지</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="col-side sec" id="schedule" data-cat="schedule">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">02</span>
+            <h2>이번 주 정책 · 공식 일정</h2>
+          </div>
+        </div>
+        <div class="card sched">
+          <div class="day today">
+            <div class="d-date">12/14<em>월 · 오늘</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">14:30</span><span>산업통상부–현대차·기아 전기차 생태계 협약식</span></div>
+              <div class="d-item"><span class="d-time">—</span><span>‘모두의 AI’ 공개행사</span></div>
+            </div>
+          </div>
+          <div class="day">
+            <div class="d-date">12/15<em>화</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">10:00</span><span>금융위 PG 정산자금 국무회의</span></div>
+              <div class="d-item"><span class="d-time">14:00</span><span>KISA 1,200억 보안 AI 설명회</span></div>
+              <div class="d-item"><span class="d-time">—</span><span>미중 마러라고 만찬</span></div>
+            </div>
+          </div>
+          <div class="day">
+            <div class="d-date">12/16<em>수</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">—</span><span>분산에너지법 시행령</span></div>
+              <div class="d-item"><span class="d-time">—</span><span>미 소매판매</span></div>
+            </div>
+          </div>
+          <div class="day">
+            <div class="d-date">12/17<em>목</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">—</span><span>러트닉 상무장관 청문회</span></div>
+              <div class="d-item"><span class="d-time">—</span><span>마이크론 실적 · ECB/영란은행 금리</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 02 테마 -->
+    <section class="sec" id="theme" data-cat="theme">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">03</span>
+          <h2>오늘의 테마 채점</h2>
+          <span class="hint">5점 만점 · 뉴스·수급·지속성 기준</span>
+        </div>
+        <span class="sec-aside">4개 테마</span>
+      </div>
+      <div class="themes">
+        <article class="theme" data-hot="1">
+          <div class="theme-head">
+            <h3 class="t-name">사이버보안 · PQC</h3>
+            <div class="t-score"><b>4</b><span>/5</span></div>
+          </div>
+          <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          <div class="theme-flag"><span class="tag dday">핵심 테마</span><span class="tag info">D-1</span></div>
+          <p class="t-desc">제조·클라우드 보안 사고가 잇따르고, 15일 KISA 1,200억 사업설명회를 하루 앞뒀습니다. 사고 뉴스와 예산 일정이 겹쳐 관심이 유지되는 구간.</p>
+          <div class="t-stocks"><span class="stock">안랩</span><span class="stock">지니언스</span><span class="stock">한컴위드</span></div>
+        </article>
+
+        <article class="theme" data-hot="1">
+          <div class="theme-head">
+            <h3 class="t-name">피지컬 AI · 로봇</h3>
+            <div class="t-score"><b>4</b><span>/5</span></div>
+          </div>
+          <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          <div class="theme-flag"><span class="tag dday">핵심 테마</span><span class="tag info">보도·양산</span></div>
+          <p class="t-desc">보스턴다이내믹스 대외비 보도가 나왔고, 현대차 로봇 양산 체계 구축 소식이 겹쳤습니다. 부품·감속기 쪽으로 수급이 옮겨붙는 모양.</p>
+          <div class="t-stocks"><span class="stock">전진건설로봇</span><span class="stock">화신</span><span class="stock">에스피지</span></div>
+        </article>
+
+        <article class="theme" data-hot="0">
+          <div class="theme-head">
+            <h3 class="t-name">국산 NPU · 커스텀 AI 칩</h3>
+            <div class="t-score"><b>2</b><span>/5</span></div>
+          </div>
+          <div class="meter mid"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="theme-flag"><span class="tag warn">시초가 쏠림 주의</span></div>
+          <p class="t-desc">삼성전자–리벨리온 3,000억 투자 검토 소식. 재료는 굵지만 시초가에 몰린 뒤 되돌리는 패턴이 잦아 추격보다 확인이 필요한 자리입니다.</p>
+          <div class="t-stocks"><span class="stock">SV인베스트먼트</span><span class="stock">미래에셋벤처투자</span><span class="stock">큐알티</span></div>
+        </article>
+
+        <article class="theme" data-hot="0">
+          <div class="theme-head">
+            <h3 class="t-name">항공 · 종전/재건</h3>
+            <div class="t-score"><b>2</b><span>/5</span></div>
+          </div>
+          <div class="meter mid"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="theme-flag"><span class="tag calm">유가 하락 수혜</span></div>
+          <p class="t-desc">브렌트유가 84.77달러로 6% 급락했습니다. 연료비 부담이 줄어드는 항공 쪽에 직접적인 수혜, 다만 테마 지속성은 유가 흐름에 달렸습니다.</p>
+          <div class="t-stocks"><span class="stock">대한항공</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 추천 -->
+    <section class="sec" id="pick" data-cat="pick">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">04</span>
+          <h2>13:30 집중 추천 종목</h2>
+          <span class="hint">수급·거래대금·자리 기준 선별</span>
+        </div>
+        <span class="sec-aside">2종목 · 각 9.5점</span>
+      </div>
+      <div class="picks">
+        <article class="pick">
+          <div class="pick-top">
+            <div class="p-row1">
+              <span class="p-rank">01</span>
+              <span class="p-kind">돌파·대장 수급형</span>
+              <div class="p-score"><b>9.5</b><span>점</span></div>
+            </div>
+            <div class="p-name">
+              <h3>대한항공</h3>
+              <span class="p-code">003490</span>
+            </div>
+            <div class="p-quote">
+              <span class="p-price">33,050</span>
+              <span class="p-chg up">▲ 5.59%</span>
+              <span class="p-meta">거래대금 1,462억</span>
+            </div>
+          </div>
+          <dl class="p-metrics">
+            <div class="p-metric"><dt>외국인 수급</dt><dd>2일 연속 +50.5만</dd></div>
+            <div class="p-metric"><dt>수급 유형</dt><dd>돌파·대장</dd></div>
+          </dl>
+          <div class="p-body">
+            <ul class="p-why">
+              <li>브렌트유 6% 급락 → 연료비 부담 완화</li>
+              <li>거래대금이 늘며 대장 자리 유지</li>
+              <li>저항 33,900원 위 안착이 다음 자리</li>
+            </ul>
+            <dl class="levels">
+              <div class="level sup"><dt>1차 지지</dt><dd>32,900</dd></div>
+              <div class="level sup"><dt>최종 지지</dt><dd>31,500</dd></div>
+              <div class="level res"><dt>저항</dt><dd>33,900</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="pick">
+          <div class="pick-top">
+            <div class="p-row1">
+              <span class="p-rank">02</span>
+              <span class="p-kind">눌림 반등형</span>
+              <div class="p-score"><b>9.5</b><span>점</span></div>
+            </div>
+            <div class="p-name">
+              <h3>셀트리온</h3>
+              <span class="p-code">068270</span>
+            </div>
+            <div class="p-quote">
+              <span class="p-price">224,500</span>
+              <span class="p-chg up">▲ 3.22%</span>
+              <span class="p-meta">거래대금 647억</span>
+            </div>
+          </div>
+          <dl class="p-metrics">
+            <div class="p-metric"><dt>외국인 수급</dt><dd>3일 연속 +24.5만</dd></div>
+            <div class="p-metric"><dt>수급 유형</dt><dd>눌림 반등</dd></div>
+          </dl>
+          <div class="p-body">
+            <ul class="p-why">
+              <li>허쥬마 SC 유럽 CHMP 승인 권고</li>
+              <li>눌림 구간에서 거래대금 유지</li>
+              <li>저항 227,500원 회복이 다음 자리</li>
+            </ul>
+            <dl class="levels">
+              <div class="level sup"><dt>1차 지지</dt><dd>219,000</dd></div>
+              <div class="level sup"><dt>최종 지지</dt><dd>213,250</dd></div>
+              <div class="level res"><dt>저항</dt><dd>227,500</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span>점수는 뉴스·수급·자리·거래대금을 5개 항목으로 나눠 매긴 자체 채점입니다. 같은 종목이라도 가격대와 수급이 바뀌면 점수도 달라집니다.</span>
+      </div>
+    </section>
+
+    <!-- 05 투자이론 · 쇼츠 아카이브 -->
+    <section class="sec" id="theory" data-cat="theory">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">05</span>
+          <h2>투자이론 · 유튜브 쇼츠 아카이브</h2>
+          <span class="hint">직접 쓴 글 5편 · 최근 쇼츠 3편</span>
+        </div>
+        <a class="sec-link" href="https://www.youtube.com/@moohan25/shorts" target="_blank" rel="noopener">채널 전체 보기 ↗</a>
+      </div>
+
+      <div class="card events theory-list">
+        <article class="event">
+          <div class="e-num">01</div>
+          <div class="e-body">
+            <div class="e-title">보름달론 <span class="th-cat">달력 효과</span></div>
+            <p class="e-desc">보름달 무렵 초저녁 달빛 때문에 잠자리가 늦어지고 수면이 줄어든다는 연구에서 출발했습니다. 2026년 음력 15일 12회를 세어 보니 보름달 전 3일 평균 -1.6%, 당일 -1.8%(4/12승), 지난 뒤 3일 +1.5%(8/12승)였습니다.</p>
+            <div class="e-tags">
+              <a class="th-more" href="https://youtube.com/shorts/rxMIk8vnrbY" target="_blank" rel="noopener">쇼츠로 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="event">
+          <div class="e-num">02</div>
+          <div class="e-body">
+            <div class="e-title">월말론 <span class="th-cat">월말 흐름</span></div>
+            <p class="e-desc">매월 말일에는 주가가 빠지는 경우가 많다는 관찰을 2026년 1~11월로 확인했습니다. 말일 자체는 6승 5패였고, 말일과 다음 거래일의 방향이 뒤집힌 달이 10번 중 7번이었습니다. 표본이 11개뿐이라 통계적 유의성은 약하다고 밝혔습니다.</p>
+            <div class="e-tags">
+              <a class="th-more" href="https://youtube.com/shorts/F2nkXKa75fg" target="_blank" rel="noopener">쇼츠로 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="event">
+          <div class="e-num">03</div>
+          <div class="e-body">
+            <div class="e-title">차트 3단계론 <span class="th-cat">차트 읽기</span></div>
+            <p class="e-desc">차트를 볼 때 순서를 나눕니다. 1단계는 어디서 부딪히는지(저항·지지), 2단계는 어느 쪽으로 가는지(추세), 3단계는 지금이 몇 번째 호흡인지(파동)입니다.</p>
+            <div class="e-tags">
+              <a class="th-more" href="https://youtube.com/shorts/BQCP_bA3pE4" target="_blank" rel="noopener">쇼츠로 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="event">
+          <div class="e-num">04</div>
+          <div class="e-body">
+            <div class="e-title">날씨론 <span class="th-cat">날씨·기후</span></div>
+            <p class="e-desc">날씨가 주가에 영향을 주는지 살핀 글입니다. 엘니뇨가 강했던 16개 해의 S&amp;P500 연평균은 +8.6%로 76년 전체 +9.5%와 크게 다르지 않았고, 날씨만으로 방향을 정하기는 어렵다는 쪽으로 정리했습니다.</p>
+            <div class="e-tags">
+              <a class="th-more" href="https://youtube.com/shorts/C26isD5vJ2w" target="_blank" rel="noopener">쇼츠로 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="event">
+          <div class="e-num">05</div>
+          <div class="e-body">
+            <div class="e-title">국장현황론 <span class="th-cat">장세 진단</span></div>
+            <p class="e-desc">개인적 입장에서 본 국장의 현 위치를 적은 글입니다. 반도체가 쉬는 동안 다른 업종으로 돈이 도는 순환매 장이고, 순환매가 돈다는 것은 폭락장이 아니라 최소한 박스권을 뜻한다고 봤습니다.</p>
+            <div class="e-tags">
+              <a class="th-more" href="https://youtube.com/shorts/DTncicLOS90" target="_blank" rel="noopener">쇼츠로 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="sub-head">
+        <h3>같은폼다른공 최근 쇼츠</h3>
+        <span>숏폼 3편 · 유튜브에서 보기</span>
+        <i class="line"></i>
+      </div>
+
+      <div class="shorts">
+        <a class="short" href="https://youtube.com/shorts/Rrv9gjlUEzY" target="_blank" rel="noopener">
+          <div class="short-thumb">
+            <img src="https://i.ytimg.com/vi/Rrv9gjlUEzY/maxresdefault.jpg" alt="삼성전자 리벨리온 3,000억 투자 검토 쇼츠 썸네일" width="1280" height="720" decoding="async">
+            <span class="short-badge">SHORTS</span>
+            <span class="short-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          </div>
+          <div class="short-body">
+            <div class="short-title">(긴급) 삼성전자, 리벨리온 3,000억 투자 검토! 직접 수혜주 3곳은?</div>
+            <div class="short-meta"><span>같은폼다른공</span><span class="short-go">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a class="short" href="https://youtube.com/shorts/cleoB9bqlFA" target="_blank" rel="noopener">
+          <div class="short-thumb">
+            <img src="https://i.ytimg.com/vi/cleoB9bqlFA/maxresdefault.jpg" alt="엔비디아 서버 직접 임대 선언 쇼츠 썸네일" width="1280" height="720" decoding="async">
+            <span class="short-badge">SHORTS</span>
+            <span class="short-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          </div>
+          <div class="short-body">
+            <div class="short-title">엔비디아 '서버 직접 임대' 선언?! 개장 전 새 테마·M&amp;A 4가지</div>
+            <div class="short-meta"><span>같은폼다른공</span><span class="short-go">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a class="short" href="https://youtube.com/shorts/cerTnHabBB0" target="_blank" rel="noopener">
+          <div class="short-thumb">
+            <img src="https://i.ytimg.com/vi/cerTnHabBB0/maxresdefault.jpg" alt="모두의 AI부터 1,200억 보안사업까지 핵심 정책 쇼츠 썸네일" width="1280" height="720" decoding="async">
+            <span class="short-badge">SHORTS</span>
+            <span class="short-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+          </div>
+          <div class="short-body">
+            <div class="short-title">오늘 '모두의 AI'부터 1,200억 보안사업까지! 이번 주 핵심 정책 5가지</div>
+            <div class="short-meta"><span>같은폼다른공</span><span class="short-go">영상 보기 ↗</span></div>
+          </div>
+        </a>
+      </div>
+
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span>투자이론 시리즈는 작성자가 직접 관찰하고 통계로 정리한 개인 기록이며, 특정 종목의 매매 권유가 아닙니다. 쇼츠는 같은 내용을 영상으로 옮긴 편입니다.</span>
+      </div>
+    </section>
+
+    <!-- 06 문의 · 알림 구독 -->
+    <section class="sec" id="contact" data-cat="contact">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">06</span>
+          <h2>문의 · 알림 구독</h2>
+          <span class="hint">장전 브리핑을 메일로 받아보세요</span>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="c-side card">
+          <h3>장 시작 전,<br>한 장 요약을 메일로</h3>
+          <p>구독을 신청하면 장전 빅이벤트와 테마 채점, 수급으로 걸러낸 종목을 정리해 보내드립니다. 협업·광고 제안과 오류 제보도 같은 창구로 받습니다.</p>
+          <ul class="c-list">
+            <li><b>구독 신청</b><span>장전 브리핑 · 테마 채점 · 집중 종목</span></li>
+            <li><b>협업 · 광고 문의</b><span>채널·보드 협업, 콘텐츠 제안</span></li>
+            <li><b>기타</b><span>오류 제보, 자료 요청, 그 밖의 문의</span></li>
+          </ul>
+          <p class="c-fine">남겨주신 이메일은 답변과 구독 안내에만 사용하고, 다른 목적으로 쓰지 않습니다. 언제든 구독을 해지할 수 있습니다.</p>
+        </div>
+
+        <div class="c-form card">
+          <form id="contactForm" action="#" method="post">
+            <div class="c-grid">
+              <div class="field">
+                <label for="cName">이름 / 닉네임<i>*</i></label>
+                <input id="cName" name="name" type="text" placeholder="홍길동" autocomplete="name" required maxlength="40">
+              </div>
+              <div class="field">
+                <label for="cEmail">이메일<i>*</i></label>
+                <input id="cEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required maxlength="120">
+              </div>
+              <div class="field full">
+                <label for="cKind">구분</label>
+                <select id="cKind" name="kind">
+                  <option value="subscribe" selected>구독 신청</option>
+                  <option value="biz">협업 · 광고 문의</option>
+                  <option value="etc">기타</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="cMsg">메시지<i>*</i></label>
+                <textarea id="cMsg" name="message" placeholder="받고 싶은 알림이나 문의 내용을 적어 주세요." required maxlength="1000"></textarea>
+              </div>
+            </div>
+            <div class="c-actions">
+              <button class="btn-send" type="submit">보내기</button>
+              <span>입력한 내용은 문의 응대 목적으로만 확인합니다.</span>
+            </div>
+            <p class="c-fine" style="border:0;padding-top:14px;margin-top:0">※ 정식 오픈 전 시안 단계입니다 — 지금은 접수 내용이 실제로 발송되지 않습니다.</p>
+          </form>
+
+          <div class="form-ok" id="formOk" hidden>
+            <div class="ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <div class="ok-title" id="okTitle">접수 완료</div>
+            <p class="ok-desc" id="okDesc">남겨주신 이메일로 답변드리겠습니다.</p>
+            <p class="c-fine" style="border:0;padding-top:0;margin-top:2px">※ 시안 단계라 실제 발송은 아직 연결 전입니다.</p>
+            <button class="ok-again" id="okAgain" type="button">다른 문의 남기기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <div class="f-brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="13.4" width="3.6" height="7.4" rx="1.2" fill="#fff" opacity=".62"/><rect x="10.2" y="9.2" width="3.6" height="11.6" rx="1.2" fill="#fff" opacity=".82"/><rect x="17.2" y="3.6" width="3.6" height="17.2" rx="1.2" fill="#fff"/></svg></div><span>같은폼다른공 · 마켓 보드</span></div>
+        <p class="f-desc">매일 장전·장중 핵심 테마, 빅이벤트, 수급 선별 종목을 한 화면에 정리하는 공개 리서치 보드입니다.</p>
+      </div>
+      <div class="f-right">
+        <b>2026.12.14 13:30 기준</b>
+        장중 스냅샷 · 마감 후 갱신
+      </div>
+    </div>
+    <p class="disclaimer">
+      <strong>면책 안내</strong> — 본 페이지는 정보 제공 목적의 리서치 보드이며, 특정 종목의 매수·매도 권유가 아닙니다. 표시된 지수·가격·거래대금은 작성 시점의 장중 값으로 이후 달라질 수 있고, 테마 점수와 종목 선별은 작성자의 관찰과 판단입니다.
+      <strong>투자 판단과 그에 따른 최종 책임은 투자자 본인에게 있습니다.</strong> 어떤 내용도 수익을 보장하지 않습니다.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById('themeToggle');
+  var label=document.getElementById('themeLabel');
+  var sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>';
+  var moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+  function apply(mode){
+    root.setAttribute('data-theme',mode);
+    label.textContent = mode==='dark' ? '다크' : '라이트';
+    btn.querySelector('svg').outerHTML = mode==='dark' ? moon : sun;
+    try{localStorage.setItem('board-theme',mode);}catch(e){}
+  }
+  var saved=null;
+  try{saved=localStorage.getItem('board-theme');}catch(e){}
+  apply(saved==='dark'?'dark':'light');
+  btn.addEventListener('click',function(){
+    apply(root.getAttribute('data-theme')==='dark'?'light':'dark');
+  });
+
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var secs=[].slice.call(document.querySelectorAll('[data-cat]'));
+  function filter(f){
+    tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.filter===f));});
+    secs.forEach(function(s){s.hidden = (f!=='all' && s.dataset.cat!==f);});
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){filter(t.dataset.filter);});
+  });
+
+  document.querySelectorAll('.menu a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href').slice(1);
+      var el=document.getElementById(id);
+      if(!el) return;
+      if(el.hidden){filter(el.dataset.cat);}
+      e.preventDefault();
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+
+  /* 06 문의 · 구독 — 정적 접수 */
+  var form=document.getElementById('contactForm');
+  var okBox=document.getElementById('formOk');
+  var okDesc=document.getElementById('okDesc');
+  var okAgain=document.getElementById('okAgain');
+  if(form&&okBox){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!form.reportValidity()) return;
+      var nameEl=document.getElementById('cName');
+      var kindEl=document.getElementById('cKind');
+      var name=(nameEl.value||'').trim();
+      var kindLabel=kindEl.options[kindEl.selectedIndex].text;
+      okDesc.textContent=(name?name+'님, ':'')+"'"+kindLabel+"'로 접수되었습니다. 남겨주신 이메일로 답변드리겠습니다.";
+      form.hidden=true;
+      okBox.hidden=false;
+      form.reset();
+      okBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    okAgain.addEventListener('click',function(){
+      okBox.hidden=true;
+      form.hidden=false;
+      form.querySelector('#cName').focus();
+    });
+  }
+})();
+</script>
+</body>
+</html>
