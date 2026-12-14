@@ -517,6 +517,30 @@ html[data-theme="dark"] .btn-send{color:#08111F;background:linear-gradient(150de
   .tab{padding:8px 4px;font-size:12.5px;text-align:center;white-space:nowrap}
 }
 
+/* ── 04 시간대별 추천 기록 ───────────────── */
+.hist{padding:4px 0}
+.h-row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px 18px;border-top:1px solid var(--line-soft);align-items:start}
+.h-row:first-child{border-top:0}
+.h-row.now{background:linear-gradient(90deg,rgba(29,78,216,.06),transparent 74%)}
+html[data-theme="dark"] .h-row.now{background:linear-gradient(90deg,rgba(127,168,255,.09),transparent 74%)}
+.h-time{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;padding-top:2px}
+.h-time em{display:block;font-style:normal;font-family:var(--sans);font-size:10px;font-weight:700;color:var(--muted);margin-top:3px;letter-spacing:0}
+.h-row.now .h-time em{color:var(--accent)}
+.h-items{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.h-item{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-width:0;flex-wrap:wrap}
+html[data-theme="dark"] .h-item{background:#0D1828;border-color:#22304A}
+.h-rk{font-family:var(--mono);font-size:10px;font-weight:600;color:#fff;background:var(--navy);border-radius:4px;padding:1px 4px;line-height:1.5}
+html[data-theme="dark"] .h-rk{background:#1E3A8A}
+.h-nm{font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.h-px{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.h-ch{font-family:var(--mono);font-size:11px;font-weight:600}
+.h-sc{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted);background:var(--line-soft);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.hist-cap{margin-top:9px;font-size:11.8px;color:var(--muted);line-height:1.6}
+@media (max-width:560px){
+  .h-row{grid-template-columns:62px minmax(0,1fr);gap:9px;padding:11px 15px}
+  .h-item{padding:4px 7px}
+}
+
 /* ── 05 주별 테마 흐름 ──────────────────── */
 .weeks{display:flex;flex-direction:column;gap:14px}
 .week{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
@@ -917,6 +941,40 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
           </div>
         </article>
       </div>
+
+      <div class="sub-head">
+        <h3>시간대별 추천 기록</h3>
+        <span>오늘 12/14 · 3개 시간대 · 최신이 위</span>
+        <i class="line"></i>
+      </div>
+
+      <div class="card hist">
+        <!-- RECOMMEND-HISTORY: 새 시간대 추천이 나오면 이 주석 바로 아래 맨 위에 .h-row를 하나씩 추가한다. 기존 기록은 지우지 않는다. -->
+        <div class="h-row now">
+          <div class="h-time">13:30<em>최신 · 마감 추천</em></div>
+          <div class="h-items">
+            <span class="h-item"><span class="h-nm">대한항공</span><span class="h-px">33,050</span><span class="h-ch up">+5.59%</span><span class="h-sc">9.5점</span></span>
+            <span class="h-item"><span class="h-nm">셀트리온</span><span class="h-px">224,500</span><span class="h-ch up">+3.22%</span><span class="h-sc">9.5점</span></span>
+          </div>
+        </div>
+        <div class="h-row">
+          <div class="h-time">10:30</div>
+          <div class="h-items">
+            <span class="h-item"><span class="h-nm">대한항공</span><span class="h-px">33,700</span><span class="h-ch up">+7.67%</span><span class="h-sc">9.5점</span></span>
+            <span class="h-item"><span class="h-nm">셀트리온</span><span class="h-px">224,000</span><span class="h-ch up">+2.99%</span><span class="h-sc">9.5점</span></span>
+          </div>
+        </div>
+        <div class="h-row">
+          <div class="h-time">09:15<em>개편 전 · 1~3위</em></div>
+          <div class="h-items">
+            <span class="h-item"><span class="h-rk">1</span><span class="h-nm">대한항공</span><span class="h-sc">10.0점</span></span>
+            <span class="h-item"><span class="h-rk">2</span><span class="h-nm">안랩</span><span class="h-sc">9.5점</span></span>
+            <span class="h-item"><span class="h-rk">3</span><span class="h-nm">셀트리온</span><span class="h-sc">9.0점</span></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="hist-cap">추천은 09:15 · 10:30 · 13:30 · 16:00처럼 시간대별로 새로 나오고, 지난 시간대 결과는 지우지 않고 이 기록에 계속 쌓입니다. 점수는 발표 시점 기준입니다.</p>
 
       <div class="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
