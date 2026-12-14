@@ -513,8 +513,79 @@ html[data-theme="dark"] .btn-send{color:#08111F;background:linear-gradient(150de
   .sec-link{display:none}
   .sub-head{margin:20px 0 10px}
   .sub-head span{display:none}
-  .tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:4px;padding:4px}
+  .tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:4px;padding:4px}
   .tab{padding:8px 4px;font-size:12.5px;text-align:center;white-space:nowrap}
+}
+
+/* ── 05 주별 테마 흐름 ──────────────────── */
+.weeks{display:flex;flex-direction:column;gap:14px}
+.week{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.week-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px 0}
+.week-id{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.week-name{font-size:15.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.week-range{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--muted);background:var(--line-soft);border:1px solid var(--line);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.week-link{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;background:rgba(29,78,216,.06);border:1px solid rgba(29,78,216,.18);padding:5px 11px;border-radius:999px;transition:background .15s,border-color .15s}
+.week-link:hover{background:rgba(29,78,216,.12);border-color:rgba(29,78,216,.32)}
+html[data-theme="dark"] .week-link{background:rgba(127,168,255,.1);border-color:rgba(127,168,255,.26);color:#9CC0FF}
+.week-link svg{width:10px;height:10px;display:block}
+.week-sum{margin:0;padding:10px 18px 0;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.week-sum b{color:var(--ink);font-weight:700}
+.week-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:13px 16px 16px}
+.wday{border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:11px 11px 12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+html[data-theme="dark"] .wday{background:#0D1828;border-color:#22304A}
+.wday-h{display:flex;align-items:center;gap:6px}
+.wday-name{font-size:11px;font-weight:800;color:#fff;background:var(--navy);border-radius:5px;padding:2px 6px;line-height:1.5}
+html[data-theme="dark"] .wday-name{background:#1E3A8A;color:#EAF0FA}
+.wday-date{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted)}
+.wday-t{font-size:12.8px;font-weight:750;letter-spacing:-.02em;color:var(--ink);line-height:1.4}
+.wday-d{font-size:11.6px;color:var(--ink-2);line-height:1.58}
+.wday-s{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:2px}
+.wday-s .stock{font-size:10.5px;padding:2px 6px}
+
+/* ── 06 12월 빅이벤트 캘린더 ────────────── */
+.cal{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.cal-week+.cal-week{border-top:1px solid var(--line-soft)}
+.cal-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:13px 18px;background:linear-gradient(180deg,rgba(29,78,216,.05),transparent)}
+html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,255,.07),transparent)}
+.cal-h h3{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.cal-rng{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.cal-st{margin-left:auto;flex:0 0 auto}
+.cal-flat{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 15px}
+.flat{font-size:11.8px;color:var(--ink-2);background:var(--line-soft);border:1px solid var(--line);border-radius:7px;padding:4px 9px;line-height:1.5}
+.flat b{color:var(--ink);font-weight:700}
+.cal-days{padding:0 18px 14px}
+.cal-day{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:10px 0 11px;border-top:1px dashed var(--line-soft)}
+.cal-day:first-child{border-top:0}
+.cal-d{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
+.cal-d em{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px}
+.cal-day.today{background:linear-gradient(90deg,rgba(29,78,216,.06),transparent 76%);border-radius:9px;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px}
+.cal-day.today .cal-d,.cal-day.today .cal-d em{color:var(--accent)}
+.cal-items{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cal-it{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0}
+.cal-t{font-size:12.9px;font-weight:700;color:var(--ink);line-height:1.5;letter-spacing:-.01em}
+.cal-x{font-size:11.5px;color:var(--muted);line-height:1.5}
+.cal-it .tag{flex:0 0 auto}
+.cal-note{margin-top:14px}
+@media (max-width:1100px){
+  .menu a{padding:8px 8px;font-size:13px}
+}
+@media (max-width:1024px){
+  .week-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .week-head{padding:13px 15px 0}
+  .week-sum{padding:9px 15px 0;font-size:12px}
+  .week-grid{grid-template-columns:minmax(0,1fr);padding:12px 14px 14px}
+  .week-name{font-size:14.5px}
+  .cal-h{padding:12px 15px}
+  .cal-flat{padding:0 15px 13px}
+  .cal-days{padding:0 15px 12px}
+  .cal-day{grid-template-columns:60px minmax(0,1fr);gap:9px}
+  .cal-day.today{padding-left:7px;padding-right:7px}
+  .wday{padding:11px 12px 12px}
 }
 </style>
 </head>
@@ -534,9 +605,11 @@ html[data-theme="dark"] .btn-send{color:#08111F;background:linear-gradient(150de
       <div class="nav-right">
         <div class="menu">
           <a href="#issue">이슈</a>
+          <a href="#schedule">일정</a>
           <a href="#theme">테마</a>
           <a href="#pick">추천</a>
-          <a href="#schedule">일정</a>
+          <a href="#weekly">주별 테마</a>
+          <a href="#calendar">12월 캘린더</a>
           <a href="#theory">이론·쇼츠</a>
           <a href="#contact">문의·구독</a>
         </div>
@@ -556,6 +629,7 @@ html[data-theme="dark"] .btn-send{color:#08111F;background:linear-gradient(150de
           <span class="chip"><span class="dot"></span>2026.12.14 13:30 기준</span>
           <span class="chip">월요일 장중</span>
           <span class="chip">테마 4종 · 종목 2종</span>
+          <span class="chip">주별 테마 10일 · 12월 일정 24건</span>
         </div>
       </div>
       <div class="hero-mark" aria-hidden="true"><b>12.14</b><span>MON · 2026</span></div>
@@ -606,9 +680,11 @@ html[data-theme="dark"] .btn-send{color:#08111F;background:linear-gradient(150de
     <div class="tabs" role="tablist" aria-label="게시물 필터">
       <button class="tab" role="tab" aria-selected="true" data-filter="all">전체</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="issue">이슈</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="schedule">일정</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="theme">테마</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="pick">추천</button>
-      <button class="tab" role="tab" aria-selected="false" data-filter="schedule">일정</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="weekly">주별 테마</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="calendar">12월 캘린더</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="theory">이론·쇼츠</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="contact">문의·구독</button>
     </div>
@@ -848,11 +924,251 @@ html[data-theme="dark"] .btn-send{color:#08111F;background:linear-gradient(150de
       </div>
     </section>
 
-    <!-- 05 투자이론 · 쇼츠 아카이브 -->
-    <section class="sec" id="theory" data-cat="theory">
+    <!-- 05 주별 테마 흐름 · 요일별 주도 테마 -->
+    <section class="sec" id="weekly" data-cat="weekly">
       <div class="sec-head">
         <div class="sec-title">
           <span class="sec-num">05</span>
+          <h2>주별 테마 흐름 · 요일별 주도 테마</h2>
+          <span class="hint">매주 금요일 쇼츠로 정리하는 그 표</span>
+        </div>
+        <span class="sec-aside">2주 · 10거래일</span>
+      </div>
+
+      <div class="weeks">
+        <!-- 12월 첫째 주 -->
+        <article class="week">
+          <div class="week-head">
+            <div class="week-id">
+              <span class="week-name">12월 첫째 주</span>
+              <span class="week-range">11/30 ~ 12/04</span>
+              <span class="tag info">그 전 주</span>
+            </div>
+            <a class="week-link" href="https://youtube.com/shorts/5WGIZL2Qn-0" target="_blank" rel="noopener">12월 첫째 주 쇼츠<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+          </div>
+          <p class="week-sum">반도체와 전력·전선이 번갈아 올랐고, <b>월·화·목·금 끝까지 살아남은 건 양자보안</b>. 코스피 주간 +6.63%.</p>
+          <div class="week-grid">
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">월</span><span class="wday-date">11/30</span></div>
+              <div class="wday-t">반등 개시 · 반도체·AI 부품</div>
+              <p class="wday-d">외국인 +2조 9천억 순매수와 10조 7,600억 증안펀드 기대로 SK하이닉스 +11.4%, 삼성전기 +11.5%, LG이노텍 +15.4%. 양자보안이 처음 부각된 날.</p>
+              <div class="wday-s"><span class="stock">SK하이닉스</span><span class="stock">삼성전기</span><span class="stock">LG이노텍</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">화</span><span class="wday-date">12/01</span></div>
+              <div class="wday-t">전력 · 연료전지</div>
+              <p class="wday-d">스페이스X AI 센터에 블룸에너지 연료전지 4.3GW를 들인다는 보도로 비나텍 +24.1%, 산일전기 +12.3%. 양자보안 아이씨티케이도 +21.6%.</p>
+              <div class="wday-s"><span class="stock">비나텍</span><span class="stock">산일전기</span><span class="stock">아이씨티케이</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">수</span><span class="wday-date">12/02</span></div>
+              <div class="wday-t">전력 인프라 · BAAJA</div>
+              <p class="wday-d">미 하원의 에너지 인프라 인허가법(BAAJA) 가결로 전선·전력설비에 매수세가 붙었습니다. 대원전선 상한가.</p>
+              <div class="wday-s"><span class="stock">대원전선</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">목</span><span class="wday-date">12/03</span></div>
+              <div class="wday-t">전선·발전설비 + 양자보안</div>
+              <p class="wday-d">HD현대일렉트릭 +20.5%, 대한전선 +17.5%, 두산에너빌리티 +12.3%로 코스피 5,500선을 되찾았습니다. 양자보안은 무더기 상한가.</p>
+              <div class="wday-s"><span class="stock">HD현대일렉트릭</span><span class="stock">대한전선</span><span class="stock">두산에너빌리티</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">금</span><span class="wday-date">12/04</span></div>
+              <div class="wday-t">AI 쇼크 · 양자보안 생존</div>
+              <p class="wday-d">오픈AI 4분기 매출이 목표보다 20% 밑돈다는 보도에 양시장 매도 사이드카. 반도체·전력·로봇이 밀린 사이 양자보안만 살아남아 라닉스 상한가, 파수AI +18%.</p>
+              <div class="wday-s"><span class="stock">라닉스</span><span class="stock">파수AI</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12월 둘째 주 -->
+        <article class="week">
+          <div class="week-head">
+            <div class="week-id">
+              <span class="week-name">12월 둘째 주</span>
+              <span class="week-range">12/07 ~ 12/11</span>
+              <span class="tag dday">지난 주 · 최근</span>
+            </div>
+            <a class="week-link" href="https://youtube.com/shorts/msyKJmp9qPU" target="_blank" rel="noopener">12월 둘째 주 쇼츠<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+          </div>
+          <p class="week-sum">보안으로 시작해 <b>AI 에이전트 → AI 안경 → 국산 NPU → 피지컬 AI 로봇</b>으로 재료가 갈아탄 한 주.</p>
+          <div class="week-grid">
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">월</span><span class="wday-date">12/07</span></div>
+              <div class="wday-t">사이버 · 양자보안</div>
+              <p class="wday-d">미국 정부·빅테크 8곳의 양자보안 전환 권고에 LG엔솔 해킹 여파가 겹치며 지니언스·이글루·파이오링크 등 보안주 7곳이 상한가. 안랩 +15.81%, 삼성에스디에스 +10.08%.</p>
+              <div class="wday-s"><span class="stock">지니언스</span><span class="stock">이글루</span><span class="stock">파이오링크</span><span class="stock">안랩</span><span class="stock">삼성SDS</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">화</span><span class="wday-date">12/08</span></div>
+              <div class="wday-t">AI 에이전트 표준</div>
+              <p class="wday-d">오픈AI·엔비디아·MS·노션이 AI 에이전트 공통 표준을 발표하며 코난테크놀로지·인스피언·에스피소프트·빅웨이브로보틱스 등 코스닥 8종목이 상한가.</p>
+              <div class="wday-s"><span class="stock">코난테크놀로지</span><span class="stock">인스피언</span><span class="stock">에스피소프트</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">수</span><span class="wday-date">12/09</span></div>
+              <div class="wday-t">AI 안경 · 데이터센터 냉각</div>
+              <p class="wday-d">삼성·구글 AI 안경 출시 하루 전 기대에 자이언트스텝이 상한가. 삼성전자의 19조 원 모덱서스 인수 소식에 케이엔솔 +13.27%, 삼성공조 +10.79%.</p>
+              <div class="wday-s"><span class="stock">자이언트스텝</span><span class="stock">케이엔솔</span><span class="stock">삼성공조</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">목</span><span class="wday-date">12/10</span></div>
+              <div class="wday-t">국산 NPU · 공공 AI</div>
+              <p class="wday-d">공공기관 AI반도체 도입 소식에 국산 NPU 쪽으로 수급이 붙으며 SV인베스트먼트 +27.27%, 한라캐스트 +18.95%.</p>
+              <div class="wday-s"><span class="stock">SV인베스트먼트</span><span class="stock">한라캐스트</span><span class="stock">미래에셋벤처투자</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">금</span><span class="wday-date">12/11</span></div>
+              <div class="wday-t">피지컬 AI 로봇 방어</div>
+              <p class="wday-d">코스피 -5.36% 매도 사이드카 급락장에서도 로봇주만 버텼습니다. 한국피아이엠 +19.21%, 로보티즈 +2.66%, 한라캐스트 +2.41%.</p>
+              <div class="wday-s"><span class="stock">한국피아이엠</span><span class="stock">로보티즈</span><span class="stock">한라캐스트</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span>매주 금요일 장 마감 뒤 쇼츠로 정리하는 요일별 주도 테마를 그대로 옮겼습니다. 등락률은 그날 종가 기준이고, 상한가 종목 수는 그날 시장에서 확인된 값입니다.</span>
+      </div>
+    </section>
+
+    <!-- 06 12월 증시 빅이벤트 캘린더 -->
+    <section class="sec" id="calendar" data-cat="calendar">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">06</span>
+          <h2>12월 증시 빅이벤트 캘린더</h2>
+          <span class="hint">지난 주 → 이번 주 → 연말까지</span>
+        </div>
+        <span class="sec-aside">4주 · 24건</span>
+      </div>
+
+      <div class="cal">
+        <!-- 둘째 주 (지나감) -->
+        <div class="cal-week">
+          <div class="cal-h">
+            <h3>12월 둘째 주</h3>
+            <span class="cal-rng">12/07 ~ 12/11</span>
+            <span class="tag info cal-st">지나간 주</span>
+          </div>
+          <div class="cal-flat">
+            <span class="flat"><b>美 11월 CPI</b> 발표</span>
+            <span class="flat"><b>12월 FOMC</b> 8~9일 · 기준금리 0.25%p 인상</span>
+            <span class="flat"><b>엔비디아 10-Q</b> 제출</span>
+            <span class="flat"><b>美 상원 CR</b> 임시예산안 통과</span>
+          </div>
+        </div>
+
+        <!-- 셋째 주 (이번 주) -->
+        <div class="cal-week">
+          <div class="cal-h">
+            <h3>12월 셋째 주</h3>
+            <span class="cal-rng">12/14 ~ 12/18</span>
+            <span class="tag dday cal-st">이번 주</span>
+          </div>
+          <div class="cal-days">
+            <div class="cal-day today">
+              <div class="cal-d">12/14<em>월 · 오늘</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">마이애미 G20 개막</span><span class="tag calm">정책</span></div>
+                <div class="cal-it"><span class="cal-t">산업부–현대차·기아 전기차 생태계 협약식</span><span class="cal-x">14:30</span></div>
+                <div class="cal-it"><span class="cal-t">오라클 실적 발표</span><span class="tag info">실적</span><span class="cal-x">한국시간 15일 06:10</span></div>
+              </div>
+            </div>
+            <div class="cal-day">
+              <div class="cal-d">12/15<em>화</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">미중 정상 마러라고 만찬</span><span class="cal-x">미국 15일 저녁 · 한국 16일 아침</span></div>
+                <div class="cal-it"><span class="cal-t">과기부·KISA 보안 AI 사업설명회 (1,200억)</span><span class="tag calm">정책</span><span class="cal-x">14:00</span></div>
+                <div class="cal-it"><span class="cal-t">‘모두의 AI’ 정식 출시</span></div>
+              </div>
+            </div>
+            <div class="cal-day">
+              <div class="cal-d">12/16<em>수</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">분산에너지법 시행령 시행</span><span class="tag calm">정책</span></div>
+                <div class="cal-it"><span class="cal-t">美 11월 소매판매</span><span class="tag info">지표</span></div>
+              </div>
+            </div>
+            <div class="cal-day">
+              <div class="cal-d">12/17<em>목</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">美 상원 러트닉 상무장관 청문회</span></div>
+                <div class="cal-it"><span class="cal-t">마이크론 실적 발표</span><span class="tag info">실적</span><span class="cal-x">美 장 마감 후 → 한국 18일 06:00</span></div>
+                <div class="cal-it"><span class="cal-t">ECB · 영란은행 금리 결정</span><span class="tag warn">금리</span></div>
+              </div>
+            </div>
+            <div class="cal-day">
+              <div class="cal-d">12/18<em>금</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">일본은행(BOJ) 금리 결정</span><span class="tag warn">금리</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 넷째 주 & 연말 (미래) -->
+        <div class="cal-week">
+          <div class="cal-h">
+            <h3>12월 넷째 주 · 연말</h3>
+            <span class="cal-rng">12/21 ~ 12/31</span>
+            <span class="tag warn cal-st">미래 일정</span>
+          </div>
+          <div class="cal-days">
+            <div class="cal-day">
+              <div class="cal-d">12/24<em>목</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">美 증시 조기 마감 (크리스마스 이브)</span><span class="tag warn">휴장</span></div>
+              </div>
+            </div>
+            <div class="cal-day">
+              <div class="cal-d">12/25<em>금</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">성탄절 휴장</span><span class="tag warn">휴장</span></div>
+              </div>
+            </div>
+            <div class="cal-day">
+              <div class="cal-d">12/28<em>월</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">대주주 양도세 확정 D-Day</span><span class="tag dday">D-Day</span><span class="cal-x">결제일 기준</span></div>
+              </div>
+            </div>
+            <div class="cal-day">
+              <div class="cal-d">12/29<em>화</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">12월 결산 배당기준일</span><span class="tag info">배당</span></div>
+                <div class="cal-it"><span class="cal-t">중국 휴머노이드 로봇 수출허가제 시행</span></div>
+              </div>
+            </div>
+            <div class="cal-day">
+              <div class="cal-d">12/30<em>수</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">2026년 국내 증시 폐장</span><span class="tag warn">폐장</span><span class="cal-x">배당락일</span></div>
+              </div>
+            </div>
+            <div class="cal-day">
+              <div class="cal-d">12/31<em>목</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">국내 증시 연말 휴장</span><span class="tag warn">휴장</span></div>
+                <div class="cal-it"><span class="cal-t">CDMO 특별법 시행</span><span class="tag calm">정책</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note cal-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span>미국·유럽 현지 일정은 한국 시간으로 옮겨 적었고, 옆에 현지 날짜를 함께 적었습니다. 시각이 없는 항목은 발표 시각이 아직 확정되지 않았고, 미래 일정은 변경될 수 있습니다.</span>
+      </div>
+    </section>
+
+    <!-- 07 투자이론 · 쇼츠 아카이브 -->
+    <section class="sec" id="theory" data-cat="theory">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">07</span>
           <h2>투자이론 · 유튜브 쇼츠 아카이브</h2>
           <span class="hint">직접 쓴 글 5편 · 최근 쇼츠 3편</span>
         </div>
@@ -966,11 +1282,11 @@ html[data-theme="dark"] .btn-send{color:#08111F;background:linear-gradient(150de
       </div>
     </section>
 
-    <!-- 06 문의 · 알림 구독 -->
+    <!-- 08 문의 · 알림 구독 -->
     <section class="sec" id="contact" data-cat="contact">
       <div class="sec-head">
         <div class="sec-title">
-          <span class="sec-num">06</span>
+          <span class="sec-num">08</span>
           <h2>문의 · 알림 구독</h2>
           <span class="hint">장전 브리핑을 메일로 받아보세요</span>
         </div>
