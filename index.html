@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>같은폼다른공 · 마켓 보드 | 2026.12.15 개장 전 브리핑</title>
+<title>같은폼다른공 · 마켓 보드 | 2026.12.15 10:15 장중 · 10점 랭킹 TOP 5</title>
 <meta name="description" content="매일 장전·장중 핵심 테마, 빅이벤트, 수급 선별 종목에 더해 투자이론·쇼츠 아카이브와 알림 구독까지 한 화면에 담은 공개 리서치 보드입니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -313,6 +313,52 @@ html[data-theme="dark"] .level.res{border-color:#4A2020;background:#2A1515}
 html[data-theme="dark"] .level.res dd{color:#FCA5A5}
 .level.sup dd{color:var(--down)}
 html[data-theme="dark"] .level.sup dd{color:#9CC0FF}
+
+/* ── 01 TOP 5 랭킹 ─────────────────────── */
+.sec-first{margin-top:16px}
+.rank{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.rank-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto 58px;gap:10px 16px;padding:14px 20px 14px 16px;border-top:1px solid var(--line-soft);align-items:center;position:relative}
+.rank-row:first-child{border-top:0}
+.rank-row.top{background:linear-gradient(90deg,rgba(220,38,38,.07),transparent 64%)}
+.rank-row.top::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#DC2626,#F97316)}
+html[data-theme="dark"] .rank-row.top{background:linear-gradient(90deg,rgba(255,107,107,.1),transparent 64%)}
+.rk-no{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--muted);text-align:center;letter-spacing:-.05em}
+.rank-row.top .rk-no{color:var(--up);font-size:17px}
+.rk-body{min-width:0}
+.rk-line{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.rk-nm{font-size:16.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.35}
+.rk-code{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:0}
+.rk-badge{font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 6px;letter-spacing:-.01em;white-space:nowrap}
+.rk-badge.core{color:var(--amber);background:var(--amber-bg)}
+html[data-theme="dark"] .rk-badge.core{color:#FCD34D;background:#3A2A08}
+.rk-badge.full{color:#fff;background:var(--up)}
+html[data-theme="dark"] .rk-badge.full{color:#2A0A0A;background:#FF8A8A}
+.rk-badge.new{color:var(--accent);background:rgba(29,78,216,.09)}
+html[data-theme="dark"] .rk-badge.new{color:#9CC0FF;background:rgba(127,168,255,.15)}
+.rk-why{margin-top:4px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.rk-why b{font-weight:700;color:var(--ink)}
+.rk-quote{display:flex;align-items:baseline;gap:8px;justify-content:flex-end;flex-wrap:wrap;text-align:right}
+.rk-px{font-family:var(--mono);font-size:16px;font-weight:600;letter-spacing:-.045em;color:var(--ink);white-space:nowrap}
+.rk-ch{font-family:var(--mono);font-size:12.5px;font-weight:600;white-space:nowrap}
+.rk-vol{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.rk-sc{display:flex;align-items:baseline;gap:1px;font-family:var(--mono);justify-content:flex-end}
+.rk-sc b{font-size:19px;font-weight:600;letter-spacing:-.045em;color:var(--ink)}
+.rk-sc span{font-size:10px;color:var(--muted)}
+.rank-row.top .rk-sc b{color:var(--up)}
+.rank-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 20px;border-top:1px dashed var(--line);background:var(--paper);font-size:11.5px;color:var(--muted)}
+.rank-foot .rf-l{font-size:10px;font-weight:800;color:var(--ink-2);background:var(--line-soft);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.rank-foot b{color:var(--ink);font-weight:800;font-size:12px}
+
+/* ── 지수 티커 · 갱신 시각 ─────────────── */
+.market-ticker{display:flex;align-items:stretch;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.ti{display:flex;align-items:center;gap:7px;padding:9px 15px;border-right:1px solid var(--line-soft);min-width:0;flex:1 1 0}
+.ti:last-child{border-right:0}
+.ti-n{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ti-p{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink);letter-spacing:-.04em;white-space:nowrap;margin-left:auto}
+.ti-c{font-family:var(--mono);font-size:11px;font-weight:600;white-space:nowrap}
+.market-stamp{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.market-stamp .live{width:6px;height:6px}
+.market-stamp .m-src{color:var(--muted);opacity:.85}
 
 /* schedule */
 .sched{padding:4px 0 6px;display:flex;flex-direction:column;justify-content:space-between}
@@ -637,6 +683,22 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
   .cal-day.today{padding-left:7px;padding-right:7px}
   .wday{padding:11px 12px 12px}
 }
+/* ── 01 랭킹 · 티커 반응형 ────────────── */
+@media (max-width:860px){
+  .market-ticker{overflow-x:auto;scrollbar-width:none}
+  .market-ticker::-webkit-scrollbar{display:none}
+  .ti{flex:0 0 auto;padding:8px 13px}
+}
+@media (max-width:760px){
+  .rank-row{grid-template-columns:22px minmax(0,1fr) auto;gap:5px 10px;padding:12px 15px 13px 12px}
+  .rk-no{grid-column:1;grid-row:1}
+  .rk-body{grid-column:2;grid-row:1}
+  .rk-quote{grid-column:2;grid-row:2;justify-content:flex-start;text-align:left}
+  .rk-sc{grid-column:3;grid-row:1;align-self:start;padding-top:1px}
+  .rk-nm{font-size:15.5px}
+  .rk-sc b{font-size:17px}
+  .rank-foot{padding:10px 15px}
+}
 </style>
 </head>
 <body>
@@ -654,10 +716,10 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       </div>
       <div class="nav-right">
         <div class="menu">
+          <a href="#pick">추천 TOP 5</a>
           <a href="#issue">이슈</a>
           <a href="#schedule">일정</a>
           <a href="#theme">테마</a>
-          <a href="#pick">추천</a>
           <a href="#weekly">주별 테마</a>
           <a href="#calendar">12월 캘린더</a>
           <a href="#theory">이론·쇼츠</a>
@@ -672,14 +734,14 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
 
     <div class="hero">
       <div class="hero-left">
-        <div class="eyebrow"><span class="live"></span>KOSPI · KOSDAQ 개장 전 브리핑</div>
+        <div class="eyebrow"><span class="live"></span>KOSPI · KOSDAQ 장중 브리핑</div>
         <h1>오늘의 테마와 수급을 <em>한 장</em>으로</h1>
-        <p>장전에 잡은 빅이벤트, 장중에 점수가 바뀐 테마, 수급으로 걸러낸 집중 종목을 같은 화면에 정리합니다.</p>
+        <p>장전에 잡은 빅이벤트, 장중에 점수가 바뀐 테마, 수급·우상향·파동으로 걸러낸 TOP 5 종목을 같은 화면에 정리합니다.</p>
         <div class="hero-meta">
-          <span class="chip"><span class="dot"></span>2026.12.15 08:30 기준</span>
-          <span class="chip">화요일 개장 전</span>
+          <span class="chip"><span class="dot"></span>2026.12.15 10:15 기준</span>
+          <span class="chip">화요일 장중</span>
+          <span class="chip">10점 랭킹 TOP 5 · 신고가 주도</span>
           <span class="chip">테마 4종 · 신규 후보 3건</span>
-          <span class="chip">속보·공시 3건 추가</span>
           <span class="chip">주별 테마 15거래일 · 12월 일정 32건</span>
         </div>
       </div>
@@ -689,66 +751,257 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
 </header>
 
 <div class="wrap">
-  <!-- 시장 요약 -->
+  <!-- 시장 요약 — market-data.json(깃허브 액션 15분 갱신)을 읽어 수치를 채운다. 실패하면 아래 정적 값 유지 -->
   <section class="market" aria-label="시장 한눈에 보기">
     <div class="market-card">
-      <div class="quote">
+      <div class="quote" data-quote="kospi">
         <div class="quote-top"><span class="q-name">코스피</span><span class="q-tag">KOSPI</span></div>
         <div class="q-values">
-          <span class="q-price">5,131.24</span>
-          <span class="q-chg up">▲ 1.32%</span>
+          <span class="q-price" data-f="price">4,969.72</span>
+          <span class="q-chg down" data-f="chg">▼ 3.15%</span>
         </div>
-        <div class="q-note">12/14 마감 · 5,100선 회복</div>
+        <div class="q-note" data-f="note">12/15 장중</div>
       </div>
-      <div class="quote">
+      <div class="quote" data-quote="kosdaq">
         <div class="quote-top"><span class="q-name">코스닥</span><span class="q-tag">KOSDAQ</span></div>
         <div class="q-values">
-          <span class="q-price">734.17</span>
-          <span class="q-chg up">▲ 3.71%</span>
+          <span class="q-price" data-f="price">723.38</span>
+          <span class="q-chg down" data-f="chg">▼ 1.47%</span>
         </div>
-        <div class="q-note">12/14 마감 · 중소형 성장주 강세</div>
+        <div class="q-note" data-f="note">12/15 장중</div>
       </div>
-      <div class="quote">
+      <div class="quote" data-quote="kospi200">
         <div class="quote-top"><span class="q-name">코스피200</span><span class="q-tag">KOSPI200</span></div>
         <div class="q-values">
-          <span class="q-price">785.42</span>
-          <span class="q-chg up">▲ 1.18%</span>
+          <span class="q-price" data-f="price">760.24</span>
+          <span class="q-chg down" data-f="chg">▼ 3.21%</span>
         </div>
-        <div class="q-note">12/14 마감 · 대형주 동반 상승</div>
+        <div class="q-note" data-f="note">12/15 장중</div>
       </div>
-      <div class="quote">
+      <div class="quote" data-quote="nasdaq">
         <div class="quote-top"><span class="q-name">나스닥</span><span class="q-tag">NASDAQ</span></div>
         <div class="q-values">
-          <span class="q-price">23,308.75</span>
-          <span class="q-chg down">▼ 1.18%</span>
+          <span class="q-price" data-f="price">23,308.75</span>
+          <span class="q-chg down" data-f="chg">▼ 1.18%</span>
         </div>
-        <div class="q-note">간밤 마감 · 오라클 시간외 +4%</div>
+        <div class="q-note" data-f="note">12/15 마감</div>
       </div>
+    </div>
+
+    <div class="market-ticker" aria-label="환율 · 해외지수">
+      <div class="ti" data-quote="usdkrw"><span class="ti-n">원/달러</span><span class="ti-p" data-f="price">1,330.80</span><span class="ti-c up" data-f="chg">+0.40%</span></div>
+      <div class="ti" data-quote="dow"><span class="ti-n">다우존스</span><span class="ti-p" data-f="price">48,499.55</span><span class="ti-c down" data-f="chg">-1.01%</span></div>
+      <div class="ti" data-quote="nq_fut"><span class="ti-n">나스닥100 선물</span><span class="ti-p" data-f="price">26,058.50</span><span class="ti-c up" data-f="chg">+0.27%</span></div>
+      <div class="ti" data-quote="wti"><span class="ti-n">WTI</span><span class="ti-p" data-f="price">77.04</span><span class="ti-c down" data-f="chg">-0.62%</span></div>
+      <div class="ti" data-quote="nikkei"><span class="ti-n">니케이225</span><span class="ti-p" data-f="price">58,279.06</span><span class="ti-c down" data-f="chg">-0.69%</span></div>
+    </div>
+
+    <div class="market-stamp">
+      <span class="live"></span>
+      <span data-market-stamp>12/15 10:21 기준 · 코스피 장중 · 나스닥 마감</span>
+      <span class="m-src">네이버 증권 · 하나은행 고시 · 15분 자동 갱신</span>
     </div>
   </section>
 
   <div class="controls">
     <div class="tabs" role="tablist" aria-label="게시물 필터">
       <button class="tab" role="tab" aria-selected="true" data-filter="all">전체</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="pick">추천 TOP 5</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="issue">이슈</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="schedule">일정</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="theme">테마</button>
-      <button class="tab" role="tab" aria-selected="false" data-filter="pick">추천</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="weekly">주별 테마</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="calendar">12월 캘린더</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="theory">이론·쇼츠</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="contact">문의·구독</button>
     </div>
-    <div class="controls-note"><b>2026.12.15 08:30</b> 스냅샷 · 개장 전 갱신</div>
+    <div class="controls-note"><b>2026.12.15 10:15</b> 스냅샷 · 지수는 15분마다 자동 갱신</div>
   </div>
 
   <main>
-    <!-- 01 이슈 + 일정 -->
+    <!-- 01 오늘의 추천 · 10점 랭킹 TOP 5 — 12/15 10:15 장중 스냅샷 -->
+    <section class="sec sec-first" id="pick" data-cat="pick">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">01</span>
+          <h2>오늘의 추천 · 10점 랭킹 TOP 5</h2>
+          <span class="hint">수급 3 · 우상향 3 · 파동 2 · 지지 2 · 이격도 감점 없음</span>
+        </div>
+        <span class="sec-aside">12/15 10:15 장중 · 5종목</span>
+      </div>
+
+      <div class="rank">
+        <article class="rank-row top">
+          <div class="rk-no">1</div>
+          <div class="rk-body">
+            <div class="rk-line">
+              <span class="rk-nm">매드업</span>
+              <span class="rk-code">0039P0</span>
+              <span class="rk-badge full">10.0 만점</span>
+              <span class="rk-badge new">52주 신고가</span>
+            </div>
+            <p class="rk-why">52주 신고가를 새로 쓴 자리에서 <b>20일 수익률 +83.1%</b>. 우상향 파동이 꺾이지 않았고 외국인·기관 순매수가 함께 붙었습니다.</p>
+          </div>
+          <div class="rk-quote">
+            <span class="rk-px">14,260</span>
+            <span class="rk-ch up">+13.81%</span>
+            <span class="rk-vol">대금 510억</span>
+          </div>
+          <div class="rk-sc"><b>10.0</b><span>점</span></div>
+        </article>
+
+        <article class="rank-row">
+          <div class="rk-no">2</div>
+          <div class="rk-body">
+            <div class="rk-line">
+              <span class="rk-nm">레인보우로보틱스</span>
+              <span class="rk-code">277810</span>
+              <span class="rk-badge core">★핵심군</span>
+            </div>
+            <p class="rk-why">외국인 3일 연속 순매수(+4.1만주) · 20일선 위 우상향 정배열 유지 — 피지컬 AI 대장주.</p>
+          </div>
+          <div class="rk-quote">
+            <span class="rk-px">579,000</span>
+            <span class="rk-ch up">+2.66%</span>
+            <span class="rk-vol">대금 418억</span>
+          </div>
+          <div class="rk-sc"><b>9.5</b><span>점</span></div>
+        </article>
+
+        <article class="rank-row">
+          <div class="rk-no">3</div>
+          <div class="rk-body">
+            <div class="rk-line">
+              <span class="rk-nm">쎄트렉아이</span>
+              <span class="rk-code">099320</span>
+              <span class="rk-badge core">★핵심군</span>
+            </div>
+            <p class="rk-why">외국인 3일 연속(+2.2만주)에 기관 순매수까지 붙어 52주 고점을 다시 돌파한 우상향 파동입니다.</p>
+          </div>
+          <div class="rk-quote">
+            <span class="rk-px">97,200</span>
+            <span class="rk-ch up">+4.18%</span>
+            <span class="rk-vol">대금 94.1억</span>
+          </div>
+          <div class="rk-sc"><b>9.0</b><span>점</span></div>
+        </article>
+
+        <article class="rank-row">
+          <div class="rk-no">4</div>
+          <div class="rk-body">
+            <div class="rk-line">
+              <span class="rk-nm">케이씨텍</span>
+              <span class="rk-code">281820</span>
+              <span class="rk-badge core">★핵심군</span>
+            </div>
+            <p class="rk-why">기관이 이틀 연속 매수(+5.8만주)하며 10만 원선에 안착, 그 위로 뚫는 파동이 나오는 자리입니다.</p>
+          </div>
+          <div class="rk-quote">
+            <span class="rk-px">104,700</span>
+            <span class="rk-ch up">+5.54%</span>
+            <span class="rk-vol">대금 88.9억</span>
+          </div>
+          <div class="rk-sc"><b>9.0</b><span>점</span></div>
+        </article>
+
+        <article class="rank-row">
+          <div class="rk-no">5</div>
+          <div class="rk-body">
+            <div class="rk-line">
+              <span class="rk-nm">LIG아큐버</span>
+              <span class="rk-code">073490</span>
+              <span class="rk-badge core">★핵심군</span>
+            </div>
+            <p class="rk-why">방산·통신 부품 우상향 지속 · 외국인 2일 연속 순매수 · 전고점에서 지지 확인.</p>
+          </div>
+          <div class="rk-quote">
+            <span class="rk-px">47,200</span>
+            <span class="rk-ch up">+1.72%</span>
+            <span class="rk-vol">대금 74.7억</span>
+          </div>
+          <div class="rk-sc"><b>9.0</b><span>점</span></div>
+        </article>
+
+        <div class="rank-foot">
+          <span class="rf-l">차순위</span>
+          <b>에스피지</b>
+          <span class="mono">114,600 · <span class="up">+5.82%</span> · 대금 685억 · 8.5점</span>
+        </div>
+      </div>
+
+      <div class="sub-head">
+        <h3>시간대별 추천 기록</h3>
+        <span>12/14~12/15 · 6개 시간대 · 최신이 위</span>
+        <i class="line"></i>
+      </div>
+
+      <div class="card hist">
+        <!-- RECOMMEND-HISTORY: 새 시간대 추천이 나오면 이 주석 바로 아래 맨 위에 .h-row를 하나씩 추가한다. 기존 기록은 지우지 않는다. -->
+        <div class="h-row now">
+          <div class="h-time">10:15<em>12/15 장중 · TOP 5 개편</em></div>
+          <div class="h-items">
+            <span class="h-item"><span class="h-rk">1</span><span class="h-nm">매드업</span><span class="h-px">14,260</span><span class="h-ch up">+13.81%</span><span class="h-sc">10.0점</span></span>
+            <span class="h-item"><span class="h-rk">2</span><span class="h-nm">레인보우로보틱스</span><span class="h-px">579,000</span><span class="h-ch up">+2.66%</span><span class="h-sc">9.5점</span></span>
+            <span class="h-item"><span class="h-rk">3</span><span class="h-nm">쎄트렉아이</span><span class="h-px">97,200</span><span class="h-ch up">+4.18%</span><span class="h-sc">9.0점</span></span>
+            <span class="h-item"><span class="h-rk">4</span><span class="h-nm">케이씨텍</span><span class="h-px">104,700</span><span class="h-ch up">+5.54%</span><span class="h-sc">9.0점</span></span>
+            <span class="h-item"><span class="h-rk">5</span><span class="h-nm">LIG아큐버</span><span class="h-px">47,200</span><span class="h-ch up">+1.72%</span><span class="h-sc">9.0점</span></span>
+          </div>
+        </div>
+        <div class="h-row">
+          <div class="h-time">07:00<em>12/15 개장 전 · 10점 랭킹</em></div>
+          <div class="h-items">
+            <span class="h-item"><span class="h-rk">1</span><span class="h-nm">대한항공</span><span class="h-sc">10.0점</span></span>
+            <span class="h-item"><span class="h-rk">2</span><span class="h-nm">아모레퍼시픽</span><span class="h-sc">10.0점</span></span>
+            <span class="h-item"><span class="h-rk">3</span><span class="h-nm">상신이디피</span><span class="h-sc">10.0점</span></span>
+            <span class="h-item"><span class="h-rk">4</span><span class="h-nm">AP위성</span><span class="h-sc">10.0점</span></span>
+            <span class="h-item"><span class="h-rk">5</span><span class="h-nm">아톤</span><span class="h-sc">9.0점</span></span>
+          </div>
+        </div>
+        <div class="h-row">
+          <div class="h-time">16:00<em>12/14 장 마감</em></div>
+          <div class="h-items">
+            <span class="h-item"><span class="h-nm">대한항공</span><span class="h-px">32,900</span><span class="h-ch up">+5.11%</span><span class="h-sc">52주 신고가</span></span>
+            <span class="h-item"><span class="h-nm">셀트리온</span><span class="h-px">226,500</span><span class="h-ch up">+4.14%</span><span class="h-sc">외인·기관 +449억</span></span>
+          </div>
+        </div>
+        <div class="h-row">
+          <div class="h-time">13:30<em>12/14 장중</em></div>
+          <div class="h-items">
+            <span class="h-item"><span class="h-nm">대한항공</span><span class="h-px">33,050</span><span class="h-ch up">+5.59%</span><span class="h-sc">9.5점</span></span>
+            <span class="h-item"><span class="h-nm">셀트리온</span><span class="h-px">224,500</span><span class="h-ch up">+3.22%</span><span class="h-sc">9.5점</span></span>
+          </div>
+        </div>
+        <div class="h-row">
+          <div class="h-time">10:30</div>
+          <div class="h-items">
+            <span class="h-item"><span class="h-nm">대한항공</span><span class="h-px">33,700</span><span class="h-ch up">+7.67%</span><span class="h-sc">9.5점</span></span>
+            <span class="h-item"><span class="h-nm">셀트리온</span><span class="h-px">224,000</span><span class="h-ch up">+2.99%</span><span class="h-sc">9.5점</span></span>
+          </div>
+        </div>
+        <div class="h-row">
+          <div class="h-time">09:15<em>개편 전 · 1~3위</em></div>
+          <div class="h-items">
+            <span class="h-item"><span class="h-rk">1</span><span class="h-nm">대한항공</span><span class="h-sc">10.0점</span></span>
+            <span class="h-item"><span class="h-rk">2</span><span class="h-nm">안랩</span><span class="h-sc">9.5점</span></span>
+            <span class="h-item"><span class="h-rk">3</span><span class="h-nm">셀트리온</span><span class="h-sc">9.0점</span></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="hist-cap">추천은 07:00 · 09:15 · 10:15 · 10:30 · 13:30 · 16:00처럼 시간대별로 새로 나오고, 지난 시간대 결과는 지우지 않고 이 기록에 계속 쌓입니다. 점수는 발표 시점 기준입니다.</p>
+
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span>점수는 수급 3 · 우상향 3 · 파동 2 · 지지 2를 합친 10점 만점 자체 채점입니다. 60일선·기준선 이격도는 감점에 넣지 않고, 같은 종목이라도 가격대와 수급이 바뀌면 점수도 달라집니다.</span>
+      </div>
+    </section>
+
+    <!-- 02 이슈 + 일정 -->
     <div class="grid-2" id="row-top">
       <section class="col-main sec" id="issue" data-cat="issue">
         <div class="sec-head">
           <div class="sec-title">
-            <span class="sec-num">01</span>
+            <span class="sec-num">02</span>
             <h2>오늘의 빅이벤트 · 주요 이슈</h2>
             <span class="hint">7건 · 08:30 기준 · 관련주 포함</span>
           </div>
@@ -879,7 +1132,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       <section class="col-side sec" id="schedule" data-cat="schedule">
         <div class="sec-head">
           <div class="sec-title">
-            <span class="sec-num">02</span>
+            <span class="sec-num">03</span>
             <h2>이번 주 정책 · 공식 일정</h2>
           </div>
         </div>
@@ -926,11 +1179,11 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       </section>
     </div>
 
-    <!-- 02 테마 -->
+    <!-- 04 테마 -->
     <section class="sec" id="theme" data-cat="theme">
       <div class="sec-head">
         <div class="sec-title">
-          <span class="sec-num">03</span>
+          <span class="sec-num">04</span>
           <h2>오늘의 테마 채점</h2>
           <span class="hint">5점 만점 · 뉴스·수급·지속성 기준</span>
         </div>
@@ -1016,144 +1269,6 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       </div>
     </section>
 
-    <!-- 03 추천 -->
-    <section class="sec" id="pick" data-cat="pick">
-      <div class="sec-head">
-        <div class="sec-title">
-          <span class="sec-num">04</span>
-          <h2>07:30 개장 전 집중 추천 종목</h2>
-          <span class="hint">수급·거래대금·자리 기준 선별</span>
-        </div>
-        <span class="sec-aside">2종목 · 대형 수급형 10.0점</span>
-      </div>
-      <div class="picks">
-        <article class="pick">
-          <div class="pick-top">
-            <div class="p-row1">
-              <span class="p-rank">01</span>
-              <span class="p-kind">대형 수급형 · 돌파</span>
-              <div class="p-score"><b>10.0</b><span>점</span></div>
-            </div>
-            <div class="p-name">
-              <h3>대한항공</h3>
-              <span class="p-code">003490</span>
-            </div>
-            <div class="p-quote">
-              <span class="p-price">32,900</span>
-              <span class="p-chg up">▲ 5.11%</span>
-              <span class="p-meta">52주 신고가</span>
-            </div>
-          </div>
-          <dl class="p-metrics">
-            <div class="p-metric"><dt>외국인 3일</dt><dd>+124.5만주</dd></div>
-            <div class="p-metric"><dt>기관 3일</dt><dd>+44.9만주</dd></div>
-          </dl>
-          <div class="p-body">
-            <ul class="p-why">
-              <li>12/14 +5.11%로 52주 신고가, 외국인·기관 동반 순매수</li>
-              <li>60일선 +10.1% · 26일 기준선 +5.8%로 이격 부담은 아직 작은 편</li>
-              <li>간밤 브렌트유 85달러대 반등 → 시초가에 32,000원대 지지 확인</li>
-            </ul>
-            <dl class="levels">
-              <div class="level sup"><dt>1차 지지</dt><dd>32,600</dd></div>
-              <div class="level sup"><dt>최종 지지</dt><dd>31,250</dd></div>
-              <div class="level res"><dt>저항</dt><dd>33,900</dd></div>
-            </dl>
-          </div>
-        </article>
-
-        <article class="pick">
-          <div class="pick-top">
-            <div class="p-row1">
-              <span class="p-rank">02</span>
-              <span class="p-kind">대형 수급형 · 60일선 안정</span>
-              <div class="p-score"><b>10.0</b><span>점</span></div>
-            </div>
-            <div class="p-name">
-              <h3>아모레퍼시픽</h3>
-              <span class="p-code">090430</span>
-            </div>
-            <div class="p-quote">
-              <span class="p-price">144,500</span>
-              <span class="p-chg up">▲ 1.47%</span>
-              <span class="p-meta">거래대금 267억</span>
-            </div>
-          </div>
-          <dl class="p-metrics">
-            <div class="p-metric"><dt>기관 수급</dt><dd>2일 연속 +3.9만주</dd></div>
-            <div class="p-metric"><dt>60일선</dt><dd>+6.3% 위</dd></div>
-          </dl>
-          <div class="p-body">
-            <ul class="p-why">
-              <li>기관 2일 연속 순매수(+38,821주), 외국인은 아직 매수로 돌지 않음</li>
-              <li>60일선 +6.3% · 26일 기준선 +4.4%로 과열 아닌 안정권</li>
-              <li>기관 매수가 하루 더 이어지는지가 지속 판단 기준</li>
-            </ul>
-            <dl class="levels">
-              <div class="level sup"><dt>1차 지지</dt><dd>142,200</dd></div>
-              <div class="level sup"><dt>최종 지지</dt><dd>138,450</dd></div>
-              <div class="level res"><dt>저항</dt><dd>147,500</dd></div>
-            </dl>
-          </div>
-        </article>
-      </div>
-
-      <div class="sub-head">
-        <h3>시간대별 추천 기록</h3>
-        <span>12/14~12/15 · 5개 시간대 · 최신이 위</span>
-        <i class="line"></i>
-      </div>
-
-      <div class="card hist">
-        <!-- RECOMMEND-HISTORY: 새 시간대 추천이 나오면 이 주석 바로 아래 맨 위에 .h-row를 하나씩 추가한다. 기존 기록은 지우지 않는다. -->
-        <div class="h-row now">
-          <div class="h-time">07:00<em>12/15 개장 전 · 10점 랭킹</em></div>
-          <div class="h-items">
-            <span class="h-item"><span class="h-rk">1</span><span class="h-nm">대한항공</span><span class="h-sc">10.0점</span></span>
-            <span class="h-item"><span class="h-rk">2</span><span class="h-nm">아모레퍼시픽</span><span class="h-sc">10.0점</span></span>
-            <span class="h-item"><span class="h-rk">3</span><span class="h-nm">상신이디피</span><span class="h-sc">10.0점</span></span>
-            <span class="h-item"><span class="h-rk">4</span><span class="h-nm">AP위성</span><span class="h-sc">10.0점</span></span>
-            <span class="h-item"><span class="h-rk">5</span><span class="h-nm">아톤</span><span class="h-sc">9.0점</span></span>
-          </div>
-        </div>
-        <div class="h-row">
-          <div class="h-time">16:00<em>12/14 장 마감</em></div>
-          <div class="h-items">
-            <span class="h-item"><span class="h-nm">대한항공</span><span class="h-px">32,900</span><span class="h-ch up">+5.11%</span><span class="h-sc">52주 신고가</span></span>
-            <span class="h-item"><span class="h-nm">셀트리온</span><span class="h-px">226,500</span><span class="h-ch up">+4.14%</span><span class="h-sc">외인·기관 +449억</span></span>
-          </div>
-        </div>
-        <div class="h-row">
-          <div class="h-time">13:30<em>12/14 장중</em></div>
-          <div class="h-items">
-            <span class="h-item"><span class="h-nm">대한항공</span><span class="h-px">33,050</span><span class="h-ch up">+5.59%</span><span class="h-sc">9.5점</span></span>
-            <span class="h-item"><span class="h-nm">셀트리온</span><span class="h-px">224,500</span><span class="h-ch up">+3.22%</span><span class="h-sc">9.5점</span></span>
-          </div>
-        </div>
-        <div class="h-row">
-          <div class="h-time">10:30</div>
-          <div class="h-items">
-            <span class="h-item"><span class="h-nm">대한항공</span><span class="h-px">33,700</span><span class="h-ch up">+7.67%</span><span class="h-sc">9.5점</span></span>
-            <span class="h-item"><span class="h-nm">셀트리온</span><span class="h-px">224,000</span><span class="h-ch up">+2.99%</span><span class="h-sc">9.5점</span></span>
-          </div>
-        </div>
-        <div class="h-row">
-          <div class="h-time">09:15<em>개편 전 · 1~3위</em></div>
-          <div class="h-items">
-            <span class="h-item"><span class="h-rk">1</span><span class="h-nm">대한항공</span><span class="h-sc">10.0점</span></span>
-            <span class="h-item"><span class="h-rk">2</span><span class="h-nm">안랩</span><span class="h-sc">9.5점</span></span>
-            <span class="h-item"><span class="h-rk">3</span><span class="h-nm">셀트리온</span><span class="h-sc">9.0점</span></span>
-          </div>
-        </div>
-      </div>
-
-      <p class="hist-cap">추천은 07:00 · 09:15 · 10:30 · 13:30 · 16:00처럼 시간대별로 새로 나오고, 지난 시간대 결과는 지우지 않고 이 기록에 계속 쌓입니다. 점수는 발표 시점 기준입니다.</p>
-
-      <div class="note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        <span>점수는 뉴스·수급·자리·거래대금을 5개 항목으로 나눠 매긴 자체 채점입니다. 같은 종목이라도 가격대와 수급이 바뀌면 점수도 달라집니다.</span>
-      </div>
-    </section>
 
     <!-- 05 주별 테마 흐름 · 요일별 주도 테마 -->
     <section class="sec" id="weekly" data-cat="weekly">
@@ -1640,8 +1755,8 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
         <p class="f-desc">매일 장전·장중 핵심 테마, 빅이벤트, 수급 선별 종목을 한 화면에 정리하는 공개 리서치 보드입니다.</p>
       </div>
       <div class="f-right">
-        <b>2026.12.15 08:30 기준</b>
-        개장 전 스냅샷 · 장중 갱신
+        <b>2026.12.15 10:15 기준</b>
+        장중 스냅샷 · 지수 자동 갱신
       </div>
     </div>
     <p class="disclaimer">
@@ -1717,6 +1832,47 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       form.querySelector('#cName').focus();
     });
   }
+})();
+</script>
+<script>
+/* 지수 자동 갱신 — market-data.json(깃허브 액션 15분 주기) 읽기. 실패하면 HTML 정적 값 그대로 남는다. */
+(function(){
+  function setText(box,f,txt){
+    var el=box.querySelector('[data-f="'+f+'"]');
+    if(el&&txt!=null&&txt!=='') el.textContent=txt;
+  }
+  function ratioText(box,r){
+    var abs=Math.abs(r).toFixed(2)+'%';
+    if(box.classList.contains('ti')) return (r>0?'+':r<0?'-':'')+abs;
+    return (r>0?'▲ ':r<0?'▼ ':'')+abs;
+  }
+  function render(d){
+    if(!d) return;
+    (d.quotes||[]).forEach(function(q){
+      var box=document.querySelector('[data-quote="'+q.key+'"]');
+      if(!box) return;
+      setText(box,'price',q.price);
+      setText(box,'note',q.note);
+      var r=Number(String(q.ratio==null?'0':q.ratio).replace(/,/g,''))||0;
+      var chg=box.querySelector('[data-f="chg"]');
+      if(chg){
+        chg.textContent=ratioText(box,r);
+        chg.classList.remove('up','down');
+        if(r>0) chg.classList.add('up'); else if(r<0) chg.classList.add('down');
+      }
+    });
+    var stamp=document.querySelector('[data-market-stamp]');
+    if(stamp&&d.stamp) stamp.textContent=d.stamp;
+    document.documentElement.setAttribute('data-market','live');
+  }
+  function load(){
+    fetch('market-data.json?v='+Date.now(),{cache:'no-store'})
+      .then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
+      .then(render)
+      .catch(function(){ /* 정적 값 유지 */ });
+  }
+  load();
+  setInterval(load, 5*60*1000);
 })();
 </script>
 </body>

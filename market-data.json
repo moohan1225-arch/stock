@@ -1,0 +1,97 @@
+{
+  "stamp": "12/15 10:21 기준 · 코스피 장중 · 나스닥 마감",
+  "generatedAt": "2026-12-15T10:21:13+09:00",
+  "source": "네이버 증권(m.stock.naver.com) · 하나은행 고시",
+  "quotes": [
+    {
+      "key": "kospi",
+      "name": "코스피",
+      "price": "4,969.72",
+      "ratio": "-3.15",
+      "dir": "down",
+      "status": "OPEN",
+      "note": "12/15 장중",
+      "tradedAt": "2026-12-15T10:21:00+09:00"
+    },
+    {
+      "key": "kosdaq",
+      "name": "코스닥",
+      "price": "723.38",
+      "ratio": "-1.47",
+      "dir": "down",
+      "status": "OPEN",
+      "note": "12/15 장중",
+      "tradedAt": "2026-12-15T10:20:00+09:00"
+    },
+    {
+      "key": "kospi200",
+      "name": "코스피200",
+      "price": "760.24",
+      "ratio": "-3.21",
+      "dir": "down",
+      "status": "OPEN",
+      "note": "12/15 장중",
+      "tradedAt": "2026-12-15T10:21:00+09:00"
+    },
+    {
+      "key": "nasdaq",
+      "name": "나스닥",
+      "price": "23,308.75",
+      "ratio": "-1.18",
+      "dir": "down",
+      "status": "CLOSE",
+      "note": "12/15 마감",
+      "tradedAt": "2026-12-14T17:15:59-05:00"
+    },
+    {
+      "key": "usdkrw",
+      "name": "원/달러",
+      "price": "1,330.80",
+      "ratio": "0.40",
+      "dir": "up",
+      "status": "OPEN",
+      "note": "12/15 장중",
+      "tradedAt": "2026-12-15T10:17:34+09:00"
+    },
+    {
+      "key": "dow",
+      "name": "다우존스",
+      "price": "48,499.55",
+      "ratio": "-1.01",
+      "dir": "down",
+      "status": "CLOSE",
+      "note": "12/15 마감",
+      "tradedAt": "2026-12-14T16:53:36-05:00"
+    },
+    {
+      "key": "nq_fut",
+      "name": "나스닥100 선물",
+      "price": "26,058.50",
+      "ratio": "0.27",
+      "dir": "up",
+      "status": "OPEN",
+      "note": "12/15 장중",
+      "tradedAt": "2026-12-14T19:11:12-06:00"
+    },
+    {
+      "key": "wti",
+      "name": "WTI",
+      "price": "77.04",
+      "ratio": "-0.62",
+      "dir": "down",
+      "status": "OPEN",
+      "note": "12/15 장중",
+      "tradedAt": "2026-12-14T19:10:16-06:00"
+    },
+    {
+      "key": "nikkei",
+      "name": "니케이225",
+      "price": "58,279.06",
+      "ratio": "-0.69",
+      "dir": "down",
+      "status": "OPEN",
+      "note": "12/15 장중",
+      "tradedAt": "2026-12-15T10:06:12+09:00"
+    }
+  ]
+}
