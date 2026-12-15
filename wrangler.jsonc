@@ -1,0 +1,5 @@
+{
+  "name": "stock-market-proxy",
+  "main": "cloudflare-worker/worker.js",
+  "compatibility_date": "2026-12-15"
+}

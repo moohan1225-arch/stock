@@ -1835,8 +1835,9 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
 })();
 </script>
 <script>
-/* 지수 자동 갱신 — market-data.json(깃허브 액션 15분 주기) 읽기. 실패하면 HTML 정적 값 그대로 남는다. */
+/* 지수 실시간 갱신 — Cloudflare Worker 1순위, 실패 시 market-data.json 폴백. */
 (function(){
+  var LIVE_URL='https://stock-market-proxy.moohan1225.workers.dev/';
   function setText(box,f,txt){
     var el=box.querySelector('[data-f="'+f+'"]');
     if(el&&txt!=null&&txt!=='') el.textContent=txt;
@@ -1865,14 +1866,20 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
     if(stamp&&d.stamp) stamp.textContent=d.stamp;
     document.documentElement.setAttribute('data-market','live');
   }
-  function load(){
-    fetch('market-data.json?v='+Date.now(),{cache:'no-store'})
+  function loadFallback(){
+    return fetch('market-data.json?v='+Date.now(),{cache:'no-store'})
       .then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
       .then(render)
       .catch(function(){ /* 정적 값 유지 */ });
   }
+  function load(){
+    fetch(LIVE_URL+'?v='+Date.now(),{cache:'no-store'})
+      .then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
+      .then(function(d){ if(!d||!d.quotes||!d.quotes.length) throw new Error('empty'); render(d); })
+      .catch(loadFallback);
+  }
   load();
-  setInterval(load, 5*60*1000);
+  setInterval(load, 60*1000);
 })();
 </script>
 </body>
