@@ -757,7 +757,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
 </header>
 
 <div class="wrap">
-  <!-- 시장 요약 — market-data.json(깃허브 액션 15분 갱신)을 읽어 수치를 채운다. 실패하면 아래 정적 값 유지 -->
+  <!-- 시장 요약 — 페이지 로드·새로고침 시 Cloudflare Worker(stock-market-proxy)로 네이버 증권 실시간 지수를 받아 수치를 채운다. 실패하면 market-data.json(백업, 2시간 주기 갱신)으로 폴백하고, 그것도 실패하면 아래 정적 값을 유지한다. -->
   <section class="market" aria-label="시장 한눈에 보기">
     <div class="market-card">
       <div class="quote" data-quote="kospi">
@@ -805,7 +805,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
     <div class="market-stamp">
       <span class="live"></span>
       <span data-market-stamp>12/15 18:20 기준 · 코스피 마감 · 나스닥 마감</span>
-      <span class="m-src">네이버 증권 · 하나은행 고시 · 15분 자동 갱신</span>
+      <span class="m-src">네이버 증권 · 하나은행 고시 · 새로고침 시 실시간 지수 반영</span>
     </div>
   </section>
 
@@ -821,7 +821,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       <button class="tab" role="tab" aria-selected="false" data-filter="theory">이론·쇼츠</button>
       <button class="tab" role="tab" aria-selected="false" data-filter="contact">문의·구독</button>
     </div>
-    <div class="controls-note"><b>2026.12.15 16:00 마감</b> 스냅샷 · 지수는 15분마다 자동 갱신</div>
+    <div class="controls-note"><b>2026.12.15 16:00 마감 · 12/16 개장 전 반영</b> 스냅샷 · 지수는 새로고침 시 실시간 반영</div>
   </div>
 
   <main>
@@ -1801,8 +1801,8 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
         <p class="f-desc">매일 장전·장중 핵심 테마, 빅이벤트, 수급 선별 종목을 한 화면에 정리하는 공개 리서치 보드입니다.</p>
       </div>
       <div class="f-right">
-        <b>2026.12.15 16:00 마감 기준</b>
-        장 마감 스냅샷 · 지수 자동 갱신
+        <b>2026.12.15 16:00 마감 · 12/16 개장 전 반영</b>
+        스냅샷 · 지수는 새로고침 시 실시간 반영
       </div>
     </div>
     <p class="disclaimer">
