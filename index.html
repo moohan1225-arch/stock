@@ -373,6 +373,8 @@ html[data-theme="dark"] .rk-badge.new{color:#9CC0FF;background:rgba(127,168,255,
 .d-item:first-child{margin-top:0}
 .d-time{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);flex:0 0 auto;padding-top:2px;min-width:38px}
 .day.today .d-time{color:var(--accent)}
+.day.past .d-item,.day.past .d-time,.day.past .d-date{color:var(--muted)}
+.day.past .d-date em{color:var(--teal)}
 
 /* footnote */
 .note{
@@ -656,6 +658,9 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
 .cal-d em{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px}
 .cal-day.today{background:linear-gradient(90deg,rgba(29,78,216,.06),transparent 76%);border-radius:9px;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px}
 .cal-day.today .cal-d,.cal-day.today .cal-d em{color:var(--accent)}
+.cal-day.past .cal-d{color:var(--muted)}
+.cal-day.past .cal-d em{color:var(--teal)}
+.cal-day.past .cal-t{color:var(--ink-2)}
 .cal-items{display:flex;flex-direction:column;gap:6px;min-width:0}
 .cal-it{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0}
 .cal-t{font-size:12.9px;font-weight:700;color:var(--ink);line-height:1.5;letter-spacing:-.01em}
@@ -1071,9 +1076,9 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
           <article class="event">
             <div class="e-num">4</div>
             <div class="e-body">
-              <div class="e-title">[D-1] 내일(12/16) 오전 트럼프-시진핑 마러라고 단독 만찬 &amp; 국내 3대 정책</div>
-              <p class="e-desc">한국시간 내일 오전 마이애미 마러라고에서 트럼프-시진핑 단독 만찬이 열립니다. 1월 10일 만료되는 관세 휴전 연장과 희토류·미 원유 정제 문제가 논의될 것으로 전해졌고 한미 약식회담 성사 여부도 주목됩니다. 국내에서는 같은 날 햇빛소득마을 전력망 우선 접속 시행, 10:00 MSCI 선진국지수 TF, 14:00 국가바이오혁신위 제2차 전체회의가 예정돼 있습니다.</p>
-              <div class="e-tags"><span class="tag dday">D-1</span><span class="tag info">미·중 정상</span><span class="tag calm">국내 3대 정책</span></div>
+              <div class="e-title">[오늘] 12/16 오전 트럼프-시진핑 마러라고 단독 만찬 &amp; 국내 3대 정책</div>
+              <p class="e-desc">한국시간 오늘 오전(미국 15일 저녁) 마이애미 마러라고에서 트럼프-시진핑 단독 만찬이 열립니다. 1월 10일 만료되는 관세 휴전 연장과 희토류·미 원유 정제 문제가 논의될 것으로 전해졌고 한미 약식회담 성사 여부도 주목됩니다. 국내에서는 같은 날 햇빛소득마을 전력망 우선 접속 시행, 10:00 MSCI 선진국지수 TF, 14:00 국가바이오혁신위 제2차 전체회의가 예정돼 있습니다.</p>
+              <div class="e-tags"><span class="tag dday">오늘</span><span class="tag info">미·중 정상</span><span class="tag calm">국내 3대 정책</span></div>
               <div class="e-rel">
                 <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">전력망·신재생 / 바이오 / 반도체·중국 소비주</span></div>
                 <ul class="e-rel-list">
@@ -1096,36 +1101,49 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
           </div>
         </div>
         <div class="card sched">
-          <div class="day today">
-            <div class="d-date">12/15<em>화 · 오늘</em></div>
+          <div class="day past">
+            <div class="d-date">12/14<em>월 · 완료</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">14:30</span><span>산업부–현대차·기아 전기차 생태계 협약식(세액공제 최대 50%)</span></div>
+              <div class="d-item"><span class="d-time">—</span><span>‘모두의 AI’ 공개행사 · 클라우드·데이터 진흥주간 개막</span></div>
+            </div>
+          </div>
+          <div class="day past">
+            <div class="d-date">12/15<em>화 · 완료</em></div>
             <div class="d-items">
               <div class="d-item"><span class="d-time">10:00</span><span>금융위 전자금융거래법 시행령 국무회의</span></div>
               <div class="d-item"><span class="d-time">14:00</span><span>KISA 보안 AI(특파모) 1,200억 사업설명회</span></div>
               <div class="d-item"><span class="d-time">15:30</span><span>조선업 노사정 공동선언식(프레스센터)</span></div>
               <div class="d-item"><span class="d-time">—</span><span>‘모두의 AI’ 정식 출시 · 부처 업무보고 시작</span></div>
-              <div class="d-item"><span class="d-time">—</span><span>미중 마러라고 만찬(한국 16일 아침)</span></div>
+              <div class="d-item"><span class="d-time">—</span><span>美 BIS 양자·반도체 4개 기술 수출통제 발효</span></div>
+            </div>
+          </div>
+          <div class="day today">
+            <div class="d-date">12/16<em>수 · 오늘</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">10:00</span><span>재경부 외환건전성협의회 겸 MSCI 선진국지수 편입 TF (보도 15:00)</span></div>
+              <div class="d-item"><span class="d-time">10:00</span><span>과기정통부 AI반도체 미래기술컨퍼런스</span></div>
+              <div class="d-item"><span class="d-time">10:30</span><span>과기정통부 국가전략기술 서밋 (14:00 2045 프론티어 전략위)</span></div>
+              <div class="d-item"><span class="d-time">14:00</span><span>국가바이오혁신위원회 제2차 전체회의</span></div>
+              <div class="d-item"><span class="d-time">—</span><span>「전기사업법」·「분산에너지법」 시행령 시행(햇빛소득마을 전력망 우선접속)</span></div>
+              <div class="d-item"><span class="d-time">—</span><span>미·중 정상 마러라고 단독 만찬(미국 15일 저녁 · 관세 휴전·희토류)</span></div>
+              <div class="d-item"><span class="d-time">22:30</span><span>美 11월 소매판매</span></div>
             </div>
           </div>
           <div class="day">
-            <div class="d-date">12/16<em>수</em></div>
+            <div class="d-date">12/17<em>목 · 내일</em></div>
             <div class="d-items">
-              <div class="d-item"><span class="d-time">10:00</span><span>외환건전성협의회 · MSCI 선진국지수 TF</span></div>
-              <div class="d-item"><span class="d-time">14:00</span><span>국가바이오혁신위 제2차 전체회의</span></div>
-              <div class="d-item"><span class="d-time">—</span><span>분산에너지법 시행령(햇빛소득마을 우선접속)</span></div>
-              <div class="d-item"><span class="d-time">—</span><span>美 11월 소매판매</span></div>
-            </div>
-          </div>
-          <div class="day">
-            <div class="d-date">12/17<em>목</em></div>
-            <div class="d-items">
-              <div class="d-item"><span class="d-time">—</span><span>러트닉 상무장관 청문회</span></div>
-              <div class="d-item"><span class="d-time">—</span><span>마이크론 실적 · ECB/영란은행 금리</span></div>
+              <div class="d-item"><span class="d-time">23:00</span><span>러트닉 미 상무장관 상원 은행위 공개 청문회 — 엔비디아 중국 우회 수출통제(미 동부 09:00)</span></div>
+              <div class="d-item"><span class="d-time">22:15</span><span>ECB 금리 결정(영란은행 동시)</span></div>
+              <div class="d-item"><span class="d-time">—</span><span>재경부 그린북(최근 경제동향)</span></div>
             </div>
           </div>
           <div class="day">
             <div class="d-date">12/18<em>금</em></div>
             <div class="d-items">
-              <div class="d-item"><span class="d-time">—</span><span>일본은행(BOJ) 금리 결정</span></div>
+              <div class="d-item"><span class="d-time">06:00</span><span>마이크론 실적(美 17일 장마감 후)</span></div>
+              <div class="d-item"><span class="d-time">낮</span><span>일본은행(BOJ) 금리 결정</span></div>
+              <div class="d-item"><span class="d-time">—</span><span>통계청 소비자물가(CPI) 개편</span></div>
             </div>
           </div>
           <div class="day">
@@ -1408,7 +1426,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
           <h2>12월 증시 빅이벤트 캘린더</h2>
           <span class="hint">지난 주 → 이번 주 → 연말까지</span>
         </div>
-        <span class="sec-aside">4주 · 33건</span>
+        <span class="sec-aside">4주 · 36건</span>
       </div>
 
       <div class="cal">
@@ -1435,8 +1453,8 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             <span class="tag dday cal-st">이번 주</span>
           </div>
           <div class="cal-days">
-            <div class="cal-day">
-              <div class="cal-d">12/14<em>월 · 지난 장</em></div>
+            <div class="cal-day past">
+              <div class="cal-d">12/14<em>월 · 완료</em></div>
               <div class="cal-items">
                 <div class="cal-it"><span class="cal-t">산업부–현대차·기아 전기차 생태계 협약식(국내생산 세액공제 최대 50%)</span><span class="tag calm">정책</span><span class="cal-x">14:30</span></div>
                 <div class="cal-it"><span class="cal-t">마이애미 G20 정상회의 개막</span><span class="cal-x">~12/16</span></div>
@@ -1444,8 +1462,8 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
                 <div class="cal-it"><span class="cal-t">코스피 5,131.24(+1.32%)·코스닥 734.17(+3.71%) 마감</span><span class="cal-x">보안 상한가 4곳 · 대한항공 52주 신고가</span></div>
               </div>
             </div>
-            <div class="cal-day today">
-              <div class="cal-d">12/15<em>화 · 오늘</em></div>
+            <div class="cal-day past">
+              <div class="cal-d">12/15<em>화 · 완료</em></div>
               <div class="cal-items">
                 <div class="cal-it"><span class="cal-t">과기부·KISA 보안 AI(특파모) 사업설명회 1,200억</span><span class="tag calm">정책</span><span class="cal-x">14:00</span></div>
                 <div class="cal-it"><span class="cal-t">조선업 노사정 공동선언식</span><span class="cal-x">15:30 · 프레스센터</span></div>
@@ -1455,28 +1473,31 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
                 <div class="cal-it"><span class="cal-t">코스피 5,010.04(-2.36%)·코스닥 740.52(+0.86%) 마감</span><span class="cal-x">피지컬 AI 로봇·지역화폐 강세 · 항공 -7.29%</span></div>
               </div>
             </div>
-            <div class="cal-day">
-              <div class="cal-d">12/16<em>수 · 내일</em></div>
+            <div class="cal-day today">
+              <div class="cal-d">12/16<em>수 · 오늘</em></div>
               <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">미·중 정상 트럼프-시진핑 마러라고 단독 만찬 — 관세 휴전 연장·희토류·미 원유 정제</span><span class="tag dday">D-1</span><span class="cal-x">한국시간 오전 · 미국 15일 저녁</span></div>
-                <div class="cal-it"><span class="cal-t">「전기사업법」·「분산에너지법」 시행령 시행 — 햇빛소득마을 전력망 우선접속</span><span class="tag calm">정책</span></div>
-                <div class="cal-it"><span class="cal-t">외환건전성협의회 · MSCI 선진국지수 편입 추진 TF</span><span class="cal-x">10:00 · 보도 15:00</span></div>
+                <div class="cal-it"><span class="cal-t">미·중 정상 트럼프-시진핑 마러라고 단독 만찬 — 관세 휴전 연장·희토류·미 원유 정제</span><span class="tag dday">오늘</span><span class="cal-x">한국시간 오전 · 미국 15일 저녁</span></div>
+                <div class="cal-it"><span class="cal-t">외환건전성협의회 겸 MSCI 선진국지수 편입 추진 TF</span><span class="tag calm">정책</span><span class="cal-x">10:00 · 보도 15:00</span></div>
+                <div class="cal-it"><span class="cal-t">과기정통부 AI반도체 미래기술컨퍼런스 · 국가전략기술 서밋</span><span class="tag calm">정책</span><span class="cal-x">10:00 / 10:30</span></div>
                 <div class="cal-it"><span class="cal-t">국가바이오혁신위원회 제2차 전체회의</span><span class="cal-x">14:00</span></div>
-                <div class="cal-it"><span class="cal-t">배터리 232조 안보 조사 의견수렴 연방관보 게재 · 美 11월 소매판매</span><span class="tag info">지표</span></div>
+                <div class="cal-it"><span class="cal-t">「전기사업법」·「분산에너지법」 시행령 시행 — 햇빛소득마을 전력망 우선접속</span><span class="tag calm">정책</span></div>
+                <div class="cal-it"><span class="cal-t">美 11월 소매판매 · 배터리 232조 안보 조사 의견수렴 연방관보 게재</span><span class="tag info">지표</span><span class="cal-x">22:30</span></div>
               </div>
             </div>
             <div class="cal-day">
-              <div class="cal-d">12/17<em>목</em></div>
+              <div class="cal-d">12/17<em>목 · 내일</em></div>
               <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">美 상원 러트닉 상무장관 청문회</span><span class="cal-x">엔비디아 대중 우회·수출통제 지연 도마</span></div>
-                <div class="cal-it"><span class="cal-t">마이크론 실적 발표</span><span class="tag info">실적</span><span class="cal-x">美 장 마감 후 → 한국 18일 06:00</span></div>
-                <div class="cal-it"><span class="cal-t">ECB · 영란은행 금리 결정</span><span class="tag warn">금리</span></div>
+                <div class="cal-it"><span class="cal-t">美 상원 은행위 — 러트닉 상무장관 공개 청문회(엔비디아 대중 우회·수출통제 지연)</span><span class="tag dday">23:00 KST</span><span class="cal-x">미 동부 09:00</span></div>
+                <div class="cal-it"><span class="cal-t">ECB · 영란은행 금리 결정</span><span class="tag warn">금리</span><span class="cal-x">22:15</span></div>
+                <div class="cal-it"><span class="cal-t">재경부 그린북(최근 경제동향)</span><span class="tag calm">정책</span></div>
               </div>
             </div>
             <div class="cal-day">
               <div class="cal-d">12/18<em>금</em></div>
               <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">일본은행(BOJ) 금리 결정</span><span class="tag warn">금리</span></div>
+                <div class="cal-it"><span class="cal-t">마이크론 실적 발표</span><span class="tag info">실적</span><span class="cal-x">美 장 마감 후 → 한국 06:00</span></div>
+                <div class="cal-it"><span class="cal-t">일본은행(BOJ) 금리 결정</span><span class="tag warn">금리</span><span class="cal-x">낮</span></div>
+                <div class="cal-it"><span class="cal-t">통계청 소비자물가(CPI) 개편</span><span class="tag calm">지표</span></div>
               </div>
             </div>
           </div>
