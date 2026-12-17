@@ -1,37 +1,37 @@
 {
-  "stamp": "12/17 14:17 기준 · 코스피 장중 · 나스닥 마감",
-  "generatedAt": "2026-12-17T14:17:19+09:00",
+  "stamp": "12/17 15:14 기준 · 코스피 장중 · 나스닥 마감",
+  "generatedAt": "2026-12-17T15:14:03+09:00",
   "source": "네이버 증권(m.stock.naver.com) · 하나은행 고시",
   "quotes": [
     {
       "key": "kospi",
       "name": "코스피",
-      "price": "5,120.35",
-      "ratio": "1.60",
+      "price": "5,156.74",
+      "ratio": "2.32",
       "dir": "up",
       "status": "OPEN",
       "note": "12/17 장중",
-      "tradedAt": "2026-12-17T14:16:00+09:00"
+      "tradedAt": "2026-12-17T15:13:00+09:00"
     },
     {
       "key": "kosdaq",
       "name": "코스닥",
-      "price": "737.33",
-      "ratio": "0.66",
+      "price": "742.52",
+      "ratio": "1.37",
       "dir": "up",
       "status": "OPEN",
       "note": "12/17 장중",
-      "tradedAt": "2026-12-17T14:16:00+09:00"
+      "tradedAt": "2026-12-17T15:13:00+09:00"
     },
     {
       "key": "kospi200",
       "name": "코스피200",
-      "price": "786.41",
-      "ratio": "1.89",
+      "price": "791.80",
+      "ratio": "2.58",
       "dir": "up",
       "status": "OPEN",
       "note": "12/17 장중",
-      "tradedAt": "2026-12-17T14:17:00+09:00"
+      "tradedAt": "2026-12-17T15:13:00+09:00"
     },
     {
       "key": "nasdaq",
@@ -46,12 +46,12 @@
     {
       "key": "usdkrw",
       "name": "원/달러",
-      "price": "1,349.60",
-      "ratio": "-0.51",
+      "price": "1,344.90",
+      "ratio": "-0.86",
       "dir": "down",
       "status": "OPEN",
       "note": "12/17 장중",
-      "tradedAt": "2026-12-17T14:14:15+09:00"
+      "tradedAt": "2026-12-17T15:12:04+09:00"
     },
     {
       "key": "dow",
@@ -66,32 +66,32 @@
     {
       "key": "nq_fut",
       "name": "나스닥100 선물",
-      "price": "26,501.25",
-      "ratio": "0.96",
+      "price": "26,580.00",
+      "ratio": "1.26",
       "dir": "up",
       "status": "OPEN",
       "note": "12/17 장중",
-      "tradedAt": "2026-12-16T23:07:17-06:00"
+      "tradedAt": "2026-12-17T00:04:01-06:00"
     },
     {
       "key": "wti",
       "name": "WTI",
-      "price": "79.90",
-      "ratio": "1.99",
+      "price": "80.00",
+      "ratio": "2.12",
       "dir": "up",
       "status": "OPEN",
       "note": "12/17 장중",
-      "tradedAt": "2026-12-16T23:07:10-06:00"
+      "tradedAt": "2026-12-17T00:03:48-06:00"
     },
     {
       "key": "nikkei",
       "name": "니케이225",
-      "price": "59,510.62",
-      "ratio": "2.55",
+      "price": "59,653.95",
+      "ratio": "2.79",
       "dir": "up",
       "status": "OPEN",
       "note": "12/17 장중",
-      "tradedAt": "2026-12-17T14:02:17+09:00"
+      "tradedAt": "2026-12-17T14:59:01+09:00"
     }
   ]
 }
