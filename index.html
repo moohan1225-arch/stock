@@ -711,6 +711,13 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
   .rk-sc b{font-size:17px}
   .rank-foot{padding:10px 15px}
 }
+/* ── 지난 기록 보관함 링크 · 날짜 구분 ────────── */
+.hist-foot{margin-top:10px;display:flex;justify-content:flex-end}
+.hist-more{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 13px;text-decoration:none;box-shadow:var(--shadow)}
+.hist-more:hover{border-color:var(--accent)}
+.h-day{padding:10px 18px 6px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;background:var(--paper);border-top:1px solid var(--line-soft)}
+html[data-theme="dark"] .h-day{background:#0D1828}
+.e-prev a{color:var(--accent);font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -751,11 +758,11 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
         <p>장전에 잡은 빅이벤트, 장중에 점수가 바뀐 테마, 수급·우상향·파동으로 걸러낸 TOP 5 종목을 같은 화면에 정리합니다.</p>
         <div class="hero-meta">
           <span class="chip"><span class="dot"></span>2026.12.17 13:30 장중 기준</span>
-          <span class="chip">12/16 08:30 개장 전 속보 2건</span>
+          <span class="chip">12/17 12:00 장중 이슈 4건</span>
           <span class="chip">목요일 장중</span>
           <span class="chip">10점 랭킹 TOP 5 · 우상향 3 · 파동 2 · 핵심군 2</span>
-          <span class="chip">테마 5종 · 신규 2건</span>
-          <span class="chip">주별 테마 15거래일 · 12월 일정 33건</span>
+          <span class="chip">테마 5종 · 신규 1건</span>
+          <span class="chip">주별 테마 15거래일 · 12월 일정 41건</span>
         </div>
       </div>
       <div class="hero-mark" aria-hidden="true"><b>12.17</b><span>THU · 2026</span></div>
@@ -944,13 +951,13 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
 
       <div class="sub-head">
         <h3>시간대별 추천 기록</h3>
-        <span>12/14~12/17 · 13개 시간대 · 최신이 위</span>
+        <span id="histMeta">12/14~12/17 · 15개 시간대 · 최근 7일 · 최신이 위</span>
         <i class="line"></i>
       </div>
 
       <div class="card hist">
         <!-- RECOMMEND-HISTORY: 새 시간대 추천이 나오면 이 주석 바로 아래 맨 위에 .h-row를 하나씩 추가한다. 기존 기록은 지우지 않는다. -->
-        <div class="h-row now">
+        <div class="h-row now" data-date="2026-12-17">
           <div class="h-time">13:30<em>12/17 (목) 장중 · 10점 랭킹 TOP 5</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-rk">1</span><span class="h-nm">와이씨</span><span class="h-px">17,080</span><span class="h-ch up">+7.83%</span><span class="h-sc">10.0점</span></span>
@@ -960,7 +967,27 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             <span class="h-item"><span class="h-rk">5</span><span class="h-nm">삼성에스디에스</span><span class="h-px">287,500</span><span class="h-ch up">+5.50%</span><span class="h-sc">8.7점</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-17">
+          <div class="h-time">10:30<em>12/17 (목) 장중 · 10점 랭킹 TOP 5</em></div>
+          <div class="h-items">
+            <span class="h-item"><span class="h-rk">1</span><span class="h-nm">와이씨</span><span class="h-px">16,960</span><span class="h-ch up">+7.07%</span><span class="h-sc">10.0점</span></span>
+            <span class="h-item"><span class="h-rk">2</span><span class="h-nm">HD건설기계</span><span class="h-px">88,200</span><span class="h-ch up">+2.56%</span><span class="h-sc">9.0점</span></span>
+            <span class="h-item"><span class="h-rk">3</span><span class="h-nm">HL만도</span><span class="h-px">41,500</span><span class="h-ch up">+3.11%</span><span class="h-sc">8.9점</span></span>
+            <span class="h-item"><span class="h-rk">4</span><span class="h-nm">LG화학</span><span class="h-px">268,000</span><span class="h-ch up">+0.19%</span><span class="h-sc">8.8점</span></span>
+            <span class="h-item"><span class="h-rk">5</span><span class="h-nm">LG씨엔에스</span><span class="h-px">95,900</span><span class="h-ch up">+3.90%</span><span class="h-sc">8.7점</span></span>
+          </div>
+        </div>
+        <div class="h-row" data-date="2026-12-17">
+          <div class="h-time">09:15<em>12/17 (목) 장중 · 10점 랭킹 TOP 5</em></div>
+          <div class="h-items">
+            <span class="h-item"><span class="h-rk">1</span><span class="h-nm">와이씨</span><span class="h-px">16,640</span><span class="h-ch up">+5.05%</span><span class="h-sc">9.4점</span></span>
+            <span class="h-item"><span class="h-rk">2</span><span class="h-nm">한화손해보험</span><span class="h-px">7,110</span><span class="h-ch up">+8.88%</span><span class="h-sc">9.3점</span></span>
+            <span class="h-item"><span class="h-rk">3</span><span class="h-nm">HL만도</span><span class="h-px">41,600</span><span class="h-ch up">+3.35%</span><span class="h-sc">9.2점</span></span>
+            <span class="h-item"><span class="h-rk">4</span><span class="h-nm">진양산업</span><span class="h-px">8,840</span><span class="h-ch up">+7.94%</span><span class="h-sc">8.9점</span></span>
+            <span class="h-item"><span class="h-rk">5</span><span class="h-nm">엑시콘</span><span class="h-px">68,700</span><span class="h-ch up">+8.02%</span><span class="h-sc">8.6점</span></span>
+          </div>
+        </div>
+        <div class="h-row" data-date="2026-12-16">
           <div class="h-time">16:00<em>12/16 장 마감 · 10점 랭킹 TOP 5</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-rk">1</span><span class="h-nm">미래에셋벤처투자</span><span class="h-px">22,150</span><span class="h-ch up">+9.65%</span><span class="h-sc">9.5점</span></span>
@@ -970,7 +997,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             <span class="h-item"><span class="h-rk">5</span><span class="h-nm">삼성SDI</span><span class="h-px">484,500</span><span class="h-ch up">+1.57%</span><span class="h-sc">9.1점</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-16">
           <div class="h-time">13:30<em>12/16 장중 · 10점 랭킹 TOP 5</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-rk">1</span><span class="h-nm">미래에셋벤처투자</span><span class="h-px">21,600</span><span class="h-ch up">+6.93%</span><span class="h-sc">9.5점</span></span>
@@ -980,7 +1007,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             <span class="h-item"><span class="h-rk">5</span><span class="h-nm">이수스페셜티케미컬</span><span class="h-px">91,500</span><span class="h-ch up">+3.62%</span><span class="h-sc">9.2점</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-16">
           <div class="h-time">10:30<em>12/16 장중 · 10점 랭킹 TOP 5</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-rk">1</span><span class="h-nm">안랩</span><span class="h-px">288,000</span><span class="h-ch up">+4.73%</span><span class="h-sc">9.5점</span></span>
@@ -990,7 +1017,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             <span class="h-item"><span class="h-rk">5</span><span class="h-nm">코나아이</span><span class="h-px">35,450</span><span class="h-ch up">+2.16%</span><span class="h-sc">8.0점</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-16">
           <div class="h-time">09:45<em>12/16 장중 · 10점 랭킹 TOP 5</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-rk">1</span><span class="h-nm">케이씨텍</span><span class="h-px">118,800</span><span class="h-ch up">+6.26%</span><span class="h-sc">10.0점</span></span>
@@ -1000,7 +1027,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             <span class="h-item"><span class="h-rk">5</span><span class="h-nm">코나아이</span><span class="h-px">35,600</span><span class="h-ch up">+2.59%</span><span class="h-sc">8.5점</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-16">
           <div class="h-time">09:15<em>12/16 장중 · 10점 랭킹 TOP 5</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-rk">1</span><span class="h-nm">안랩</span><span class="h-px">281,000</span><span class="h-ch up">+2.18%</span><span class="h-sc">9.5점</span></span>
@@ -1010,7 +1037,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             <span class="h-item"><span class="h-rk">5</span><span class="h-nm">나노신소재</span><span class="h-px">85,100</span><span class="h-ch up">+1.07%</span><span class="h-sc">8.5점</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-15">
           <div class="h-time">16:00<em>12/15 장 마감 · 10점 랭킹 TOP 5</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-rk">1</span><span class="h-nm">레인보우로보틱스</span><span class="h-px">605,000</span><span class="h-ch up">+7.27%</span><span class="h-sc">10.0점</span></span>
@@ -1020,7 +1047,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             <span class="h-item"><span class="h-rk">5</span><span class="h-nm">RFHIC</span><span class="h-px">78,500</span><span class="h-ch up">+7.24%</span><span class="h-sc">9.0점</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-15">
           <div class="h-time">10:15<em>12/15 장중 · TOP 5 개편</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-rk">1</span><span class="h-nm">매드업</span><span class="h-px">14,260</span><span class="h-ch up">+13.81%</span><span class="h-sc">10.0점</span></span>
@@ -1030,7 +1057,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             <span class="h-item"><span class="h-rk">5</span><span class="h-nm">LIG아큐버</span><span class="h-px">47,200</span><span class="h-ch up">+1.72%</span><span class="h-sc">9.0점</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-15">
           <div class="h-time">07:00<em>12/15 개장 전 · 10점 랭킹</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-rk">1</span><span class="h-nm">대한항공</span><span class="h-sc">10.0점</span></span>
@@ -1040,28 +1067,28 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             <span class="h-item"><span class="h-rk">5</span><span class="h-nm">아톤</span><span class="h-sc">9.0점</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-14">
           <div class="h-time">16:00<em>12/14 장 마감</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-nm">대한항공</span><span class="h-px">32,900</span><span class="h-ch up">+5.11%</span><span class="h-sc">52주 신고가</span></span>
             <span class="h-item"><span class="h-nm">셀트리온</span><span class="h-px">226,500</span><span class="h-ch up">+4.14%</span><span class="h-sc">외인·기관 +449억</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-14">
           <div class="h-time">13:30<em>12/14 장중</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-nm">대한항공</span><span class="h-px">33,050</span><span class="h-ch up">+5.59%</span><span class="h-sc">9.5점</span></span>
             <span class="h-item"><span class="h-nm">셀트리온</span><span class="h-px">224,500</span><span class="h-ch up">+3.22%</span><span class="h-sc">9.5점</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-14">
           <div class="h-time">10:30</div>
           <div class="h-items">
             <span class="h-item"><span class="h-nm">대한항공</span><span class="h-px">33,700</span><span class="h-ch up">+7.67%</span><span class="h-sc">9.5점</span></span>
             <span class="h-item"><span class="h-nm">셀트리온</span><span class="h-px">224,000</span><span class="h-ch up">+2.99%</span><span class="h-sc">9.5점</span></span>
           </div>
         </div>
-        <div class="h-row">
+        <div class="h-row" data-date="2026-12-14">
           <div class="h-time">09:15<em>개편 전 · 1~3위</em></div>
           <div class="h-items">
             <span class="h-item"><span class="h-rk">1</span><span class="h-nm">대한항공</span><span class="h-sc">10.0점</span></span>
@@ -1071,7 +1098,9 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
         </div>
       </div>
 
-      <p class="hist-cap">추천은 07:00 · 09:15 · 10:15 · 10:30 · 13:30 · 16:00처럼 시간대별로 새로 나오고, 지난 시간대 결과는 지우지 않고 이 기록에 계속 쌓입니다. 점수는 발표 시점 기준입니다.</p>
+      <div class="hist-foot"><a class="hist-more" href="archive.html">지난 기록 전체 보기 →</a></div>
+
+      <p class="hist-cap">추천은 07:00 · 09:15 · 10:15 · 10:30 · 13:30 · 16:00처럼 시간대별로 새로 나오고, 지난 시간대 결과는 지우지 않고 이 기록에 계속 쌓입니다. 메인에는 최근 7일치만 보이고, 7일이 지난 기록은 <a href="archive.html" style="color:var(--accent);font-weight:700;text-decoration:none">지난 기록 보관함</a>에 날짜별로 남습니다. 점수는 발표 시점 기준입니다.</p>
 
       <div class="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
@@ -1086,23 +1115,24 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
           <div class="sec-title">
             <span class="sec-num">02</span>
             <h2>오늘의 빅이벤트 · 주요 이슈</h2>
-            <span class="hint">4건 · 12월 16일 (수) 18:00 장 마감 후 기준 · 가격은 종가 · 관련주 포함</span>
+            <span class="hint">4건 · 12/17 12:00 장중 기준 · 가격은 13:35 장중 · 관련주 포함</span>
           </div>
         </div>
         <div class="card events">
-          <div class="e-split"><span>18:00 장 마감 후 기준 · 주요 이슈 4건</span><em>12/16 18:00 장 마감 후</em></div>
+          <div class="e-split"><span>12:00 정오 기준 · 주요 이슈 4건</span><em>12/17 12:00 장중</em></div>
           <article class="event">
             <div class="e-num">1</div>
             <div class="e-body">
-              <div class="e-title">[제일 이슈] SK하이닉스 20조 원 자사주 매입 사실상 종료</div>
-              <p class="e-desc">오늘(12/16) 정규장 기준 누적 약 <b>20조 77억 원(76만 1,851주)</b> 매입을 마치며 작년·10월 예고했던 20조 원 자사주 매입이 <b>사실상 종료</b>됐습니다. 내일부터 <b>자사주 수급 공백 우려</b>가 있는 반면, 12월 18일 <b>마이크론 실적</b>이 반도체 반등 탄력을 가를 분수령입니다.</p>
-              <div class="e-tags"><span class="tag dday">제일 이슈</span><span class="tag info">자사주·수급</span><span class="tag warn">내일부터 수급 공백 우려</span></div>
+              <div class="e-title">[제일 이슈] LG그룹 4개사(LG CNS·LG엔솔·LG전자·LG화학) 임직원 포털 ID 유출 정황 확인 → 보안주 급등</div>
+              <p class="e-desc">LG CNS·LG에너지솔루션·LG전자·LG화학 4개사에서 오늘 오전 임직원 포털 계정 ID 유출 정황이 확인됐습니다. 연이은 기업·금융권 해킹 사고 속에 <b>보안 투자 확대 기대</b>가 다시 커지며 <b>안랩 299,000원(+22.04%)</b>, <b>윈스테크넷 23,200원(+23.93%)</b>, <b>지니언스 65,500원(+8.26%)</b>, <b>파이오링크 22,300원(+14.42%)</b> 등 보안주가 장중 급등했습니다. 어제 -10.91%로 밀렸던 안랩이 하루 만에 300,000원 턱밑까지 되돌린 흐름입니다. 구체적인 침해 경로와 추가 피해 범위는 아직 조사 중입니다.</p>
+              <div class="e-tags"><span class="tag dday">제일 이슈</span><span class="tag info">사이버보안·계정 유출</span><span class="tag warn">침해 경로 조사 중</span></div>
               <div class="e-rel">
-                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">반도체 대형주 · 자사주 매입 종료 · 수급 공백</span></div>
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">사이버보안 · 양자보안(PQC) — 보안주 재급등</span></div>
                 <ul class="e-rel-list">
-                  <li><span class="nm">SK하이닉스</span><span class="px">1,183,000원</span><span class="sp up">+2.42%</span></li>
-                  <li><span class="nm">SK스퀘어</span><span class="px">703,000원</span><span class="sp up">+3.69%</span></li>
-                  <li><span class="nm">삼성전자</span><span class="px">174,000원</span><span class="sp up">+1.34%</span></li>
+                  <li><span class="nm">안랩</span><span class="px">299,000원</span><span class="sp up">+22.04%</span><span class="sp">보안 대장</span></li>
+                  <li><span class="nm">지니언스</span><span class="px">65,500원</span><span class="sp up">+8.26%</span></li>
+                  <li><span class="nm">윈스테크넷</span><span class="px">23,200원</span><span class="sp up">+23.93%</span></li>
+                  <li><span class="nm">파이오링크</span><span class="px">22,300원</span><span class="sp up">+14.42%</span></li>
                 </ul>
               </div>
             </div>
@@ -1110,13 +1140,15 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
           <article class="event">
             <div class="e-num">2</div>
             <div class="e-body">
-              <div class="e-title">우노머티리얼즈, TS트릴리온 경영권 인수 — 총 305억 원 · 지분 약 51%</div>
-              <p class="e-desc">우노머티리얼즈가 17:14 TS트릴리온 주식 69만 3,312주(11.88%)를 보유하고 있다고 <b>대량보유 신규 보고</b>했습니다. 알이에스 외 4인으로부터 <b>구주 155억 원</b>(주당 22,356원, 잔금 12/28)에 장외매수하고, <b>제3자배정 유증 150억 원</b>(주당 3,215원, 납입 1/7)에 참여합니다. 합산 <b>305억 원</b>으로 전일 시총(290억 원)을 웃도는 규모이며, 유증 완료 후 지분은 약 51%로 올라섭니다.</p>
-              <div class="e-tags"><span class="tag dday">경영권 인수</span><span class="tag info">M&amp;A·지배구조</span><span class="tag warn">전일 시총 상회</span></div>
+              <div class="e-title">삼기 휴머노이드 상체 프레임 6배 추가 발주 · 자화전자 공급망 진입 리포트 → 휴머노이드 부품주 강세</div>
+              <p class="e-desc">삼기(122350)가 글로벌 로봇 전문기업으로부터 기존 납품 물량 대비 <b>6배 규모</b>의 휴머노이드 상체 프레임 후속 발주를 받았다고 오늘 밝혔습니다. 상체 프레임은 구동부와 내부 부품을 지지하는 핵심 골격으로, 삼기는 다이캐스팅·정밀가공 역량을 앞세워 로봇 부품 양산 공급을 준비합니다. 같은 날 교보증권은 <b>자화전자</b>가 글로벌 휴머노이드 3사 공급망에 동시 진입할 가능성을 제시했습니다. <b>삼기 2,165원(+29.87% 상한가)</b>·<b>자화전자 21,500원(+29.83%)</b>·삼기에너지솔루션즈 1,815원(+13.94%)로 휴머노이드 부품주에 수급이 붙었습니다. 실제 계약 금액과 납품 기간은 비공개입니다.</p>
+              <div class="e-tags"><span class="tag dday">상한가</span><span class="tag info">휴머노이드 부품·피지컬 AI</span><span class="tag warn">계약 금액 비공개</span></div>
               <div class="e-rel">
-                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">경영권 양수도 · 제3자배정 유증</span></div>
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">휴머노이드 로봇 부품 · 알루미늄 다이캐스팅 · 카메라 모듈</span></div>
                 <ul class="e-rel-list">
-                  <li><span class="nm">TS트릴리온</span><span class="px">4,630원</span><span class="sp caut">-6.75%</span></li>
+                  <li><span class="nm">삼기</span><span class="px">2,165원</span><span class="sp up">+29.87%</span><span class="sp">상한가</span></li>
+                  <li><span class="nm">자화전자</span><span class="px">21,500원</span><span class="sp up">+29.83%</span></li>
+                  <li><span class="nm">삼기에너지솔루션즈</span><span class="px">1,815원</span><span class="sp up">+13.94%</span></li>
                 </ul>
               </div>
             </div>
@@ -1124,13 +1156,13 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
           <article class="event">
             <div class="e-num">3</div>
             <div class="e-body">
-              <div class="e-title">HLB펩 120억 원 제3자배정 유상증자 — 계열사·최대주주 전량 참여</div>
-              <p class="e-desc">17:26 공시. <b>주당 3,086원(388만 8,528주)</b>으로 120억 원 규모 제3자배정 유상증자를 결정했습니다. HLB파나진·HLB바이오스텝·HLB제넥스 등 그룹 계열사와 최대주주가 운영자금·재무개선 목적으로 <b>전량 참여</b>합니다.</p>
-              <div class="e-tags"><span class="tag dday">유상증자</span><span class="tag info">계열사 참여</span><span class="tag warn">지분 희석</span></div>
+              <div class="e-title">HK이노엔, 케이캡 유럽 기술수출 공시 (09:37)</div>
+              <p class="e-desc">HK이노엔(195940)이 오전 9시 37분 위식도역류질환 신약 <b>케이캡(K-CAB)</b>의 유럽 기술수출 계약을 공시했습니다. 12월 15일 일본 후지파마 계약(최소 531억 원)에 이은 것으로, 내년 1월 미국 허가 결정을 앞둔 글로벌 확장 재료입니다. 다만 주가는 장중 +9%대까지 올랐다가 <b>42,550원(+0.35%)</b>으로 차익 매물을 소화하고 있습니다.</p>
+              <div class="e-tags"><span class="tag dday">기술수출 공시</span><span class="tag info">제약·위식도역류질환</span><span class="tag warn">급등 뒤 상승분 반납</span></div>
               <div class="e-rel">
-                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">제3자배정 유증 · HLB 그룹 계열사</span></div>
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">제약·바이오 — 신약 기술수출</span></div>
                 <ul class="e-rel-list">
-                  <li><span class="nm">HLB펩</span><span class="px">2,900원</span><span class="sp caut">-9.23%</span></li>
+                  <li><span class="nm">HK이노엔</span><span class="px">42,550원</span><span class="sp up">+0.35%</span><span class="sp">장중 +9%대 후 차익 매물</span></li>
                 </ul>
               </div>
             </div>
@@ -1138,27 +1170,28 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
           <article class="event">
             <div class="e-num">4</div>
             <div class="e-body">
-              <div class="e-title">에스텍 제3자 인수 촉구 · 이렘 뷰티 MOU · 솔트룩스 공공 AI 수주</div>
-              <p class="e-desc">미국계 <b>터톤캐피탈</b>이 에스텍 이사회에 <b>12월 24일까지 제3자 인수 검토와 평가액 공개</b>를 요구했습니다(주당 가치 7만 원+ 주장). <b>이렘</b>은 중국 플라워노즈 유통사 죠원인터내셔널과 뷰티 신사업 MOU, <b>솔트룩스</b>는 KT 컨소시엄 공공 AI ‘이음큐브’ 개발·운영 수주를 알렸습니다.</p>
-              <div class="e-tags"><span class="tag dday">주주행동·수주</span><span class="tag info">M&amp;A·뷰티·공공 AI</span><span class="tag warn">평가 공개 요구</span></div>
+              <div class="e-title">금융당국 해약환급금준비금 연내 완화 관측 → 손해보험주 강세</div>
+              <p class="e-desc">금융당국이 <b>해약환급금준비금</b> 제도를 올해 안에 손질할 것이라는 관측이 나오며, 그동안 배당을 못 했던 손해보험사 중심으로 매수세가 몰렸습니다. <b>현대해상 45,050원(+16.56%)</b>, <b>한화손해보험 7,350원(+12.56%)</b>이 급등했고, 한화손해보험은 오늘 09:15·13:30 10점 랭킹 TOP 5에도 올랐습니다. 금융당국의 최종 개정안 발표 일정과 완화 폭은 아직 미확정입니다.</p>
+              <div class="e-tags"><span class="tag dday">배당 재개 기대</span><span class="tag info">손해보험·주주환원</span><span class="tag warn">개정안 미확정</span></div>
               <div class="e-rel">
-                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">주주행동 · 뷰티 유통 · 공공 AI</span></div>
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">손해보험 — 해약환급금준비금 완화 관측</span></div>
                 <ul class="e-rel-list">
-                  <li><span class="nm">에스텍</span><span class="px">26,850원</span><span class="sp caut">-3.94%</span></li>
-                  <li><span class="nm">이렘</span><span class="px">1,136원</span><span class="sp up">+8.50%</span></li>
-                  <li><span class="nm">솔트룩스</span><span class="px">17,460원</span><span class="sp caut">-5.42%</span></li>
+                  <li><span class="nm">현대해상</span><span class="px">45,050원</span><span class="sp up">+16.56%</span></li>
+                  <li><span class="nm">한화손해보험</span><span class="px">7,350원</span><span class="sp up">+12.56%</span></li>
                 </ul>
               </div>
             </div>
           </article>
-          <div class="e-split"><span>16:00 장 마감 · 12:00 정오 · 08:30 개장 전 이슈 요약</span><em>16:00 · 12:00 · 08:30</em></div>
+          <div class="e-split"><span>07:30 개장 전 · 08:30 추가 이슈 요약</span><em>07:30 · 08:30</em></div>
           <div class="e-prev">
             <ul>
-              <li><b>16:00 미·중 만찬 중국 측 readout</b> — 트럼프 “반도체 수출 확대 용의”·“대만 현 총통 비지지”, 반도체 협력 합의(무역휴전 연장·희토류·미국 측 발표 미확인) · 코스피 장중 -2.95% 딛고 5,039.69(+0.59%) 5,000선 사수</li>
-              <li><b>국가바이오혁신위 제2차 회의</b> — 2030년까지 거점 바이오 클러스터 최대 5곳 · 바이오데이터 AI 통합 플랫폼(GPU 2,500장) · K-뷰티 기초원료 국산화·규제개선 16건 의결, 관련주는 약세 마감</li>
-              <li><b>오후 특징주</b> — 코츠테크놀로지 11,570원(+30.00% 상한가) · 세미파이브 16,720원(+9.64%) · 큐라티스 CDMO 공시 3,250원(+0.31%) · 안랩 245,000원(-10.91%) 급락 · 웹케시 +15.01% · 퓨런티어 +29.98%</li>
-              <li><b>[D-1] 러트닉 미 상무장관 청문회(12/17 23:00)</b> — 엔비디아 대중 우회 수출·수출통제 지연이 도마 · 같은 날 22:15 ECB·영란은행 금리 결정</li>
-              <li><b>12:00·08:30</b> — 위메이드맥스 장중 상한가 터치 뒤 4,805원(+12.27%) 마감 · 유수홀딩스 12,840원(+20.68%) · MSCI 선진국지수 편입 TF(외환건전성협의회) · 클라우드플레어 86억 달러 AI 계약 · AP시스템·한국정보인증 인수 공시</li>
+              <li><b>애플·마이크론 85억 달러 미국산 LPDDR5X 협력</b> — 애플이 자체 5G 모뎀용 1α LPDDR5X를 마이크론 버지니아 공장에서 생산하는 85억 달러 계약. 관세 환급금을 미국 반도체 공급망에 재투자하는 조치로, 간밤 필라델피아 반도체지수가 +6.6% 반등했습니다(삼성전자·SK하이닉스·한미반도체 심리 개선)</li>
+              <li><b>삼성전자 美 텍사스 투자 181조 원(1,330억 달러) 확대</b> — 기존 오스틴·테일러 370억 달러에서 3배 넘게 늘리고 반도체 공장 3곳을 추가 건설(CNBC 보도, 국내 공식 공시 전)</li>
+              <li><b>[오늘 밤 23:00] 러트닉 미 상무장관 상원 은행위 청문회 예정</b> — 엔비디아 중국 우회 수출과 수출통제 지연이 도마에 오릅니다(같은 날 22:15 ECB·영란은행 금리 결정)</li>
+              <li><b>미국 5개 주, OpenAI·Anthropic·구글·DeepSeek AI 안전성 소송</b> — 고위험 AI 모델 개발·출시 중단을 요구했고, 트럼프 대통령은 시진핑 주석과 AI 가드레일을 논의했다고 밝혔습니다</li>
+              <li><b>HD건설기계 3,779억 수주 · 한국피아이엠 1:2 무상증자</b> — 전일 장 마감 후 공시(HD건설기계는 오늘 10:30 랭킹 2위) · 아이비젼웍스 50억 제3자배정 유증</li>
+              <li><b>EU 산업가속화법 수정안</b> — 자동차 부품 ‘메이드 인 유럽’ 대상에서 한국·일본 제외(의장국 수정안) · <b>이재명 대통령 페루 리마 도착</b>(정기선 HD현대 회장 동행, 잠수함 방산 회담) · 통합 대한항공 공식 출범</li>
+              <li><b>12/16 18:00 및 그 이전 이슈</b> — <a href="archive.html">지난 기록 보기</a>에 날짜별로 정리했습니다</li>
             </ul>
           </div>
         </div>
@@ -1189,8 +1222,8 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
               <div class="d-item"><span class="d-time">—</span><span>美 BIS 양자·반도체 4개 기술 수출통제 발효</span></div>
             </div>
           </div>
-          <div class="day today">
-            <div class="d-date">12/16<em>수 · 오늘</em></div>
+          <div class="day past">
+            <div class="d-date">12/16<em>수 · 완료</em></div>
             <div class="d-items">
               <div class="d-item"><span class="d-time">10:00</span><span>재경부 외환건전성협의회 겸 MSCI 선진국지수 편입 TF (보도 15:00)</span></div>
               <div class="d-item"><span class="d-time">10:00</span><span>과기정통부 AI반도체 미래기술컨퍼런스</span></div>
@@ -1201,8 +1234,8 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
               <div class="d-item"><span class="d-time">22:30</span><span>美 11월 소매판매</span></div>
             </div>
           </div>
-          <div class="day">
-            <div class="d-date">12/17<em>목 · 내일</em></div>
+          <div class="day today">
+            <div class="d-date">12/17<em>목 · 오늘</em></div>
             <div class="d-items">
               <div class="d-item"><span class="d-time">23:00</span><span>러트닉 미 상무장관 상원 은행위 공개 청문회 — 엔비디아 중국 우회 수출통제(미 동부 09:00)</span></div>
               <div class="d-item"><span class="d-time">22:15</span><span>ECB 금리 결정(영란은행 동시)</span></div>
@@ -1210,9 +1243,9 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             </div>
           </div>
           <div class="day">
-            <div class="d-date">12/18<em>금</em></div>
+            <div class="d-date">12/18<em>금 · 내일</em></div>
             <div class="d-items">
-              <div class="d-item"><span class="d-time">06:00</span><span>마이크론 실적(美 17일 장마감 후)</span></div>
+              <div class="d-item"><span class="d-time">06:00</span><span>마이크론 FY27 1분기 실적(美 17일 장마감 후)</span></div>
               <div class="d-item"><span class="d-time">낮</span><span>일본은행(BOJ) 금리 결정</span></div>
               <div class="d-item"><span class="d-time">—</span><span>통계청 소비자물가(CPI) 개편</span></div>
             </div>
@@ -1448,7 +1481,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
               <span class="tag dday">이번 주 · 진행 중</span>
             </div>
           </div>
-          <p class="week-sum">수출통제·빅테크 출시로 시작해 <b>보안 → 로봇·지역화폐 → 반도체 협력·자율주행·방산보안</b>으로 재료가 옮겨가는 주. 월요일은 보안 상한가 4곳과 국산 NPU, 화요일은 코스피 -2.36% 속에서도 피지컬 AI 로봇과 지역화폐가 갈랐고, 수요일은 장중 -2.95% 낙폭을 딛고 5,000선을 지킨 가운데 미·중 만찬 중국 측 반도체 협력 발표와 자율주행·지역화폐·방산보안이 강세였습니다.</p>
+          <p class="week-sum">수출통제·빅테크 출시로 시작해 <b>보안 → 로봇·지역화폐 → 반도체 협력·자율주행·방산보안 → 반도체·보안·휴머노이드 부품·손해보험</b>으로 재료가 옮겨가는 주. 월요일은 보안 상한가 4곳과 국산 NPU, 화요일은 코스피 -2.36% 속에서도 피지컬 AI 로봇과 지역화폐가 갈랐고, 수요일은 장중 -2.95% 낙폭을 딛고 5,000선을 지킨 가운데 미·중 만찬 중국 측 반도체 협력 발표와 자율주행·지역화폐·방산보안이 강세였습니다. 목요일은 애플·마이크론 LPDDR5X 협력과 삼성전자 텍사스 투자 확대 소식으로 반도체가 강세 출발한 가운데 LG그룹 4개사 계정 유출 정황에 보안주가 다시 급등하고, 휴머노이드 부품(삼기·자화전자)과 손해보험(현대해상·한화손해보험)으로 재료가 갈렸습니다.</p>
           <div class="week-grid">
             <div class="wday">
               <div class="wday-h"><span class="wday-name">월</span><span class="wday-date">12/14</span></div>
@@ -1470,14 +1503,14 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             </div>
             <div class="wday">
               <div class="wday-h"><span class="wday-name">목</span><span class="wday-date">12/17</span></div>
-              <div class="wday-t">예정 · 러트닉 청문회 · 마이크론</div>
-              <p class="wday-d">미 상원 러트닉 상무장관 청문회에서 엔비디아 대중 우회와 수출통제 지연이 다시 도마에 오릅니다. 마이크론 실적과 ECB·영란은행 금리 결정도 같은 날.</p>
-              <div class="wday-s"><span class="stock">SK하이닉스</span><span class="stock">삼성전자</span></div>
+              <div class="wday-t">장중 · 반도체·LPDDR5X · 보안주 재급등 · 휴머노이드 부품 · 손해보험</div>
+              <p class="wday-d">간밤 애플·마이크론 85억 달러 미국산 LPDDR5X 협력과 삼성전자 텍사스 181조 원 투자 확대 보도로 반도체가 강세 출발했습니다. 오전에는 LG CNS·LG에너지솔루션·LG전자·LG화학 4개사 임직원 포털 ID 유출 정황에 보안주가 재급등(안랩 +22.04%·윈스테크넷 +23.93%·지니언스 +8.26%)했고, 삼기 휴머노이드 상체 프레임 6배 추가 발주와 자화전자 공급망 리포트에 휴머노이드 부품이 상한가권(삼기 +29.87%·자화전자 +29.83%)으로 뛰었습니다. 해약환급금준비금 완화 관측에 손해보험도 강세(현대해상 +16.56%·한화손해보험 +12.56%)입니다. 13:37 기준 코스피 5,123.86(+1.67%)·코스닥 737.31(+0.65%) 장중.</p>
+              <div class="wday-s"><span class="stock">안랩</span><span class="stock">삼기</span><span class="stock">자화전자</span><span class="stock">현대해상</span><span class="stock">SK하이닉스</span></div>
             </div>
             <div class="wday">
               <div class="wday-h"><span class="wday-name">금</span><span class="wday-date">12/18</span></div>
-              <div class="wday-t">예정 · BOJ 금리 · 주간 마감</div>
-              <p class="wday-d">일본은행 금리 결정이 남아 있고, 다음 주에는 2027년 경제정책방향과 3대 민생 프로젝트 발표가 예정돼 있습니다.</p>
+              <div class="wday-t">예정 · 마이크론 실적 · BOJ 금리 · 주간 마감</div>
+              <p class="wday-d">06:00 마이크론 FY27 1분기 실적 발표와 다비오 코스닥 신규 상장, 낮 일본은행(BOJ) 금리 결정이 남아 있고, 다음 주에는 2027년 경제정책방향과 3대 민생 프로젝트 발표가 예정돼 있습니다.</p>
             </div>
           </div>
         </article>
@@ -1485,7 +1518,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
 
       <div class="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        <span>매주 금요일 장 마감 뒤 쇼츠로 정리하는 요일별 주도 테마를 그대로 옮겼습니다. 등락률은 그날 종가 기준이고, 상한가 종목 수는 그날 시장에서 확인된 값입니다.</span>
+        <span>매주 금요일 장 마감 뒤 쇼츠로 정리하는 요일별 주도 테마를 그대로 옮겼습니다. 등락률은 그날 종가 기준(진행 중인 날은 표시 시각 장중 기준)이고, 상한가 종목 수는 그날 시장에서 확인된 값입니다.</span>
       </div>
     </section>
 
@@ -1558,19 +1591,19 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
                 <div class="cal-it"><span class="cal-t">장 마감 후 공시 — SK하이닉스 20조 원 자사주 매입 종료(누적 20조 77억 원·76만 1,851주) · 우노머티리얼즈의 TS트릴리온 경영권 인수(305억 원·지분 약 51%) · HLB펩 120억 원 제3자배정 유증(계열사 전량 참여)</span><span class="tag dday">공시</span><span class="cal-x">17:14~17:26</span></div>
               </div>
             </div>
-            <div class="cal-day">
-              <div class="cal-d">12/17<em>목 · 내일</em></div>
+            <div class="cal-day today">
+              <div class="cal-d">12/17<em>목 · 오늘</em></div>
               <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">美 상원 은행위 — 러트닉 상무장관 공개 청문회(엔비디아 대중 우회·수출통제 지연)</span><span class="tag dday">23:00 KST</span><span class="cal-x">미 동부 09:00</span></div>
+                <div class="cal-it"><span class="cal-t">美 상원 은행위 — 러트닉 상무장관 공개 청문회 (엔비디아 대중 우회·수출통제 지연)</span><span class="tag dday">오늘 밤 23:00 KST</span><span class="cal-x">미 동부 09:00</span></div>
                 <div class="cal-it"><span class="cal-t">ECB · 영란은행 금리 결정</span><span class="tag warn">금리</span><span class="cal-x">22:15</span></div>
                 <div class="cal-it"><span class="cal-t">재경부 그린북(최근 경제동향)</span><span class="tag calm">정책</span></div>
               </div>
             </div>
             <div class="cal-day">
-              <div class="cal-d">12/18<em>금</em></div>
+              <div class="cal-d">12/18<em>금 · 내일</em></div>
               <div class="cal-items">
                 <div class="cal-it"><span class="cal-t">다비오 코스닥 신규 상장 — 다출처 데이터 융합 AI 데이터 인텔리전스 플랫폼 (공모가 10,000원 · 주선 대신증권)</span><span class="tag dday">신규 상장</span><span class="cal-x">첫 거래 개시</span></div>
-                <div class="cal-it"><span class="cal-t">마이크론 실적 발표</span><span class="tag info">실적</span><span class="cal-x">美 장 마감 후 → 한국 06:00</span></div>
+                <div class="cal-it"><span class="cal-t">마이크론 FY27 1분기 실적 발표</span><span class="tag info">실적</span><span class="cal-x">한국 06:00 · 美 장 마감 후</span></div>
                 <div class="cal-it"><span class="cal-t">일본은행(BOJ) 금리 결정</span><span class="tag warn">금리</span><span class="cal-x">낮</span></div>
                 <div class="cal-it"><span class="cal-t">통계청 소비자물가(CPI) 개편</span><span class="tag calm">지표</span></div>
               </div>
@@ -1919,6 +1952,28 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       form.hidden=false;
       form.querySelector('#cName').focus();
     });
+  }
+})();
+</script>
+<script>
+/* 01 시간대별 추천 기록 — 메인에는 최근 7일치만 표시하고, 그보다 오래된 기록은 archive.html에 보관한다. */
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('.hist .h-row[data-date]'));
+  if(!rows.length) return;
+  function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  var now=new Date();
+  var cutoff=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6);
+  var cut=ymd(cutoff);
+  var visible=[];
+  rows.forEach(function(r){
+    if(r.getAttribute('data-date')<cut){ if(r.parentNode) r.parentNode.removeChild(r); }
+    else visible.push(r);
+  });
+  var meta=document.getElementById('histMeta');
+  if(meta&&visible.length){
+    var dates=visible.map(function(r){return r.getAttribute('data-date');}).sort();
+    function fmt(s){var p=s.split('-');return p[1]+'/'+p[2];}
+    meta.textContent=fmt(dates[0])+'~'+fmt(dates[dates.length-1])+' · '+visible.length+'개 시간대 · 최근 7일 · 최신이 위';
   }
 })();
 </script>
