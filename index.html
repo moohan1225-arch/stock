@@ -951,12 +951,12 @@ html[data-theme="dark"] .h-day{background:#0D1828}
 
       <div class="sub-head">
         <h3>시간대별 추천 기록</h3>
-        <span id="histMeta">12/15~12/17 · 12개 시간대 · 최근 3일 · 최신이 위</span>
+        <span id="histMeta">12/16~12/17 · 9개 시간대 · 최근 2거래일 · 최신이 위</span>
         <i class="line"></i>
       </div>
 
       <div class="card hist">
-        <!-- RECOMMEND-HISTORY: 새 시간대 추천이 나오면 이 주석 바로 아래 맨 위에 .h-row를 하나씩 추가한다. 기존 기록은 지우지 않는다. -->
+        <!-- RECOMMEND-HISTORY: 새 시간대 추천이 나오면 이 주석 바로 아래 맨 위에 .h-row를 하나씩 추가한다. 기존 기록은 지우지 않는다. 메인에는 최근 2거래일(어제·오늘)만 남기고, 그보다 앞선 기록은 archive.html#rank에 날짜별 1행으로 통합한다. -->
         <div class="h-row now" data-date="2026-12-17">
           <div class="h-time">16:00<em>12/17 (목) 장 마감 · 10점 랭킹 TOP 5</em></div>
           <div class="h-items">
@@ -1047,41 +1047,11 @@ html[data-theme="dark"] .h-day{background:#0D1828}
             <span class="h-item"><span class="h-rk">5</span><span class="h-nm">나노신소재</span><span class="h-px">85,100</span><span class="h-ch up">+1.07%</span><span class="h-sc">8.5점</span></span>
           </div>
         </div>
-        <div class="h-row" data-date="2026-12-15">
-          <div class="h-time">16:00<em>12/15 장 마감 · 10점 랭킹 TOP 5</em></div>
-          <div class="h-items">
-            <span class="h-item"><span class="h-rk">1</span><span class="h-nm">레인보우로보틱스</span><span class="h-px">605,000</span><span class="h-ch up">+7.27%</span><span class="h-sc">10.0점</span></span>
-            <span class="h-item"><span class="h-rk">2</span><span class="h-nm">케이씨텍</span><span class="h-px">111,700</span><span class="h-ch up">+12.60%</span><span class="h-sc">9.5점</span></span>
-            <span class="h-item"><span class="h-rk">3</span><span class="h-nm">매드업</span><span class="h-px">15,060</span><span class="h-ch up">+20.19%</span><span class="h-sc">9.5점</span></span>
-            <span class="h-item"><span class="h-rk">4</span><span class="h-nm">에스피지</span><span class="h-px">116,200</span><span class="h-ch up">+7.29%</span><span class="h-sc">9.0점</span></span>
-            <span class="h-item"><span class="h-rk">5</span><span class="h-nm">RFHIC</span><span class="h-px">78,500</span><span class="h-ch up">+7.24%</span><span class="h-sc">9.0점</span></span>
-          </div>
-        </div>
-        <div class="h-row" data-date="2026-12-15">
-          <div class="h-time">10:15<em>12/15 장중 · TOP 5 개편</em></div>
-          <div class="h-items">
-            <span class="h-item"><span class="h-rk">1</span><span class="h-nm">매드업</span><span class="h-px">14,260</span><span class="h-ch up">+13.81%</span><span class="h-sc">10.0점</span></span>
-            <span class="h-item"><span class="h-rk">2</span><span class="h-nm">레인보우로보틱스</span><span class="h-px">579,000</span><span class="h-ch up">+2.66%</span><span class="h-sc">9.5점</span></span>
-            <span class="h-item"><span class="h-rk">3</span><span class="h-nm">쎄트렉아이</span><span class="h-px">97,200</span><span class="h-ch up">+4.18%</span><span class="h-sc">9.0점</span></span>
-            <span class="h-item"><span class="h-rk">4</span><span class="h-nm">케이씨텍</span><span class="h-px">104,700</span><span class="h-ch up">+5.54%</span><span class="h-sc">9.0점</span></span>
-            <span class="h-item"><span class="h-rk">5</span><span class="h-nm">LIG아큐버</span><span class="h-px">47,200</span><span class="h-ch up">+1.72%</span><span class="h-sc">9.0점</span></span>
-          </div>
-        </div>
-        <div class="h-row" data-date="2026-12-15">
-          <div class="h-time">07:00<em>12/15 개장 전 · 10점 랭킹</em></div>
-          <div class="h-items">
-            <span class="h-item"><span class="h-rk">1</span><span class="h-nm">대한항공</span><span class="h-sc">10.0점</span></span>
-            <span class="h-item"><span class="h-rk">2</span><span class="h-nm">아모레퍼시픽</span><span class="h-sc">10.0점</span></span>
-            <span class="h-item"><span class="h-rk">3</span><span class="h-nm">상신이디피</span><span class="h-sc">10.0점</span></span>
-            <span class="h-item"><span class="h-rk">4</span><span class="h-nm">AP위성</span><span class="h-sc">10.0점</span></span>
-            <span class="h-item"><span class="h-rk">5</span><span class="h-nm">아톤</span><span class="h-sc">9.0점</span></span>
-          </div>
-        </div>
       </div>
 
       <div class="hist-foot"><a class="hist-more" href="archive.html#rank">지난 추천 기록 보기 →</a></div>
 
-      <p class="hist-cap">추천은 07:00 · 09:15 · 10:15 · 10:30 · 13:30 · 16:00처럼 시간대별로 새로 나오고, 지난 시간대 결과는 지우지 않고 이 기록에 계속 쌓입니다. 메인에는 최근 3일 치만 보이고, 3일이 지난 기록은 <a href="archive.html#rank" style="color:var(--accent);font-weight:700;text-decoration:none">지난 기록 보관함</a>에 날짜별로 남습니다. 점수는 발표 시점 기준입니다.</p>
+      <p class="hist-cap">추천은 07:00 · 09:15 · 10:15 · 10:30 · 13:30 · 16:00처럼 시간대별로 새로 나오고, 지난 시간대 결과는 지우지 않고 이 기록에 계속 쌓입니다. 메인에는 <b>어제·오늘(최근 2거래일)</b> 기록만 보이고, 그보다 앞선 날짜는 <a href="archive.html#rank" style="color:var(--accent);font-weight:700;text-decoration:none">지난 기록 보관함</a>에 <b>날짜별 한 줄</b>로 묶여 남습니다. 점수는 발표 시점 기준입니다.</p>
 
       <div class="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
@@ -1972,24 +1942,27 @@ html[data-theme="dark"] .h-day{background:#0D1828}
 })();
 </script>
 <script>
-/* 01 시간대별 추천 기록 — 메인에는 최근 3일 치만 표시하고, 그보다 오래된 기록은 archive.html(지난 기록 보관함)에 보관한다. */
+/* 01 시간대별 추천 기록 — 메인에는 어제·오늘(최근 2거래일) 기록만 표시하고, 그보다 앞선 날짜는 archive.html(지난 기록 보관함)에 날짜별 1행으로 통합해 보관한다. */
 (function(){
   var rows=[].slice.call(document.querySelectorAll('.hist .h-row[data-date]'));
   if(!rows.length) return;
-  function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-  var now=new Date();
-  var cutoff=new Date(now.getFullYear(),now.getMonth(),now.getDate()-2);
-  var cut=ymd(cutoff);
+  // 달력 날짜가 아니라 '기록에 있는 날짜 중 최신 2일'을 남긴다 — 휴장·주말이 껴도 어제·오늘이 그대로 보인다.
+  var keep=[];
+  rows.forEach(function(r){
+    var d=r.getAttribute('data-date');
+    if(keep.indexOf(d)<0) keep.push(d);
+  });
+  keep=keep.slice(0,2);
   var visible=[];
   rows.forEach(function(r){
-    if(r.getAttribute('data-date')<cut){ if(r.parentNode) r.parentNode.removeChild(r); }
+    if(keep.indexOf(r.getAttribute('data-date'))<0){ if(r.parentNode) r.parentNode.removeChild(r); }
     else visible.push(r);
   });
   var meta=document.getElementById('histMeta');
   if(meta&&visible.length){
     var dates=visible.map(function(r){return r.getAttribute('data-date');}).sort();
     function fmt(s){var p=s.split('-');return p[1]+'/'+p[2];}
-    meta.textContent=fmt(dates[0])+'~'+fmt(dates[dates.length-1])+' · '+visible.length+'개 시간대 · 최근 3일 · 최신이 위';
+    meta.textContent=fmt(dates[0])+'~'+fmt(dates[dates.length-1])+' · '+visible.length+'개 시간대 · 최근 2거래일 · 최신이 위';
   }
 })();
 </script>
