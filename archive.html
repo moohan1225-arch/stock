@@ -759,11 +759,11 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       <div class="hero-left">
         <div class="eyebrow"><span class="live"></span>ARCHIVE · 지난 기록 보관함</div>
         <h1>지난 추천과 이슈·일정·흐름을 <em>날짜별로</em> 한곳에</h1>
-        <p>메인 화면에는 어제·오늘(최근 2거래일) 시간대별 추천 기록만 보이고, 그보다 앞선 기록은 이 페이지에 <b>날짜별 한 줄</b>로 묶여 쌓입니다. 12/14부터 오늘(12/18)까지 추천 기록 전부와 지난 주요 이슈 회차, 끝난 주의 정책 일정과 주별 테마 흐름을 날짜순으로 정리했습니다.</p>
+        <p>메인 화면에는 어제·오늘(최근 2거래일) 시간대별 추천 기록만 보이고, 그보다 앞선 기록은 이 페이지에 <b>날짜별 한 줄</b>로 묶여 쌓입니다. 12/14부터 오늘(12/18)까지 추천 기록 전부와 지난 주요 이슈 회차, 끝난 주의 정책 일정, 그리고 이번 주까지 포함한 주별 테마 흐름을 <b>최근 주부터 역순</b>으로 정리했습니다.</p>
         <div class="hero-meta">
           <span class="chip"><span class="dot"></span>12/14 ~ 12/18 · 5일 · 45종목</span>
           <span class="chip">주요 이슈 22회차 기록</span>
-          <span class="chip">지난 정책 일정 3일 · 주별 흐름 2주</span>
+          <span class="chip">지난 정책 일정 3일 · 주별 흐름 3주(최신순)</span>
           <span class="chip">최신이 위 · 날짜별 묶음</span>
         </div>
       </div>
@@ -1136,18 +1136,107 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
     </section>
 
     <!-- 지난 기록 · 05 주별 테마 흐름 -->
-    <section class="sec" id="flow">
+    <section class="sec" id="flow"><span id="weekly" aria-hidden="true"></span>
       <div class="sec-head">
         <div class="sec-title">
           <span class="sec-num">05</span>
-          <h2>지난 주별 테마 흐름 · 요일별 주도 테마</h2>
-          <span class="hint">끝난 주 2주 · 매주 금요일 쇼츠로 정리하는 그 표</span>
+          <h2>주별 테마 보관함 · 요일별 주도 테마</h2>
+          <span class="hint">최근 주부터 과거 순(역순) · 이번 주 포함 3주 · 매주 금요일 쇼츠로 정리하는 그 표</span>
         </div>
-        <span class="sec-aside">2주 · 10거래일</span>
+        <span class="sec-aside">3주 · 15거래일 · 최신순</span>
       </div>
 
       <div class="weeks">
-<!-- 12월 첫째 주 -->
+        <!-- 12월 셋째 주 (이번 주 · 최신) -->
+        <article class="week">
+          <div class="week-head">
+            <div class="week-id">
+              <span class="week-name">12월 셋째 주</span>
+              <span class="week-range">12/14 ~ 12/18</span>
+              <span class="tag dday">최신 · 이번 주</span>
+            </div>
+            <a class="week-link" href="https://youtube.com/shorts/GBeVyjwQ_Kg" target="_blank" rel="noopener">12월 셋째 주 쇼츠<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+          </div>
+          <p class="week-sum">외국인 <b>-5.78조 원</b> 순매도(11거래일 연속)에도 기관 <b>+2.65조 원</b>이 방어한 가운데 <b>보안·반도체·자율주행·조선·바이오</b>로 순환매가 돌았습니다. 코스피 5,064.32 → <b>5,150.48(+1.70%)</b> · 코스닥 707.88 → <b>746.92(+5.51%)</b>.</p>
+          <div class="week-grid">
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">월</span><span class="wday-date">12/14</span></div>
+              <div class="wday-t">사이버보안 · 바이오 · 리벨리온</div>
+              <p class="wday-d">美 메릴랜드 전산망 해킹에 엔키화이트햇 +30%·한국전자인증 +29.88% 등 보안주가 상한가로 출발했습니다. 삼성전자 리벨리온 투자 검토에 SV인베스트먼트 +21.37%·미래에셋벤처투자 +8.85%, 에이비엘바이오 +22.52%로 바이오도 강세. 코스피 5,131.24(+1.32%)·코스닥 734.17(+3.71%) 마감.</p>
+              <div class="wday-s"><span class="stock">엔키화이트햇</span><span class="stock">한국전자인증</span><span class="stock">SV인베스트먼트</span><span class="stock">미래에셋벤처투자</span><span class="stock">에이비엘바이오</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">화</span><span class="wday-date">12/15</span></div>
+              <div class="wday-t">인터넷 · AI로봇 · 제약바이오</div>
+              <p class="wday-d">외국인 3.06조 매도로 코스피 5,010.04(-2.36%)가 밀린 가운데 코스닥 740.52(+0.86%)는 독주했습니다. 「모두의 AI」 출시에 쿠콘·웹케시·더즌이 나란히 상한가, 루닛 +10.23%·에이엘로봇 +15.69%·레인보우로보틱스 +7.98%로 AI로봇·제약바이오가 강세였습니다.</p>
+              <div class="wday-s"><span class="stock">쿠콘</span><span class="stock">웹케시</span><span class="stock">더즌</span><span class="stock">루닛</span><span class="stock">에이엘로봇</span><span class="stock">레인보우로보틱스</span></div>
+            </div>
+                        <div class="wday">
+              <div class="wday-h"><span class="wday-name">수</span><span class="wday-date">12/16</span></div>
+              <div class="wday-t">자율주행 · 반도체 후공정</div>
+              <p class="wday-d">테슬라 FSD EU 승인 기대에 스마트레이더시스템·퓨런티어가 상한가, HBM·CXL 모멘텀에 SFA반도체 +15.57%·디아이 +11.79%·기가비스 +10.45%로 반도체 후공정이 강세였습니다. 전일 급등한 보안주는 단기 차익(-9~10%)에 돌아섰습니다. 장중 -2.95%(4,862.12)까지 밀렸다가 미·중 만찬 중국 측 반도체 협력 발표에 상승 전환해 코스피 5,039.69(+0.59%)·코스닥 732.52(-1.08%)로 5,000선을 지켰습니다.</p>
+              <div class="wday-s"><span class="stock">스마트레이더시스템</span><span class="stock">퓨런티어</span><span class="stock">SFA반도체</span><span class="stock">디아이</span><span class="stock">기가비스</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">목</span><span class="wday-date">12/17</span></div>
+              <div class="wday-t">사이버보안 재반등 · 반도체 · 보험</div>
+              <p class="wday-d">애플·마이크론 85억 달러 LPDDR5X 협력 호재로 반도체가 지수를 끌며 코스피 <b>5,153.66(+2.26%)</b>·코스닥 <b>743.46(+1.49%)</b>로 5,153선을 회복했습니다. LG그룹 4개사 계정 유출 정황에 윈스테크넷 +29.81%·안랩 +28.37%로 보안주가 재반등했고, 해약환급금준비금 완화 관측에 현대해상 +15.27%·한화손해보험 +13.32% 등 보험주도 강세였습니다.</p>
+              <div class="wday-s"><span class="stock">삼성전자</span><span class="stock">SK하이닉스</span><span class="stock">윈스테크넷</span><span class="stock">안랩</span><span class="stock">현대해상</span><span class="stock">한화손해보험</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">금</span><span class="wday-date">12/18</span></div>
+              <div class="wday-t">양자보안 · 조선 · 바이오</div>
+              <p class="wday-d">BOJ 1.50% 인상·마이크론 시간외 반락 속 코스피 <b>5,150.48(-0.06%)</b>·코스닥 <b>746.92(+0.47%)</b>로 마감했습니다. 금융권 해킹에 양자보안 합작이 겹치며 다우데이타 +29.85%·페스카로 +29.93%·우리넷 +22.18%가 강세, 내일 06:00 한미 정상회담 '마스가' 기대에 HD현대중공업 +6.18%·한국카본 +7.39%, 1,326억 기술수출에 지투지바이오 +14.99%·아이엠비디엑스 +29.86%. 11:53 일본은행(BOJ)이 기준금리를 1.25%→1.50%로 인상(31년 만의 최고)한 뒤 우에다 총재 회견에서 추가 인상 기조를 재확인했습니다.</p>
+              <div class="wday-s"><span class="stock">다우데이타</span><span class="stock">페스카로</span><span class="stock">우리넷</span><span class="stock">HD현대중공업</span><span class="stock">한국카본</span><span class="stock">지투지바이오</span><span class="stock">아이엠비디엑스</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12월 둘째 주 -->
+        <article class="week">
+          <div class="week-head">
+            <div class="week-id">
+              <span class="week-name">12월 둘째 주</span>
+              <span class="week-range">12/07 ~ 12/11</span>
+              <span class="tag info">지난 주</span>
+            </div>
+            <a class="week-link" href="https://youtube.com/shorts/msyKJmp9qPU" target="_blank" rel="noopener">12월 둘째 주 쇼츠<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+          </div>
+          <p class="week-sum">보안으로 시작해 <b>AI 에이전트 → AI 안경 → 국산 NPU → 피지컬 AI 로봇</b>으로 재료가 갈아탄 한 주.</p>
+          <div class="week-grid">
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">월</span><span class="wday-date">12/07</span></div>
+              <div class="wday-t">사이버 · 양자보안</div>
+              <p class="wday-d">미국 정부·빅테크 8곳의 양자보안 전환 권고에 LG엔솔 해킹 여파가 겹치며 지니언스·이글루·파이오링크 등 보안주 7곳이 상한가. 안랩 +15.81%, 삼성에스디에스 +10.08%.</p>
+              <div class="wday-s"><span class="stock">지니언스</span><span class="stock">이글루</span><span class="stock">파이오링크</span><span class="stock">안랩</span><span class="stock">삼성SDS</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">화</span><span class="wday-date">12/08</span></div>
+              <div class="wday-t">AI 에이전트 표준</div>
+              <p class="wday-d">오픈AI·엔비디아·MS·노션이 AI 에이전트 공통 표준을 발표하며 코난테크놀로지·인스피언·에스피소프트·빅웨이브로보틱스 등 코스닥 8종목이 상한가.</p>
+              <div class="wday-s"><span class="stock">코난테크놀로지</span><span class="stock">인스피언</span><span class="stock">에스피소프트</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">수</span><span class="wday-date">12/09</span></div>
+              <div class="wday-t">AI 안경 · 데이터센터 냉각</div>
+              <p class="wday-d">삼성·구글 AI 안경 출시 하루 전 기대에 자이언트스텝이 상한가. 삼성전자의 19조 원 모덱서스 인수 소식에 케이엔솔 +13.27%, 삼성공조 +10.79%.</p>
+              <div class="wday-s"><span class="stock">자이언트스텝</span><span class="stock">케이엔솔</span><span class="stock">삼성공조</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">목</span><span class="wday-date">12/10</span></div>
+              <div class="wday-t">국산 NPU · 공공 AI</div>
+              <p class="wday-d">공공기관 AI반도체 도입 소식에 국산 NPU 쪽으로 수급이 붙으며 SV인베스트먼트 +27.27%, 한라캐스트 +18.95%.</p>
+              <div class="wday-s"><span class="stock">SV인베스트먼트</span><span class="stock">한라캐스트</span><span class="stock">미래에셋벤처투자</span></div>
+            </div>
+            <div class="wday">
+              <div class="wday-h"><span class="wday-name">금</span><span class="wday-date">12/11</span></div>
+              <div class="wday-t">피지컬 AI 로봇 방어</div>
+              <p class="wday-d">코스피 -5.36% 매도 사이드카 급락장에서도 로봇주만 버텼습니다. 한국피아이엠 +19.21%, 로보티즈 +2.66%, 한라캐스트 +2.41%.</p>
+              <div class="wday-s"><span class="stock">한국피아이엠</span><span class="stock">로보티즈</span><span class="stock">한라캐스트</span></div>
+            </div>
+          </div>
+        </article>
+        <!-- 12월 첫째 주 -->
         <article class="week">
           <div class="week-head">
             <div class="week-id">
@@ -1191,54 +1280,9 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
             </div>
           </div>
         </article>
-
-        <!-- 12월 둘째 주 -->
-        <article class="week">
-          <div class="week-head">
-            <div class="week-id">
-              <span class="week-name">12월 둘째 주</span>
-              <span class="week-range">12/07 ~ 12/11</span>
-              <span class="tag dday">지난 주 · 최근</span>
-            </div>
-            <a class="week-link" href="https://youtube.com/shorts/msyKJmp9qPU" target="_blank" rel="noopener">12월 둘째 주 쇼츠<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
-          </div>
-          <p class="week-sum">보안으로 시작해 <b>AI 에이전트 → AI 안경 → 국산 NPU → 피지컬 AI 로봇</b>으로 재료가 갈아탄 한 주.</p>
-          <div class="week-grid">
-            <div class="wday">
-              <div class="wday-h"><span class="wday-name">월</span><span class="wday-date">12/07</span></div>
-              <div class="wday-t">사이버 · 양자보안</div>
-              <p class="wday-d">미국 정부·빅테크 8곳의 양자보안 전환 권고에 LG엔솔 해킹 여파가 겹치며 지니언스·이글루·파이오링크 등 보안주 7곳이 상한가. 안랩 +15.81%, 삼성에스디에스 +10.08%.</p>
-              <div class="wday-s"><span class="stock">지니언스</span><span class="stock">이글루</span><span class="stock">파이오링크</span><span class="stock">안랩</span><span class="stock">삼성SDS</span></div>
-            </div>
-            <div class="wday">
-              <div class="wday-h"><span class="wday-name">화</span><span class="wday-date">12/08</span></div>
-              <div class="wday-t">AI 에이전트 표준</div>
-              <p class="wday-d">오픈AI·엔비디아·MS·노션이 AI 에이전트 공통 표준을 발표하며 코난테크놀로지·인스피언·에스피소프트·빅웨이브로보틱스 등 코스닥 8종목이 상한가.</p>
-              <div class="wday-s"><span class="stock">코난테크놀로지</span><span class="stock">인스피언</span><span class="stock">에스피소프트</span></div>
-            </div>
-            <div class="wday">
-              <div class="wday-h"><span class="wday-name">수</span><span class="wday-date">12/09</span></div>
-              <div class="wday-t">AI 안경 · 데이터센터 냉각</div>
-              <p class="wday-d">삼성·구글 AI 안경 출시 하루 전 기대에 자이언트스텝이 상한가. 삼성전자의 19조 원 모덱서스 인수 소식에 케이엔솔 +13.27%, 삼성공조 +10.79%.</p>
-              <div class="wday-s"><span class="stock">자이언트스텝</span><span class="stock">케이엔솔</span><span class="stock">삼성공조</span></div>
-            </div>
-            <div class="wday">
-              <div class="wday-h"><span class="wday-name">목</span><span class="wday-date">12/10</span></div>
-              <div class="wday-t">국산 NPU · 공공 AI</div>
-              <p class="wday-d">공공기관 AI반도체 도입 소식에 국산 NPU 쪽으로 수급이 붙으며 SV인베스트먼트 +27.27%, 한라캐스트 +18.95%.</p>
-              <div class="wday-s"><span class="stock">SV인베스트먼트</span><span class="stock">한라캐스트</span><span class="stock">미래에셋벤처투자</span></div>
-            </div>
-            <div class="wday">
-              <div class="wday-h"><span class="wday-name">금</span><span class="wday-date">12/11</span></div>
-              <div class="wday-t">피지컬 AI 로봇 방어</div>
-              <p class="wday-d">코스피 -5.36% 매도 사이드카 급락장에서도 로봇주만 버텼습니다. 한국피아이엠 +19.21%, 로보티즈 +2.66%, 한라캐스트 +2.41%.</p>
-              <div class="wday-s"><span class="stock">한국피아이엠</span><span class="stock">로보티즈</span><span class="stock">한라캐스트</span></div>
-            </div>
-          </div>
-        </article>
       </div>
 
-      <p class="hist-cap">요일별 주도 테마는 매주 금요일 장 마감 뒤 쇼츠로 정리한 표를 그대로 옮긴 것입니다. 이번 주(12/14 ~ 12/18) 흐름은 메인 05에 있고, 주가 끝나면 이 페이지에 차례로 쌓입니다.</p>
+      <p class="hist-cap">요일별 주도 테마는 매주 금요일 장 마감 뒤 쇼츠로 정리한 표를 그대로 옮긴 것입니다. <b>최근 주부터 과거 순(역순)</b>으로 쌓이며, 이번 주(12/14 ~ 12/18)까지 포함해 3주 · 15거래일을 한곳에 모았습니다. 메인 05에는 이번 주만 보입니다.</p>
       <div class="hist-foot"><a class="hist-more" href="index.html#weekly">이번 주 흐름 보기 →</a></div>
     </section>
   </main>
