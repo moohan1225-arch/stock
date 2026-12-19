@@ -223,8 +223,9 @@ html[data-theme="dark"] .e-num{background:#16233A;border-color:#25395C}
 .e-body{min-width:0}
 .e-title{font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.45}
 .e-desc{font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.55}
-.e-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.e-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-width:0;max-width:100%}
 .tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:-.01em;white-space:nowrap}
+.e-tags .tag{white-space:normal;max-width:100%;word-break:keep-all;overflow-wrap:anywhere;line-height:1.45}
 .tag.dday{background:#FDECEC;color:#B91C1C}
 html[data-theme="dark"] .tag.dday{background:#3B1414;color:#FCA5A5}
 .tag.info{background:#EEF3FB;color:#1D4ED8}
@@ -621,7 +622,9 @@ html[data-theme="dark"] .h-rk{background:#1E3A8A}
 .h-sc{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted);background:var(--line-soft);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
 .hist-cap{margin-top:9px;font-size:11.8px;color:var(--muted);line-height:1.6}
 @media (max-width:560px){
-  .h-row{grid-template-columns:62px minmax(0,1fr);gap:9px;padding:11px 15px}
+  .h-row{grid-template-columns:minmax(0,1fr);gap:7px;padding:11px 15px}
+  .h-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px;white-space:normal}
+  .h-time em{display:inline;margin-top:0;white-space:normal}
   .h-item{padding:4px 7px}
 }
 
@@ -735,7 +738,8 @@ html[data-theme="dark"] .h-day{background:#0D1828}
 html[data-theme="dark"] .mtab[aria-selected="true"]{background:linear-gradient(150deg,#2F56A6,#1D4ED8 78%);color:#fff;box-shadow:0 10px 22px -14px rgba(29,78,216,.9)}
 html[data-theme="dark"] .mtab[aria-selected="true"] .mt-dot{background:#BFDBFE}
 .mkt-panel[hidden]{display:none!important}
-.mkt-other{padding:14px 0 10px}
+.mkt-panel{min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}
+.mkt-other{padding:14px 0 10px;min-width:0;max-width:100%}
 .scan-line{margin:10px 0 16px;font-size:12px;color:var(--muted);line-height:1.6}
 .scan-line b{color:var(--ink);font-weight:700}
 /* 미장 · 코인 빈 슬롯 */
@@ -2392,33 +2396,32 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
     });
     panels.forEach(function(p){p.hidden=(p.dataset.marketPanel!==key);});
     document.documentElement.setAttribute('data-market-tab',key);
-    if(opts&&opts.hash){
-      try{history.replaceState(null,'','#'+key);}catch(e){location.hash=key;}
-    }
     if(opts&&opts.scroll&&bar) bar.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  // 탭 클릭으로 주소에 #us/#coin 해시를 남기지 않는다 — 기본 주소로 다시 들어오면 항상 국장이 먼저 뜨도록.
+  function clearHash(){
+    try{ if(location.hash) history.replaceState(null,'',location.pathname+location.search); }catch(e){}
   }
   window.__showMarket=show;
   tabs.forEach(function(t){
-    t.addEventListener('click',function(){show(t.dataset.market,{hash:true,scroll:true});});
+    t.addEventListener('click',function(){clearHash();show(t.dataset.market,{scroll:true});});
     t.addEventListener('keydown',function(e){
       if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
       var i=keys.indexOf(t.dataset.market);
       var n=(i+(e.key==='ArrowRight'?1:keys.length-1))%keys.length;
       e.preventDefault();
       tabs[n].focus();
-      show(tabs[n].dataset.market,{hash:true,scroll:false});
+      clearHash();show(tabs[n].dataset.market,{scroll:false});
     });
   });
+  // 초기 활성 탭: URL 해시가 정확히 #us 또는 #coin 일 때만 그 탭, 그 외(기본 주소·#kr·기타 해시)는 무조건 국장(kr).
   function fromHash(){
-    var h=(location.hash||'').replace('#','');
-    if(keys.indexOf(h)>=0){show(h);return;}
-    if(h){
-      var el=document.getElementById(h);
-      var p=el&&el.closest?el.closest('[data-market-panel]'):null;
-      if(p) show(p.dataset.marketPanel);
-    }
+    var h=(location.hash||'').replace('#','').toLowerCase();
+    if(h==='us'||h==='coin'){show(h);return;}
+    show('kr');
   }
   window.addEventListener('hashchange',fromHash);
+  window.addEventListener('pageshow',function(e){ if(e.persisted) fromHash(); });
   fromHash();
 })();
 </script>
