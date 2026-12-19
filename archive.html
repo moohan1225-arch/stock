@@ -1352,5 +1352,22 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
   });
 })();
 </script>
+
+<!-- 방문 기록 — 하루 한 번, 조용히 Worker에 익명 방문을 알린다(화면 표시 없음, 실패해도 무시). -->
+<script>
+(function(){
+  try{
+    var VISIT_URL='https://stock-market-proxy.moohan1225.workers.dev/visit';
+    var kst=new Date(Date.now()+9*3600*1000);
+    var today=kst.toISOString().slice(0,10);
+    var last=null;
+    try{last=localStorage.getItem('stock_visit_day');}catch(e){}
+    if(last===today) return;
+    fetch(VISIT_URL,{method:'POST',body:JSON.stringify({isNewDaily:true}),keepalive:true})
+      .then(function(res){ if(res.ok){ try{localStorage.setItem('stock_visit_day',today);}catch(e){} } })
+      .catch(function(){});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

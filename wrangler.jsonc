@@ -1,5 +1,11 @@
 {
   "name": "stock-market-proxy",
   "main": "cloudflare-worker/worker.js",
-  "compatibility_date": "2026-12-15"
+  "compatibility_date": "2026-12-15",
+  "kv_namespaces": [
+    {
+      "binding": "VISITOR_STATS",
+      "id": "011bc37806a4434cbc2b91f44552c7be"
+    }
+  ]
 }
