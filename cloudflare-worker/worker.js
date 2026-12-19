@@ -62,6 +62,10 @@ async function handleVisit(request, env) {
   if (request.method !== 'POST') {
     return jsonResponse({ ok: false, error: 'method_not_allowed' }, 405, { ...cors, Allow: 'POST, OPTIONS' });
   }
+  const origin = request.headers.get('Origin');
+  if (origin && !VISIT_ORIGINS.has(origin)) {
+    return jsonResponse({ ok: false, error: 'forbidden_origin' }, 403, { ...cors, 'Cache-Control': 'no-store' });
+  }
   if (!env.VISITOR_STATS) return jsonResponse({ ok: false, error: 'kv_unbound' }, 500, cors);
 
   const date = kstDateStr();
