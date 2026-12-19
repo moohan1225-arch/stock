@@ -721,6 +721,69 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
 .h-day{padding:10px 18px 6px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;background:var(--paper);border-top:1px solid var(--line-soft)}
 html[data-theme="dark"] .h-day{background:#0D1828}
 .e-prev a{color:var(--accent);font-weight:700;text-decoration:none}
+
+/* ── 시장 전환 탭 (국장 · 미장 · 코인) ─────────── */
+.mtabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:6px;border-radius:14px;box-shadow:var(--shadow);margin-top:20px;width:fit-content;max-width:100%;scroll-margin-top:16px}
+.mtab{appearance:none;border:0;background:transparent;cursor:pointer;font-family:inherit;color:var(--muted);display:flex;align-items:center;gap:9px;padding:9px 20px 9px 16px;border-radius:10px;transition:background .16s ease,color .16s ease,box-shadow .16s ease;white-space:nowrap}
+.mtab:hover{color:var(--ink);background:var(--line-soft)}
+.mtab b{font-size:15px;font-weight:800;letter-spacing:-.03em}
+.mtab span{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;opacity:.7}
+.mtab .mt-dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.45;flex:0 0 auto}
+.mtab[aria-selected="true"]{background:linear-gradient(150deg,#1E3A8A,#0B1E39 72%);color:#fff;box-shadow:0 10px 22px -14px rgba(11,30,57,.9)}
+.mtab[aria-selected="true"] .mt-dot{opacity:1;background:#7FA8FF}
+.mtab[aria-selected="true"] span{opacity:.85;color:#BFD3F5}
+html[data-theme="dark"] .mtab[aria-selected="true"]{background:linear-gradient(150deg,#2F56A6,#1D4ED8 78%);color:#fff;box-shadow:0 10px 22px -14px rgba(29,78,216,.9)}
+html[data-theme="dark"] .mtab[aria-selected="true"] .mt-dot{background:#BFDBFE}
+.mkt-panel[hidden]{display:none!important}
+.mkt-other{padding:14px 0 10px}
+.scan-line{margin:10px 0 16px;font-size:12px;color:var(--muted);line-height:1.6}
+.scan-line b{color:var(--ink);font-weight:700}
+/* 미장 · 코인 빈 슬롯 */
+.empty-state{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:22px 22px 20px;display:flex;gap:16px;align-items:flex-start}
+.empty-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;background:var(--line-soft);border:1px solid var(--line);color:var(--muted)}
+.empty-ico svg{width:18px;height:18px;display:block}
+.empty-body{min-width:0}
+.empty-body h3{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.025em}
+.empty-body p{font-size:12.8px;color:var(--ink-2);line-height:1.65;margin-top:5px;max-width:700px}
+.empty-slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.empty-slot{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:6px 11px}
+.empty-slot i{font-style:normal;font-family:var(--mono);font-size:10px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+/* 코인 관찰 노트 */
+.cn-list{overflow:hidden}
+.cn-row{padding:13px 18px 14px;border-top:1px solid var(--line-soft)}
+.cn-row:first-child{border-top:0}
+.cn-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cn-nm{font-size:14.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.cn-code{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0}
+.cn-badge{font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 6px;letter-spacing:-.01em;white-space:nowrap}
+.cn-badge.out{color:var(--muted);background:rgba(100,116,139,.11)}
+html[data-theme="dark"] .cn-badge.out{color:#A9B7CB;background:rgba(169,183,203,.14)}
+.cn-badge.wait{color:var(--amber);background:var(--amber-bg)}
+html[data-theme="dark"] .cn-badge.wait{color:#FCD34D;background:#3A2A08}
+.cn-badge.ref{color:var(--teal);background:var(--teal-bg)}
+.cn-stats{margin-left:auto;display:flex;align-items:baseline;gap:4px 9px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.02em}
+.cn-stats em{font-style:normal}
+.cn-stats .u{color:var(--up)}
+.cn-stats .d{color:var(--down)}
+.cn-stats .m{color:var(--muted);font-weight:400}
+.cn-desc{margin-top:5px;font-size:12.6px;color:var(--ink-2);line-height:1.6}
+.coin-crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.crit{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.crit b{display:block;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:-.01em}
+.crit span{display:block;margin-top:4px;font-size:12.3px;color:var(--ink-2);line-height:1.55}
+@media (max-width:860px){
+  .coin-crit{grid-template-columns:minmax(0,1fr)}
+  .cn-stats{margin-left:0}
+}
+@media (max-width:560px){
+  .mtabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .mtab{justify-content:center;padding:9px 6px;gap:6px}
+  .mtab span{display:none}
+  .mtab b{font-size:14px}
+  .empty-state{padding:17px 16px 16px;gap:12px}
+  .cn-row{padding:12px 15px 13px}
+  .cn-stats{font-size:10.5px;gap:3px 7px}
+}
 </style>
 </head>
 <body>
@@ -826,6 +889,15 @@ html[data-theme="dark"] .h-day{background:#0D1828}
     </div>
   </section>
 
+  <!-- 시장 전환 탭: 국장(기본) · 미장 · 코인 — URL 해시 #kr / #us / #coin 지원 -->
+  <nav class="mtabs" role="tablist" aria-label="시장 구분">
+    <button class="mtab" type="button" role="tab" aria-selected="true" aria-controls="panel-kr" data-market="kr"><span class="mt-dot"></span><b>국장</b><span>KOSPI·KOSDAQ</span></button>
+    <button class="mtab" type="button" role="tab" aria-selected="false" aria-controls="panel-us" data-market="us"><span class="mt-dot"></span><b>미장</b><span>US MARKET</span></button>
+    <button class="mtab" type="button" role="tab" aria-selected="false" aria-controls="panel-coin" data-market="coin"><span class="mt-dot"></span><b>코인</b><span>UPBIT KRW</span></button>
+  </nav>
+
+  <!-- ═══════════════ 국장 탭 (기존 01~07 그대로) ═══════════════ -->
+  <div class="mkt-panel" id="panel-kr" data-market-panel="kr">
   <div class="controls">
     <div class="tabs" role="tablist" aria-label="게시물 필터">
       <button class="tab" role="tab" aria-selected="true" data-filter="all">전체</button>
@@ -1830,6 +1902,356 @@ html[data-theme="dark"] .h-day{background:#0D1828}
       </div>
     </section>
   </main>
+  </div><!-- /panel-kr -->
+
+  <!-- ═══════════════ 미장 탭 ═══════════════ -->
+  <div class="mkt-panel" id="panel-us" data-market-panel="us" hidden>
+    <div class="mkt-other">
+
+      <!-- 01 미국 증시 마감 · 지수 요약 -->
+      <section class="sec sec-first" id="us-index">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">01</span>
+            <h2>미국 증시 마감 · 지수 요약</h2>
+            <span class="hint">12/18(금) 뉴욕 마감 · 4대 지수</span>
+          </div>
+          <span class="sec-aside">2026.12.18 뉴욕 종가</span>
+        </div>
+
+        <div class="market-card">
+          <div class="quote">
+            <div class="quote-top"><span class="q-name">다우존스</span><span class="q-tag">DJI</span></div>
+            <div class="q-values">
+              <span class="q-price">49,574.63</span>
+              <span class="q-chg up">▲ 1.23%</span>
+            </div>
+            <div class="q-note">12/18 마감 · +600.84p</div>
+          </div>
+          <div class="quote">
+            <div class="quote-top"><span class="q-name">S&amp;P 500</span><span class="q-tag">SPX</span></div>
+            <div class="q-values">
+              <span class="q-price">7,301.33</span>
+              <span class="q-chg up">▲ 1.46%</span>
+            </div>
+            <div class="q-note">12/18 마감 · +104.73p</div>
+          </div>
+          <div class="quote">
+            <div class="quote-top"><span class="q-name">나스닥</span><span class="q-tag">NASDAQ</span></div>
+            <div class="q-values">
+              <span class="q-price">24,888.18</span>
+              <span class="q-chg up">▲ 1.92%</span>
+            </div>
+            <div class="q-note">12/18 마감 · +468.00p</div>
+          </div>
+          <div class="quote">
+            <div class="quote-top"><span class="q-name">필라델피아 반도체</span><span class="q-tag">SOX</span></div>
+            <div class="q-values">
+              <span class="q-price">10,194.41</span>
+              <span class="q-chg up">▲ 0.14%</span>
+            </div>
+            <div class="q-note">12/18 마감 · +14.38p</div>
+          </div>
+        </div>
+
+        <div class="market-ticker" aria-label="미국 지수 확장">
+          <div class="ti"><span class="ti-n">나스닥100</span><span class="ti-p">27,826.76</span><span class="ti-c up">+1.53%</span></div>
+          <div class="ti"><span class="ti-n">러셀2000</span><span class="ti-p">2,687.17</span><span class="ti-c up">+0.72%</span></div>
+          <div class="ti"><span class="ti-n">VIX</span><span class="ti-p">17.39</span><span class="ti-c down">-14.67%</span></div>
+        </div>
+
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <span><b>12/18 뉴욕 마감</b> — 다우존스 +1.23%·S&amp;P 500 +1.46%·나스닥 +1.92%로 4대 지수 동반 상승, 필라델피아 반도체지수(SOX)는 +0.14% 강보합. VIX는 17.39(-14.67%)로 내려왔고 나스닥100 +1.53%·러셀2000 +0.72%. <span class="m-src">수치: Yahoo Finance 12/18 종가 실측.</span></span>
+        </div>
+      </section>
+
+      <!-- 02 미장 핵심 테마 · 종목 후보 — 선별 종목 반영 예정 (빈 슬롯) -->
+      <section class="sec" id="us-picks">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">02</span>
+            <h2>미장 핵심 테마 · 종목 후보</h2>
+            <span class="hint">관심 종목 반영 예정</span>
+          </div>
+          <span class="sec-aside">준비 중 · 빈 슬롯</span>
+        </div>
+        <div class="empty-state">
+          <div class="empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div class="empty-body">
+            <h3>선별 종목 반영 예정</h3>
+            <p>미장 개별 종목 후보는 아직 채우지 않았습니다. 대상 종목이 확정되면 12/18 종가, 60일선 이격률, 26일 일목 기준선 이격률, 최근 봉 흐름을 실측해 이 자리에 카드로 정리합니다.</p>
+            <div class="empty-slots" aria-hidden="true">
+              <span class="empty-slot"><i>SLOT 01</i>종목 확정 대기</span>
+              <span class="empty-slot"><i>SLOT 02</i>종목 확정 대기</span>
+              <span class="empty-slot"><i>SLOT 03</i>종목 확정 대기</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 미장 주요 일정 -->
+      <section class="sec" id="us-calendar">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">03</span>
+            <h2>미장 주요 일정</h2>
+            <span class="hint">한국 시간 기준 · 2026.12.19 D-day</span>
+          </div>
+          <span class="sec-aside">7건 · 12/21~1/10</span>
+        </div>
+
+        <div class="card sched">
+          <div class="day today">
+            <div class="d-date">12/21<em>월 · D-2</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">개장 전</span><span>앤트로픽 나스닥100 편입 — QQQ 등 지수 추종 자금 약 187억 달러 유입 추정 · 170억 달러 AI칩 부채 조달 <span class="tag info">지수 편입</span></span></div>
+              <div class="d-item"><span class="d-time">참고</span><span>美 국방부 기밀망 AI 계약은 스페이스X·오픈AI·구글·엔비디아·리플렉션·MS·AWS·오라클 8곳 선정, 앤트로픽 제외</span></div>
+            </div>
+          </div>
+          <div class="day">
+            <div class="d-date">12/22<em>화 · D-3</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">시한</span><span>美 텍사스 가스발전소 대미 투자 76억 달러 추가 출자 시한(총 100억 달러) — 한미 15% 관세 협의와 연결 <span class="tag warn">통상·투자</span></span></div>
+            </div>
+          </div>
+          <div class="day">
+            <div class="d-date">12/23<em>수 · D-4</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">22:30</span><span>美 11월 PCE 물가지수 · 3분기 GDP 확정치 동시 발표 — 연준이 가장 먼저 보는 물가 지표 <span class="tag warn">물가·금리</span></span></div>
+              <div class="d-item"><span class="d-time">현지</span><span>미 동부 08:30 발표</span></div>
+            </div>
+          </div>
+          <div class="day">
+            <div class="d-date">12/24<em>목 · D-5</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">—</span><span>美 증시 조기 폐장 (크리스마스 이브) <span class="tag info">휴장</span></span></div>
+            </div>
+          </div>
+          <div class="day">
+            <div class="d-date">12/25<em>금 · D-6</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">—</span><span>성탄절 — 美 증시 휴장 <span class="tag info">휴장</span></span></div>
+            </div>
+          </div>
+          <div class="day">
+            <div class="d-date">12/30<em>수 · D-11</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">04:00</span><span>美 12월 FOMC(12/8~9) 의사록 공개 — 한국 12/31 04:00 · 미 동부 12/30 14:00 (금리 결정 당시 인플레이션·유가 논쟁 수위 확인) <span class="tag warn">금리</span></span></div>
+            </div>
+          </div>
+          <div class="day">
+            <div class="d-date">1/10<em>일 · D-22</em></div>
+            <div class="d-items">
+              <div class="d-item"><span class="d-time">—</span><span>미·중 무역휴전 만료 — 트럼프 “중국이 연장을 원하고 있고, 우리는 몇 가지 사항을 요구” 연장 조건 제시 <span class="tag dday">미중·통상</span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <span>미국 현지 일정은 한국 시간으로 옮겨 적었고, D-day는 2026.12.19 기준입니다. 미래 일정은 변경될 수 있습니다.</span>
+        </div>
+      </section>
+
+    </div>
+  </div><!-- /panel-us -->
+
+  <!-- ═══════════════ 코인 탭 ═══════════════ -->
+  <div class="mkt-panel" id="panel-coin" data-market-panel="coin" hidden>
+    <div class="mkt-other">
+
+      <!-- 01 업비트 60일선 위 · 인탑스형 조정 후보 -->
+      <section class="sec sec-first" id="coin-scan">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">01</span>
+            <h2>업비트 60일선 위 · 인탑스형 조정 후보</h2>
+            <span class="hint">거래대금 10억~100억 원 · 60일선 위 양·음봉 눌림</span>
+          </div>
+          <span class="sec-aside">2026.12.19 18:24 KST 기준</span>
+        </div>
+
+        <div class="market-ticker" aria-label="업비트 주요 코인">
+          <div class="ti"><span class="ti-n">비트코인</span><span class="ti-p">63,633,000</span><span class="ti-c up">+2.68%</span></div>
+          <div class="ti"><span class="ti-n">이더리움</span><span class="ti-p">2,119,000</span><span class="ti-c up">+3.21%</span></div>
+          <div class="ti"><span class="ti-n">리플</span><span class="ti-p">1,077</span><span class="ti-c up">+3.06%</span></div>
+          <div class="ti"><span class="ti-n">솔라나</span><span class="ti-p">81,400</span><span class="ti-c up">+4.16%</span></div>
+          <div class="ti"><span class="ti-n">테더</span><span class="ti-p">1,355</span><span class="ti-c">0.00%</span></div>
+        </div>
+
+        <div class="scan-line">업비트 원화 마켓 <b>307종목</b> 전수 조회 · 24시간 거래대금 10억~100억 원 <b>67종목</b> · 그중 <b>60일선 위 8종목</b> — 실측 기준 <b>2026.12.19 18:24 KST</b> (당일 봉 진행 중)</div>
+
+        <div class="picks">
+          <article class="pick">
+            <div class="pick-top">
+              <div class="p-row1">
+                <span class="p-rank">01</span>
+                <span class="p-kind">인탑스형 조정 · 핵심</span>
+                <span class="p-score"><b>+36.6%</b><span>60일선</span></span>
+              </div>
+              <div class="p-name"><h3>인튜이션</h3><span class="p-code">KRW-TRUST</span></div>
+              <div class="p-quote">
+                <span class="p-price">103원</span>
+                <span class="p-chg up">+14.19%</span>
+                <span class="p-meta">24h 83.4억</span>
+              </div>
+            </div>
+            <dl class="p-metrics">
+              <div class="p-metric"><dt>60일선 이격 (75.4원)</dt><dd class="up">+36.6%</dd></div>
+              <div class="p-metric"><dt>26일 기준선 이격 (86.8원)</dt><dd class="up">+18.7%</dd></div>
+              <div class="p-metric"><dt>15일 고점 대비 (124원)</dt><dd class="down">-16.9%</dd></div>
+              <div class="p-metric"><dt>60일선 위 체류</dt><dd>12일 연속</dd></div>
+            </dl>
+            <div class="p-body">
+              <ul class="p-why">
+                <li>12/08부터 12일째 60일선 위 — 그사이 양봉·음봉이 섞이며 눌림 조정을 받은 뒤 오늘 +14.2% 반등.</li>
+                <li>15일 고점 124원(12/17) 대비 -16.9% 자리. 26일 기준선 86.8원 위 +18.7%, 최근 6거래일 최저가도 60일선 위(+18.8% 이상) 유지.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pick">
+            <div class="pick-top">
+              <div class="p-row1">
+                <span class="p-rank">02</span>
+                <span class="p-kind">인탑스형 조정 · 핵심</span>
+                <span class="p-score"><b>+15.2%</b><span>60일선</span></span>
+              </div>
+              <div class="p-name"><h3>알고랜드</h3><span class="p-code">KRW-ALGO</span></div>
+              <div class="p-quote">
+                <span class="p-price">145원</span>
+                <span class="p-chg up">+2.11%</span>
+                <span class="p-meta">24h 41.2억</span>
+              </div>
+            </div>
+            <dl class="p-metrics">
+              <div class="p-metric"><dt>60일선 이격 (125.8원)</dt><dd class="up">+15.2%</dd></div>
+              <div class="p-metric"><dt>26일 기준선 이격 (147.5원)</dt><dd class="down">-1.7%</dd></div>
+              <div class="p-metric"><dt>15일 고점 대비 (193원)</dt><dd class="down">-24.9%</dd></div>
+              <div class="p-metric"><dt>60일선 위 체류</dt><dd>5일 연속</dd></div>
+            </dl>
+            <div class="p-body">
+              <ul class="p-why">
+                <li>12/15부터 5일째 60일선 위 — 26일 기준선 147.5원 바로 아래(-1.7%)에서 눌림 조정.</li>
+                <li>15일 고점 193원(12/06) 대비 -24.9% 조정, 최근 3거래일 최저가도 60일선 위(+3.1% → +12.1%)로 지지.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pick">
+            <div class="pick-top">
+              <div class="p-row1">
+                <span class="p-rank">참고</span>
+                <span class="p-kind">거래대금 10억 미만 · 참고</span>
+                <span class="p-score"><b>+25.0%</b><span>60일선</span></span>
+              </div>
+              <div class="p-name"><h3>너보스</h3><span class="p-code">KRW-CKB</span></div>
+              <div class="p-quote">
+                <span class="p-price">1.89원</span>
+                <span class="p-chg up">+1.07%</span>
+                <span class="p-meta">24h 8.3억</span>
+              </div>
+            </div>
+            <dl class="p-metrics">
+              <div class="p-metric"><dt>60일선 이격 (1.512원)</dt><dd class="up">+25.0%</dd></div>
+              <div class="p-metric"><dt>26일 기준선 이격 (1.975원)</dt><dd class="down">-4.3%</dd></div>
+              <div class="p-metric"><dt>15일 고점 대비 (2.94원)</dt><dd class="down">-35.7%</dd></div>
+              <div class="p-metric"><dt>60일선 위 체류</dt><dd>15일 연속</dd></div>
+            </dl>
+            <div class="p-body">
+              <ul class="p-why">
+                <li>24시간 거래대금 8.3억으로 10억~100억 원 문턱 아래로 내려옴 — 거래대금 기준 밖 참고 종목.</li>
+                <li>12/05부터 15일째 60일선 위. 기준선 1.975원 아래 -4.3%, 15일 고점 2.94원(12/06) 대비 -35.7%로 반등은 약하지만 조정 결은 유지. 최근 6거래일 최저가 모두 60일선 위.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="coin-crit">
+          <div class="crit"><b>선정 기준</b><span>24시간 거래대금 10억~100억 원 · 60일선 위에서 양봉·음봉이 섞이며 눌림 조정(60일선 미이탈)</span></div>
+          <div class="crit"><b>동반 지표</b><span>26일 일목 기준선(최근 26일 고가·저가 중간값) 이격률과 15일 고점 대비 낙폭으로 조정 깊이 확인</span></div>
+          <div class="crit"><b>데이터</b><span>업비트 공개 REST API 실측값 · 투자 권유가 아닌 관찰 기록이며 당일 봉은 장중 계속 변합니다</span></div>
+        </div>
+      </section>
+
+      <!-- 02 나머지 60일선 위 종목 · 관찰 노트 -->
+      <section class="sec" id="coin-notes">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-num">02</span>
+            <h2>나머지 60일선 위 종목 · 관찰 노트</h2>
+            <span class="hint">왜 ‘조정 대기 / 제외’인지 한 줄씩</span>
+          </div>
+          <span class="sec-aside">관찰 노트 8종목</span>
+        </div>
+        <div class="card cn-list">
+          <div class="cn-row">
+            <div class="cn-top">
+              <span class="cn-nm">파이버스</span><span class="cn-code">KRW-PIEVERSE</span><span class="cn-badge out">제외</span>
+              <span class="cn-stats"><em>5,115원</em><em class="d">-8.74%</em><em class="m">대금 78.9억</em><em>60일선 +43.4%</em><em>기준선 -1.1%</em><em>15일 고점 -27.3%</em></span>
+            </div>
+            <p class="cn-desc">60일선 위 유지 중(41일째)이지만 60일선 이격이 과도(+43.4%)하고 조정이 얕아 인탑스형 형태에서 제외 — 고점권 관찰 대상.</p>
+          </div>
+          <div class="cn-row">
+            <div class="cn-top">
+              <span class="cn-nm">디라이브</span><span class="cn-code">KRW-DRV</span><span class="cn-badge out">탈락</span>
+              <span class="cn-stats"><em>477원</em><em class="d">-0.42%</em><em class="m">대금 36.0억</em><em>60일선 +6.6%</em><em>기준선 -2.2%</em><em>15일 고점 -6.1%</em></span>
+            </div>
+            <p class="cn-desc">60일선 아래로 깨졌다가 12/18부터 다시 올라온 지 2일째 — 60일선 위에서 양·음봉이 섞이며 눌린 자리가 아직 없음.</p>
+          </div>
+          <div class="cn-row">
+            <div class="cn-top">
+              <span class="cn-nm">아르키움</span><span class="cn-code">KRW-ARX</span><span class="cn-badge wait">조정 대기</span>
+              <span class="cn-stats"><em>278원</em><em class="u">+1.46%</em><em class="m">대금 56.6억</em><em>60일선 +7.6%</em><em>기준선 +11.9%</em><em>15일 고점 -12.0%</em></span>
+            </div>
+            <p class="cn-desc">12/18에 15일 고점(316원)을 찍고 60일선 위로 넘어온 지 2일째 — 막 넘어선 단계라 눌림 조정보다 상승 지속 구간.</p>
+          </div>
+          <div class="cn-row">
+            <div class="cn-top">
+              <span class="cn-nm">폰즈</span><span class="cn-code">KRW-PONS</span><span class="cn-badge wait">조정 대기</span>
+              <span class="cn-stats"><em>207원</em><em class="u">+7.25%</em><em class="m">대금 59.4억</em><em>60일선 -0.1%</em><em>기준선 +29.3%</em><em>15일 고점 -7.2%</em></span>
+            </div>
+            <p class="cn-desc">오늘 +7.3%로 60일선(207.3원)에 딱 걸침 — 60일선 위 안착 후 눌림이 아직 없고 기준선 위로도 +29.3% 떠 있음.</p>
+          </div>
+          <div class="cn-row">
+            <div class="cn-top">
+              <span class="cn-nm">페페</span><span class="cn-code">KRW-PEPE</span><span class="cn-badge wait">조정 대기</span>
+              <span class="cn-stats"><em>0.00564원</em><em class="u">+5.22%</em><em class="m">대금 45.5억</em><em>60일선 +3.1%</em><em>기준선 +20.8%</em><em>15일 고점 -2.9%</em></span>
+            </div>
+            <p class="cn-desc">오늘 60일선 위로 올라선 첫날, 15일 고점(0.00581원) 바로 아래 — 계속 오르는 중이라 조정이 아직 안 나왔음.</p>
+          </div>
+          <div class="cn-row">
+            <div class="cn-top">
+              <span class="cn-nm">문버드</span><span class="cn-code">KRW-BIRB</span><span class="cn-badge wait">조정 대기</span>
+              <span class="cn-stats"><em>114원</em><em class="u">+11.76%</em><em class="m">대금 22.5억</em><em>60일선 +23.5%</em><em>기준선 +32.3%</em><em>15일 고점 -0.9%</em></span>
+            </div>
+            <p class="cn-desc">오늘 +11.8%로 15일 고점(115원)에 붙어 있음 — 60일선 위 5일째, 계속 상승 중이라 조정 자리가 아님.</p>
+          </div>
+          <div class="cn-row">
+            <div class="cn-top">
+              <span class="cn-nm">베니스토큰</span><span class="cn-code">KRW-VVV</span><span class="cn-badge wait">조정 대기</span>
+              <span class="cn-stats"><em>37,830원</em><em class="d">-1.28%</em><em class="m">대금 14.1억</em><em>60일선 +20.0%</em><em>기준선 +9.2%</em><em>15일 고점 -5.1%</em></span>
+            </div>
+            <p class="cn-desc">60일선 위 4일째, 15일 고점(39,870원) 대비 -5.1%로 조정이 너무 얕음 — 더 눌려야 판단 가능.</p>
+          </div>
+          <div class="cn-row">
+            <div class="cn-top">
+              <span class="cn-nm">헤이엘사</span><span class="cn-code">KRW-ELSA</span><span class="cn-badge ref">참고</span>
+              <span class="cn-stats"><em>144원</em><em class="d">-0.69%</em><em class="m">대금 8.6억</em><em>60일선 +26.2%</em><em>기준선 +7.9%</em><em>15일 고점 -11.7%</em></span>
+            </div>
+            <p class="cn-desc">거래대금 8.6억으로 10억 문턱 아래지만 30일째 60일선 위에서 양·음봉이 섞이며 눌림 — 너보스처럼 문턱 밖 참고 후보.</p>
+          </div>
+        </div>
+
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <span>같은 거래대금 구간(10억~100억 원)의 나머지 59종목은 모두 60일선 아래에 있어 제외했습니다. <b>파이버스(KRW-PIEVERSE)</b>는 60일선 이격이 과도(+43.4%)하고 조정이 얕아 인탑스형 형태에서 제외했습니다.</span>
+        </div>
+      </section>
+
+    </div>
+  </div><!-- /panel-coin -->
 </div>
 
 <footer>
@@ -1886,6 +2308,8 @@ html[data-theme="dark"] .h-day{background:#0D1828}
       var id=a.getAttribute('href').slice(1);
       var el=document.getElementById(id);
       if(!el) return;
+      /* 상단 메뉴는 국장 탭 기준 — 다른 탭(미장·코인)에 있으면 국장 탭으로 돌아간다 */
+      if(window.__showMarket) window.__showMarket('kr',{hash:true,scroll:false});
       if(el.hidden){filter(el.dataset.cat);}
       e.preventDefault();
       el.scrollIntoView({behavior:'smooth',block:'start'});
@@ -1917,6 +2341,52 @@ html[data-theme="dark"] .h-day{background:#0D1828}
       form.querySelector('#cName').focus();
     });
   }
+})();
+</script>
+<script>
+/* 시장 전환 탭 — 국장(기본) · 미장 · 코인. URL 해시 #kr / #us / #coin 지원. */
+(function(){
+  var bar=document.querySelector('.mtabs');
+  var tabs=[].slice.call(document.querySelectorAll('.mtab'));
+  var panels=[].slice.call(document.querySelectorAll('[data-market-panel]'));
+  var keys=tabs.map(function(t){return t.dataset.market;});
+  function show(key,opts){
+    if(keys.indexOf(key)<0) key='kr';
+    tabs.forEach(function(t){
+      var on=t.dataset.market===key;
+      t.setAttribute('aria-selected',String(on));
+      t.tabIndex=on?0:-1;
+    });
+    panels.forEach(function(p){p.hidden=(p.dataset.marketPanel!==key);});
+    document.documentElement.setAttribute('data-market-tab',key);
+    if(opts&&opts.hash){
+      try{history.replaceState(null,'','#'+key);}catch(e){location.hash=key;}
+    }
+    if(opts&&opts.scroll&&bar) bar.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  window.__showMarket=show;
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){show(t.dataset.market,{hash:true,scroll:true});});
+    t.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+      var i=keys.indexOf(t.dataset.market);
+      var n=(i+(e.key==='ArrowRight'?1:keys.length-1))%keys.length;
+      e.preventDefault();
+      tabs[n].focus();
+      show(tabs[n].dataset.market,{hash:true,scroll:false});
+    });
+  });
+  function fromHash(){
+    var h=(location.hash||'').replace('#','');
+    if(keys.indexOf(h)>=0){show(h);return;}
+    if(h){
+      var el=document.getElementById(h);
+      var p=el&&el.closest?el.closest('[data-market-panel]'):null;
+      if(p) show(p.dataset.marketPanel);
+    }
+  }
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
 })();
 </script>
 <script>
