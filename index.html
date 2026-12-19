@@ -203,6 +203,7 @@ main{padding:14px 0 10px}
 html[data-theme="dark"] .sec-num{background:rgba(127,168,255,.12);border-color:rgba(127,168,255,.28)}
 .sec-title h2{font-size:18.5px;font-weight:750;color:var(--ink)}
 .sec-title .hint{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:2px}
+.sec-title .hint.sec-time{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:-.01em}
 .sec-aside{font-size:12px;color:var(--muted);font-family:var(--mono);white-space:nowrap}
 
 /* events */
@@ -445,6 +446,8 @@ footer{margin-top:40px;background:var(--navy);color:#B7C6DB;padding:32px 0 28px}
   .sec-aside{display:none}
   .sec-title h2{font-size:16.5px}
   .sec-title .hint{display:none}
+  .sec-title.has-time{flex-wrap:wrap;row-gap:2px}
+  .sec-title.has-time .hint.sec-time{display:block;flex-basis:100%;margin-left:2px;font-size:11.5px}
   .event{padding:13px 15px;gap:11px}
   .e-rel{padding:8px 9px 9px}
   .e-split{padding:9px 15px;font-size:11px}
@@ -873,15 +876,15 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
         <h1>오늘의 테마와 수급을 <em>한 장</em>으로</h1>
         <p>장전에 잡은 빅이벤트, 장중에 점수가 바뀐 테마, 수급·우상향·파동으로 걸러낸 TOP 5 종목을 같은 화면에 정리합니다.</p>
         <div class="hero-meta">
-          <span class="chip"><span class="dot"></span>2026.12.19 16:00 기준</span>
-          <span class="chip">12/19 16:00 이슈 대표 3건+참고</span>
-          <span class="chip">토요일 주말</span>
+          <span class="chip"><span class="dot"></span>2026.12.20 07:30 기준</span>
+          <span class="chip">12/20 07:30 주간예측동향 대표 3건+참고</span>
+          <span class="chip">일요일 주말</span>
           <span class="chip">10점 랭킹 TOP 5 · 우상향 5 · 핵심군 1</span>
           <span class="chip">테마 6종 · 재부각 1건</span>
           <span class="chip">이번 주 테마 5거래일(12/14~12/18) · 12월 일정 41건</span>
         </div>
       </div>
-      <div class="hero-mark" aria-hidden="true"><b>12.19</b><span>SAT · 2026</span></div>
+      <div class="hero-mark" aria-hidden="true"><b>12.20</b><span>SUN · 2026</span></div>
     </div>
   </div>
 </header>
@@ -1190,24 +1193,26 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
           <div class="sec-title">
             <span class="sec-num">02</span>
             <h2>오늘의 빅이벤트 · 주요 이슈</h2>
-            <span class="hint">대표 3건 + 참고 · 12/19 16:00 기준 · 가격은 12/18 종가 · 관련주 포함</span>
+            <span class="hint">대표 3건 + 참고 · 12/20 07:30 기준 · 가격은 12/18 종가 · 관련주 포함</span>
           </div>
         </div>
         <div class="card events">
-          <div class="e-split"><span>12/19 16:00 · 대표 3건 + 참고</span><em>12/19 16:00</em></div>
+          <div class="e-split"><span>12/20 (일) 07:30 주간예측동향 · 대표 3건 + 참고</span><em>12/20 07:30</em></div>
           <article class="event">
             <div class="e-num">1</div>
             <div class="e-body">
-              <div class="e-title">한미 정상회담 결과 브리핑 — 핵잠·원자력 내년 초 실무협의 재개 · 조선 협력 가속</div>
-              <p class="e-desc"><b>위성락 국가안보실장</b>이 <b>12:14~15:21 결과 브리핑</b>에서 <b>마러라고 2시간 회담</b> 결과를 발표했습니다. <b>6월 이후 멈췄던 한미 안보 협의·정보공유를 재개</b>하고 <b>내년 초 실무대표단 교류</b>에 합의했으며, <b>핵추진잠수함(핵잠)·민간 원자력 농축·재처리 협의를 가속</b>하기로 했습니다. <b>군함 건조를 포함한 조선 협력</b>도 속도를 내고, <b>한국 반도체의 대미 투자를 환영</b>하며 <b>미국산 LNG 추가 구매</b>를 논의했습니다(<b>알래스카 투자는 아님</b>). 청와대는 트럼프 대통령의 <b>주한미군 철수 언급</b>을 <b>“무역적자 문제 제기”</b>로 해석했습니다.</p>
-              <div class="e-tags"><span class="tag dday">한미·정상회담</span><span class="tag info">위성락 실장 브리핑(12:14~15:21) · 안보협의·정보공유 재개</span><span class="tag warn">핵잠·원자력 실무협의 가속 · 조선 협력 가속</span></div>
+              <div class="e-title">12/22(화) 마러라고 미·이스라엘 정상회담 — 이란 대규모 군사작전 재개 논의(악시오스) · 12/21(월) 트럼프 언론 발표 예고</div>
+              <p class="e-desc"><b>트럼프 대통령</b>이 <b>12/22(화) 플로리다 마러라고</b>에서 <b>가디 아이젠코트 이스라엘 총리</b>와 정상회담을 엽니다(취임 후 첫 대면). 미 매체 <b>악시오스</b>는 <b>이란에 대한 대규모 군사작전 재개 여부</b>가 이번 회담의 핵심 의제라고 전했습니다. <b>폭스뉴스</b>에 따르면 트럼프 대통령은 <b>12/21(월) 언론을 상대로 한 발표</b>도 예고했지만 구체적인 내용은 공개되지 않았습니다. 이번 주 뉴욕증시의 지정학 변수로, <b>중동 긴장이 커지면 유가·방산·해운</b>이 민감하게 반응할 수 있습니다.</p>
+              <div class="e-tags"><span class="tag dday">중동·지정학</span><span class="tag info">12/22 마러라고 미·이스라엘 정상회담 · 이란 군사작전 재개 논의(악시오스)</span><span class="tag warn">12/21 트럼프 언론 발표 예고(폭스뉴스) · 유가·방산 변동성</span></div>
               <div class="e-rel">
-                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">조선·원자력 — 한미 정상회담 결과 브리핑(핵잠·원자력 실무협의 재개 · 조선 협력 가속)</span></div>
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">방산·정유/에너지·해운 — 12/22 마러라고 미·이스라엘 정상회담(이란 대규모 군사작전 재개 논의) · 12/21 트럼프 언론 발표 예고</span></div>
                 <ul class="e-rel-list">
-                  <li><span class="nm">HD현대중공업</span><span class="px">275,000원</span><span class="sp up">+6.18%</span><span class="sp">조선·마스가 대장 · 12/18 종가</span></li>
-                  <li><span class="nm">한화오션</span><span class="px">—</span><span class="sp up">+2.71%</span><span class="sp">조선(군함·상선) · 12/18 종가</span></li>
-                  <li><span class="nm">두산에너빌리티</span><span class="px">—</span><span class="sp">원자력·핵잠 협의 가속</span></li>
-                  <li><span class="nm">한전기술</span><span class="px">—</span><span class="sp">원자력·핵잠 협의 가속</span></li>
+                  <li><span class="nm">한화에어로스페이스</span><span class="px">627,000원</span><span class="sp down">-1.10%</span><span class="sp">방산 · 12/18 종가</span></li>
+                  <li><span class="nm">LIG넥스원</span><span class="px">390,000원</span><span class="sp down">-0.76%</span><span class="sp">방산 · 12/18 종가</span></li>
+                  <li><span class="nm">S-Oil</span><span class="px">93,200원</span><span class="sp up">+1.97%</span><span class="sp">정유/에너지 · 12/18 종가</span></li>
+                  <li><span class="nm">흥구석유</span><span class="px">9,600원</span><span class="sp up">+1.27%</span><span class="sp">정유/에너지 · 12/18 종가</span></li>
+                  <li><span class="nm">HMM</span><span class="px">22,750원</span><span class="sp down">-0.66%</span><span class="sp">해운 · 12/18 종가</span></li>
+                  <li><span class="nm">흥아해운</span><span class="px">1,465원</span><span class="sp down">-0.20%</span><span class="sp">해운 · 12/18 종가</span></li>
                 </ul>
               </div>
             </div>
@@ -1215,15 +1220,17 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
           <article class="event">
             <div class="e-num">2</div>
             <div class="e-body">
-              <div class="e-title">美 상무부 47개사 수출 블랙리스트 추가 · 엔비디아 '베라 루빈' 서버 임대 전환 보도</div>
-              <p class="e-desc"><b>미 상무부</b>가 AI 칩 우회 반출 우려가 있는 <b>47개사</b>(<b>메가스피드 인도네시아 법인</b> 등)를 <b>엔티티 리스트</b>에 추가했습니다. <b>블룸버그</b>는 <b>엔비디아</b>가 해외 반출 통제를 피하려고 차세대 <b>‘베라 루빈’ 시스템</b>을 판매 대신 <b>GPU 시간당 5달러 임대</b>하는 다년 계약으로 전환하는 방안을 제안했다고 보도했습니다. 엔비디아 공식 입장은 아직 없으며, 판매에서 임대로 바뀌면 <b>하드웨어 자산·감가상각·가동률 리스크</b>를 엔비디아가 떠안게 됩니다. <b>수출통제 집행 강화</b>와 <b>서버 임대 모델 변화</b>를 함께 지켜봐야 할 국면입니다.</p>
-              <div class="e-tags"><span class="tag dday">미국·반도체</span><span class="tag info">美 상무부 47개사 엔티티 리스트 추가</span><span class="tag warn">엔비디아 베라 루빈 임대 전환 보도(시간당 5달러) · 감가상각 리스크</span></div>
+              <div class="e-title">12/23(수) 美 11월 PCE 물가·3분기 GDP 동시 발표 — 연준 해맥·굴스비 추가 인상 시사 vs 트럼프 인하 압박</div>
+              <p class="e-desc"><b>미 상무부</b>가 <b>12/23(수) 한국 시간 22:30</b> <b>11월 개인소비지출(PCE) 가격지수</b>와 <b>3분기 GDP 확정치</b>를 동시에 발표합니다. 시장은 <b>헤드라인 PCE 전월 대비 보합</b>, <b>근원 PCE +0.2%</b>, <b>3분기 GDP 연율 4.3%</b>를 예상합니다. 뉴욕연은 <b>윌리엄스</b> 총재에 이어 <b>해맥·굴스비</b> 총재도 내년 추가 인상을 시사했고, <b>트럼프 대통령</b>은 금리 인하를 압박하고 있습니다. <b>CME 페드워치 1월 인상 확률은 약 84%</b>로 올라, PCE가 예상치를 웃돌면 <b>반도체·성장주</b>가 금리 부담으로 흔들릴 수 있고 <b>금융·보험</b>은 상대적으로 방어적입니다.</p>
+              <div class="e-tags"><span class="tag dday">미국·물가</span><span class="tag info">12/23 11월 PCE(+0.2% 예상)·3Q GDP(4.3% 예상) · 한국 22:30</span><span class="tag warn">연준 해맥·굴스비 추가 인상 시사 vs 트럼프 인하 압박 · 1월 인상 확률 ~84%</span></div>
               <div class="e-rel">
-                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">반도체 — 美 상무부 47개사 수출 블랙리스트 추가 · 엔비디아 '베라 루빈' 임대 전환 보도(수출통제 강화 vs 서버 임대 모델 변화 주시)</span></div>
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">금융/보험·반도체/성장주 — 12/23 美 11월 PCE 물가·3분기 GDP 동시 발표(금리 민감)</span></div>
                 <ul class="e-rel-list">
-                  <li><span class="nm">SK하이닉스</span><span class="px">1,225,000원</span><span class="sp up">+0.08%</span><span class="sp">HBM·메모리 · 12/18 종가</span></li>
+                  <li><span class="nm">KB금융</span><span class="px">137,500원</span><span class="sp up">+0.15%</span><span class="sp">은행·보험 · 12/18 종가</span></li>
+                  <li><span class="nm">신한지주</span><span class="px">82,600원</span><span class="sp up">+0.73%</span><span class="sp">은행·보험 · 12/18 종가</span></li>
                   <li><span class="nm">삼성전자</span><span class="px">178,100원</span><span class="sp down">-0.50%</span><span class="sp">반도체 대형 · 12/18 종가</span></li>
-                  <li><span class="nm">한미반도체</span><span class="px">—</span><span class="sp">후공정 소부장 · 수출통제·서버 임대 변화 주시</span></li>
+                  <li><span class="nm">SK하이닉스</span><span class="px">1,225,000원</span><span class="sp up">+0.08%</span><span class="sp">HBM·메모리 · 12/18 종가</span></li>
+                  <li><span class="nm">NAVER</span><span class="px">150,900원</span><span class="sp up">+1.14%</span><span class="sp">성장주 · 금리 민감 · 12/18 종가</span></li>
                 </ul>
               </div>
             </div>
@@ -1231,19 +1238,36 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
           <article class="event">
             <div class="e-num">3</div>
             <div class="e-body">
-              <div class="e-title">트럼프, 미중 무역휴전(1/10 만료) 연장 조건 제시 · 대중 AI칩 규제 완화 시사 · 러트닉/베선트 갈등 봉합</div>
-              <p class="e-desc">트럼프 대통령이 <b>마러라고 회담 앞 문답</b>에서 <b>내년 1월 10일 만료되는 미중 무역휴전</b>과 관련해 <b>“중국이 연장을 원하고 있고, 우리는 몇 가지 사항을 요구하고 있다”</b>며 중국에 연장 조건을 전달했다고 밝혔습니다. <b>엔비디아 블랙웰 등 첨단 칩 제한은 유지</b>하되 <b>신형 칩이 출시되면 1년 뒤 규제 대상이 달라질 수 있다</b>며 대중 AI칩 규제 완화 가능성을 시사했습니다. <b>러트닉 상무장관·베선트 재무장관</b> 간 대중 수출통제 이견도 회동으로 정리됐다고 언급했습니다. 대중 규제 불확실성이 완화되면 <b>반도체 대형·소부장</b>에 우호적인 재료입니다.</p>
-              <div class="e-tags"><span class="tag dday">미중·반도체</span><span class="tag info">미중 무역휴전 1/10 만료 · 연장 조건 제시</span><span class="tag warn">블랙웰 제한 유지 · 신형 칩 1년 뒤 완화 시사</span></div>
+              <div class="e-title">트럼프 행정부, 소규모 수입업체 대상 IEEPA 관세 환급(최대 300억 달러) 60일 내 확대 합의</div>
+              <p class="e-desc"><b>트럼프 행정부</b>가 <b>IEEPA(국제비상경제권한법)</b>에 따라 부과한 일부 관세에 대해 <b>더 많은 소규모 수입업체</b>가 <b>환급</b>을 신청할 수 있도록 합의했습니다. 환급 총액은 <b>최대 300억 달러</b>이고, 정부는 <b>60일 안에 환급 시스템을 개편</b>해 접근성을 넓힙니다. <b>다른 기존 관세는 그대로 유지</b>됩니다. 수입업체의 <b>환급금 현금 유입</b> 기대가 생기지만, 실제 수혜 기업 범위는 아직 불확실합니다(FXEmpire).</p>
+              <div class="e-tags"><span class="tag dday">미국·관세</span><span class="tag info">IEEPA 관세 환급 최대 300억 달러 · 소규모 수입업체 대상</span><span class="tag warn">60일 내 환급 시스템 확대 · 다른 기존 관세는 유지</span></div>
               <div class="e-rel">
-                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">반도체 — 미중 무역휴전 연장 조건·대중 AI칩 규제 완화 시사(대중 규제 불확실성 완화 기대)</span></div>
+                <div class="e-rel-g"><span class="e-rel-l">업종</span><span class="e-rel-v">대미 수출 소비재·유통/물류 — 트럼프 행정부 IEEPA 관세 환급 60일 내 확대(최대 300억 달러)</span></div>
                 <ul class="e-rel-list">
-                  <li><span class="nm">삼성전자</span><span class="px">178,100원</span><span class="sp down">-0.50%</span><span class="sp">반도체 대형 · 12/18 종가</span></li>
-                  <li><span class="nm">SK하이닉스</span><span class="px">1,225,000원</span><span class="sp up">+0.08%</span><span class="sp">HBM·메모리 · 12/18 종가</span></li>
-                  <li><span class="nm">한미반도체</span><span class="px">—</span><span class="sp">후공정 소부장 · 대중 규제 완화 기대</span></li>
+                  <li><span class="nm">오리온</span><span class="px">115,900원</span><span class="sp down">-0.60%</span><span class="sp">대미 수출 식품 · 12/18 종가</span></li>
+                  <li><span class="nm">코스맥스</span><span class="px">348,000원</span><span class="sp down">-1.28%</span><span class="sp">화장품 ODM·대미 수출 · 12/18 종가</span></li>
+                  <li><span class="nm">CJ대한통운</span><span class="px">66,300원</span><span class="sp down">-1.63%</span><span class="sp">물류 · 12/18 종가</span></li>
+                  <li><span class="nm">현대글로비스</span><span class="px">222,500원</span><span class="sp up">+2.77%</span><span class="sp">물류 · 12/18 종가</span></li>
                 </ul>
               </div>
             </div>
           </article>
+          <div class="e-split"><span>12/20 07:30 참고 · 미 의회 연말 휴회 &amp; 12/24 美 증시 조기 폐장·12/25 휴장 &amp; 산타랠리</span><em>12/20 07:30 참고</em></div>
+          <div class="e-prev">
+            <ul>
+              <li><b>[미국·정치] 미 의회 연말 휴회 진입 — 정치권발 AI 규제 압박 일시 소강</b><span>엔비디아 청문회·미 민주당 AI 규제 움직임 등 정치권 이벤트가 그간 변동성을 키웠지만 연말 휴회로 관련 불확실성 소강(NH투자증권) — 완만한 주가 반등 기대</span></li>
+              <li><b>[미국·휴장] 12/24(목) 美 증시 조기 폐장(13:00 ET) · 12/25(금) 성탄절 휴장</b><span>크리스마스 이브 조기 폐장·성탄절 휴장으로 거래량 감소 속 변동성 확대 가능성 — 연말 산타 랠리(한 해 마지막 5거래일·새해 첫 2거래일, 1950년 이후 S&amp;P500 평균 +1.2%) 기대</span></li>
+              <li><b>[미국·증시] 지난주 뉴욕 3일 연속 상승 마감 — 나스닥 +5.51%·S&amp;P500 +3.33%</b><span>12/18 다우 +1.23%·S&amp;P500 +1.46%·나스닥 +1.92%, 3일간 나스닥 +7.7%·S&amp;P500 +5.9% — 이번 주는 12/23 11월 PCE와 3Q GDP가 방향을 가른다</span></li>
+            </ul>
+          </div>
+          <div class="e-split"><span>12/19 16:00 · 주요 이슈 3건 요약</span><em>12/19 16:00</em></div>
+          <div class="e-prev">
+            <ul>
+              <li><b>한미 정상회담 결과 브리핑 — 핵잠·원자력 내년 초 실무협의 재개 · 조선 협력 가속</b><span>위성락 국가안보실장 브리핑(12:14~15:21) — 한미 안보협의·정보공유 재개, 핵잠·민간 원자력 농축·재처리 협의 가속, 군함 건조 포함 조선 협력 가속 — HD현대중공업 275,000원(+6.18%)·한화오션 +2.71%·두산에너빌리티·한전기술</span></li>
+              <li><b>美 상무부 47개사 수출 블랙리스트 추가 · 엔비디아 '베라 루빈' 서버 임대 전환 보도</b><span>美 상무부 47개사 엔티티 리스트 추가, 블룸버그 “엔비디아 베라 루빈 GPU 시간당 5달러 임대 전환 제안” — SK하이닉스 1,225,000원(+0.08%)·삼성전자 178,100원(-0.50%)·한미반도체</span></li>
+              <li><b>트럼프, 미중 무역휴전(1/10 만료) 연장 조건 제시 · 대중 AI칩 규제 완화 시사 · 러트닉/베선트 갈등 봉합</b><span>“중국이 연장을 원하고 몇 가지 사항을 요구” — 블랙웰 등 첨단 칩 제한 유지·신형 칩 1년 뒤 규제 변화 시사 — 삼성전자 178,100원(-0.50%)·SK하이닉스 1,225,000원(+0.08%)·한미반도체</span></li>
+            </ul>
+          </div>
           <div class="e-split"><span>12/19 16:00 참고 · 연준-백악관 금리 충돌 &amp; JP모건 PQC &amp; 앤트로픽 12/21 나스닥100 편입</span><em>12/19 16:00 참고</em></div>
           <div class="e-prev">
             <ul>
@@ -1504,7 +1528,7 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
       </div>
 
       <div class="weeks">
-        <!-- 12월 셋째 주 (이번 주) -->
+        <!-- 12월 셋째 주 (지난주) -->
         <article class="week">
           <div class="week-head">
             <div class="week-id">
@@ -1590,7 +1614,7 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
           <div class="cal-h">
             <h3>12월 셋째 주</h3>
             <span class="cal-rng">12/14 ~ 12/19</span>
-            <span class="tag dday cal-st">이번 주</span>
+            <span class="tag info cal-st">지나간 주</span>
           </div>
           <div class="cal-days">
             <div class="cal-day past">
@@ -1635,8 +1659,8 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
                 <div class="cal-it"><span class="cal-t">재경부 그린북(최근 경제동향)</span><span class="tag calm">정책</span></div>
               </div>
             </div>
-            <div class="cal-day today">
-              <div class="cal-d">12/18<em>금 · 오늘</em></div>
+            <div class="cal-day past">
+              <div class="cal-d">12/18<em>금 · 완료</em></div>
               <div class="cal-items">
                 <div class="cal-it"><span class="cal-t">마이크론 FY27 1분기 실적 — 매출 $63.61B(예상 $62.12B)·조정 EPS $39.93, 2분기 가이던스 $68.0B로 예상 상회 · 2027년 HBM 완판</span><span class="tag dday">결과</span><span class="cal-x">한국 06:00 발표</span></div>
                 <div class="cal-it"><span class="cal-t">다비오 코스닥 신규 상장 — 다출처 데이터 융합 AI 데이터 인텔리전스 플랫폼 (공모가 10,000원 · 주선 대신증권)</span><span class="tag dday">신규 상장</span><span class="cal-x">첫 거래 개시</span></div>
@@ -1644,55 +1668,65 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
                 <div class="cal-it"><span class="cal-t">통계청 소비자물가(CPI) 개편</span><span class="tag calm">지표</span></div>
               </div>
             </div>
-            <div class="cal-day">
-              <div class="cal-d">12/19<em>토 · 06:00</em></div>
+            <div class="cal-day past">
+              <div class="cal-d">12/19<em>토 · 완료</em></div>
               <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">한미 정상회담(마러라고) — 조선·핵잠·관세 15%·알래스카 LNG, 88일 만의 4차 정상회담</span><span class="tag dday">정상회담</span><span class="cal-x">한국 06:00 · 미 현지 12/18 16:00</span></div>
+                <div class="cal-it"><span class="cal-t">한미 정상회담(마러라고) — 핵잠·원자력 내년 초 실무협의 재개 · 조선 협력 가속, 안보협의·정보공유 재개 (88일 만의 4차 정상회담)</span><span class="tag dday">결과</span><span class="cal-x">한국 06:00 · 미 현지 12/18 16:00 · 위성락 실장 브리핑</span></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 넷째 주 & 연말 (미래) -->
+        <!-- 넷째 주 & 연말 (이번 주 ~ 연말) -->
         <div class="cal-week">
           <div class="cal-h">
             <h3>12월 넷째 주 · 연말</h3>
             <span class="cal-rng">12/21 ~ 12/31</span>
-            <span class="tag warn cal-st">미래 일정</span>
+            <span class="tag dday cal-st">이번 주</span>
           </div>
           <div class="cal-flat">
+            <span class="flat"><b>12/21 美 트럼프 언론 발표</b> 예고 (폭스뉴스)</span>
+            <span class="flat"><b>12/22 마러라고 미·이스라엘 정상회담</b> 이란 군사작전 재개 논의</span>
             <span class="flat"><b>2027년 경제정책방향</b> 다음 주 발표 · 날짜 미정</span>
             <span class="flat"><b>3대 민생 프로젝트</b> 함께 발표 예정</span>
             <span class="flat"><b>12/22 美 텍사스 가스발전소</b> 대미 투자 76억 달러 추가 출자 시한</span>
-            <span class="flat"><b>12/23 美 11월 PCE</b> · 3분기 GDP 확정치</span>
+            <span class="flat"><b>12/23 美 11월 PCE</b>(+0.2% 예상) · 3분기 GDP 확정치</span>
             <span class="flat"><b>12/24 美 조기 폐장</b> · 12/25 성탄절 휴장</span>
             <span class="flat"><b>12/28 금융위 해약환급금준비금</b> 제도 개선안 발표 예정</span>
             <span class="flat"><b>12/30 12월 FOMC 의사록</b> 공개 (한국 12/31 04:00)</span>
           </div>
           <div class="cal-days">
             <div class="cal-day">
+              <div class="cal-d">12/21<em>월</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">트럼프 대통령 언론 대상 발표 예고 — 구체 내용은 미공개(폭스뉴스)</span><span class="tag warn">미국·발표</span></div>
+                <div class="cal-it"><span class="cal-t">앤트로픽 나스닥100 편입 — 개장 전 (QQQ 등 지수 추종 자금 약 187억 달러 유입 추정)</span><span class="tag info">지수</span></div>
+              </div>
+            </div>
+            <div class="cal-day">
               <div class="cal-d">12/22<em>화</em></div>
               <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">마러라고 미·이스라엘 정상회담 — 이란 대규모 군사작전 재개 여부가 핵심 의제(악시오스) · 아이젠코트 총리 취임 후 첫 대면</span><span class="tag dday">정상회담</span><span class="cal-x">중동·유가 변수</span></div>
                 <div class="cal-it"><span class="cal-t">美 텍사스 가스발전소 대미 투자 — 76억 달러 추가 출자(총 100억 달러) 시한 · 한미 15% 관세 협의와 연결</span><span class="tag warn">통상·투자</span><span class="cal-x">미국 측 요청 기한</span></div>
               </div>
             </div>
             <div class="cal-day">
               <div class="cal-d">12/23<em>수</em></div>
               <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">美 11월 PCE 물가지수 · 3분기 GDP 확정치 동시 발표 — 연준이 가장 먼저 보는 물가 지표</span><span class="tag warn">물가·금리</span><span class="cal-x">한국 22:30 · 미 동부 08:30</span></div>
+                <div class="cal-it"><span class="cal-t">美 11월 PCE 물가지수(근원 +0.2% 예상) · 3분기 GDP 확정치(연율 4.3% 예상) 동시 발표 — 연준이 가장 먼저 보는 물가 지표</span><span class="tag warn">물가·금리</span><span class="cal-x">한국 22:30 · 미 동부 08:30</span></div>
               </div>
             </div>
             <div class="cal-day">
               <div class="cal-d">12/24<em>목</em></div>
               <div class="cal-items">
                 <div class="cal-it"><span class="cal-t">에스텍 이사회 — 터톤캐피탈 제3자 인수 검토·평가액 공개 요구 기한 (주당 가치 7만 원+ 주장)</span><span class="tag warn">주주행동</span><span class="cal-x">미국계 터톤캐피탈</span></div>
-                <div class="cal-it"><span class="cal-t">美 증시 조기 마감 (크리스마스 이브)</span><span class="tag warn">휴장</span></div>
+                <div class="cal-it"><span class="cal-t">美 증시 조기 폐장 (크리스마스 이브 · 13:00 ET)</span><span class="tag warn">휴장</span><span class="cal-x">한국 12/25 03:00</span></div>
               </div>
             </div>
             <div class="cal-day">
               <div class="cal-d">12/25<em>금</em></div>
               <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">성탄절 휴장</span><span class="tag warn">휴장</span></div>
+                <div class="cal-it"><span class="cal-t">성탄절 휴장 — 美 증시 휴장</span><span class="tag warn">휴장</span></div>
               </div>
             </div>
             <div class="cal-day">
@@ -2019,10 +2053,10 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
       <!-- 02 나스닥 100 · 10점 랭킹 TOP 5 — 12/18(금) 뉴욕 마감 -->
       <section class="sec" id="us-picks">
         <div class="sec-head">
-          <div class="sec-title">
+          <div class="sec-title has-time">
             <span class="sec-num">02</span>
             <h2>나스닥 100 · 10점 랭킹 TOP 5</h2>
-            <span class="hint">12/18(금) 뉴욕 마감</span>
+            <span class="hint sec-time">12/18 16:00 뉴욕 마감 기준</span>
           </div>
           <span class="sec-aside">2026.12.18 뉴욕 종가 · 5종목</span>
         </div>
@@ -2252,19 +2286,21 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
         </div>
       </section>
 
-      <!-- 02 추천 후 +10% 이상 상승 결과 -->
+      <!-- 02 MACD 기준 — 포착 종목이 등록되면 제목 옆 <span class="hint sec-time">에 알림이 뜬 시각 'YYYY.MM.DD HH:MM 기준'을 넣고, .empty-state 자리에 종목명·코드·현재가·등락률(.picks)을 표시한다. 지금은 빈 상태(제목만 표시) -->
       <section class="sec" id="coin-results">
         <div class="sec-head">
-          <div class="sec-title">
+          <div class="sec-title has-time">
             <span class="sec-num">02</span>
-            <h2>추천 후 +10% 이상 상승 결과</h2>
+            <h2>MACD 기준</h2>
           </div>
         </div>
+        <!-- MACD-RESULT:START -->
         <div class="empty-state">
           <div class="empty-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
           </div>
         </div>
+        <!-- MACD-RESULT:END -->
       </section>
 
     </div>
