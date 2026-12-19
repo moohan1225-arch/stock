@@ -2743,7 +2743,7 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
     var clicks=[];
     ver.addEventListener('click',function(){
       var now=Date.now();
-      clicks=clicks.filter(function(t){ return now-t<1500; });
+      clicks=clicks.filter(function(t){ return now-t<2500; });
       clicks.push(now);
       if(clicks.length>=3){ clicks=[]; openModal(); }
     });
