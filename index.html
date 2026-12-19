@@ -784,6 +784,52 @@ html[data-theme="dark"] .cn-badge.wait{color:#FCD34D;background:#3A2A08}
   .cn-row{padding:12px 15px 13px}
   .cn-stats{font-size:10.5px;gap:3px 7px}
 }
+/* ── 숨은 관리자 모드 — 관리자 키가 이 브라우저에 있을 때만 JS가 패널을 만든다(일반 방문자 화면에는 아무것도 없음) ── */
+.f-ver{margin-top:14px;font-family:var(--mono);font-size:10.5px;color:rgba(183,198,219,.5);display:flex;align-items:center;gap:6px;flex-wrap:wrap;-webkit-user-select:none;user-select:none}
+.f-ver .f-dot{display:inline-block;padding:5px 6px;line-height:1;cursor:default;color:rgba(183,198,219,.4)}
+.adm{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px 18px 13px}
+.adm-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.adm-badge{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;color:#fff;background:var(--navy);border-radius:999px;padding:3px 8px}
+html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
+.adm-title{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.adm-actions{margin-left:auto;display:flex;gap:6px}
+.adm-btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:8px;cursor:pointer;transition:background .15s ease,color .15s ease;white-space:nowrap}
+.adm-btn:hover{background:var(--line-soft);color:var(--ink)}
+.adm-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.adm-btn.primary:hover{filter:brightness(1.06)}
+.adm-btn[disabled]{opacity:.55;cursor:default}
+.adm-nums{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.adm-num{flex:1 1 140px;min-width:120px;background:var(--paper);border:1px solid var(--line-soft);border-radius:11px;padding:10px 14px 9px}
+.adm-num span{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.adm-num b{display:block;margin-top:2px;font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.adm-num b em{font-style:normal;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.adm-trend{margin-top:12px}
+.adm-trend-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.adm-bars{display:flex;align-items:stretch;gap:6px;height:86px}
+.adm-col{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.adm-col b{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink-2);line-height:1.2}
+.adm-colwrap{flex:1 1 auto;width:100%;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.adm-bar{width:70%;max-width:28px;border-radius:4px 4px 2px 2px;background:var(--line);min-height:2px}
+.adm-col.today .adm-bar{background:var(--accent)}
+.adm-col.today b{color:var(--accent)}
+.adm-col span{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap;line-height:1.2}
+.adm-foot{margin-top:9px;font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.adm-err{color:var(--up);font-size:11.5px;margin-top:6px}
+.adm-ov{position:fixed;inset:0;z-index:900;background:rgba(8,15,30,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px}
+.adm-ov[hidden]{display:none}
+.adm-dlg{width:100%;max-width:390px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);padding:20px 20px 17px}
+.adm-dlg h3{font-size:16px;font-weight:800}
+.adm-dlg p{margin-top:6px;font-size:12.3px;color:var(--muted);line-height:1.6}
+.adm-dlg input{width:100%;margin-top:13px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:13px;outline:none}
+.adm-dlg input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.16)}
+.adm-dlg .adm-err{min-height:17px;margin-top:7px}
+.adm-dlg-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:6px}
+@media (max-width:560px){
+  .adm{padding:14px 14px 12px}
+  .adm-actions{margin-left:0;width:100%}
+  .adm-bars{gap:4px;height:78px}
+  .adm-col span{font-size:8.5px}
+}
 </style>
 </head>
 <body>
@@ -2270,6 +2316,7 @@ html[data-theme="dark"] .cn-badge.wait{color:#FCD34D;background:#3A2A08}
       <strong>면책 안내</strong> — 본 페이지는 정보 제공 목적의 리서치 보드이며, 특정 종목의 매수·매도 권유가 아닙니다. 표시된 지수·가격·거래대금은 작성 시점의 값으로 이후 달라질 수 있고, 테마 점수와 종목 선별은 작성자의 관찰과 판단입니다.
       <strong>투자 판단과 그에 따른 최종 책임은 투자자 본인에게 있습니다.</strong> 어떤 내용도 수익을 보장하지 않습니다.
     </p>
+    <p class="f-ver"><span>© 2026 같은폼다른공 · 마켓 보드</span><span class="f-dot" id="admDot" aria-hidden="true">·</span><span>v1.0</span></p>
   </div>
 </footer>
 
@@ -2477,6 +2524,234 @@ html[data-theme="dark"] .cn-badge.wait{color:#FCD34D;background:#3A2A08}
       .then(function(res){ if(res.ok){ try{localStorage.setItem('stock_visit_day',today);}catch(e){} } })
       .catch(function(){});
   }catch(e){}
+})();
+</script>
+
+<!-- 숨은 관리자 모드 — 방문자 통계(비공개). 키 값은 이 파일·저장소에 없고, 이 브라우저 localStorage(stock_stats_admin_key)에만 저장된다.
+     진입: 주소 끝 #admin / ?admin=1, 또는 푸터 버전 텍스트 빠른 3연타(더블클릭). 키는 password 입력창으로만 받는다. -->
+<script>
+(function(){
+  var STATS_URL='https://stock-market-proxy.moohan1225.workers.dev/stats';
+  var STORE_KEY='stock_stats_admin_key';
+  var panel=null, modal=null, data=null, loading=false;
+
+  function getKey(){ try{return localStorage.getItem(STORE_KEY)||'';}catch(e){return '';} }
+  function saveKey(k){ try{localStorage.setItem(STORE_KEY,k);}catch(e){} }
+  function dropKey(){ try{localStorage.removeItem(STORE_KEY);}catch(e){} }
+  function fmtNum(n){ try{return Number(n).toLocaleString('ko-KR');}catch(e){return String(n);} }
+
+  function fetchStats(key){
+    return fetch(STATS_URL,{headers:{'Authorization':'Bearer '+key},cache:'no-store'})
+      .then(function(res){
+        if(res.status===401||res.status===403) return {status:'bad'};
+        if(!res.ok) return {status:'error',code:res.status};
+        return res.json().then(function(d){
+          if(!d||typeof d.today_visitors!=='number'||typeof d.total_visitors!=='number'||!Array.isArray(d.daily_history)) return {status:'error',code:res.status};
+          return {status:'ok',data:d};
+        });
+      })
+      .catch(function(){ return {status:'neterr'}; });
+  }
+
+  function setNum(id,n){
+    if(!panel) return;
+    var el=panel.querySelector('#'+id);
+    if(el) el.innerHTML=fmtNum(n)+'<em>명</em>';
+  }
+
+  function renderData(){
+    if(!panel||!data) return;
+    var d=data;
+    setNum('admToday',d.today_visitors);
+    setNum('admTotal',d.total_visitors);
+    var hist=(d.daily_history||[]).slice(0,7).slice().reverse();
+    var week=0; hist.forEach(function(x){ week+=Number(x.visitors)||0; });
+    setNum('admWeek',week);
+    var bars=panel.querySelector('#admBars');
+    if(bars){
+      bars.innerHTML='';
+      var max=0; hist.forEach(function(x){ var v=Number(x.visitors)||0; if(v>max) max=v; });
+      hist.forEach(function(x,i){
+        var v=Number(x.visitors)||0;
+        var col=document.createElement('div');
+        col.className='adm-col'+(i===hist.length-1?' today':'');
+        var b=document.createElement('b'); b.textContent=String(v);
+        var wrap=document.createElement('div'); wrap.className='adm-colwrap';
+        var bar=document.createElement('div'); bar.className='adm-bar';
+        bar.style.height=(!v?'2px':(max>0?Math.max(4,Math.round(v/max*100))+'%':'2px'));
+        wrap.appendChild(bar);
+        var lab=document.createElement('span');
+        var p=String(x.date||'').split('-');
+        lab.textContent=(p.length===3?p[1]+'/'+p[2]:String(x.date||''));
+        col.appendChild(b); col.appendChild(wrap); col.appendChild(lab);
+        bars.appendChild(col);
+      });
+    }
+    var meta=panel.querySelector('#admTrendMeta');
+    if(meta) meta.textContent='7일 합계 '+fmtNum(week)+'명';
+    var gen=panel.querySelector('#admGen');
+    if(gen) gen.textContent=d.generated_at?('기준 '+d.generated_at):'';
+    var err=panel.querySelector('#admPanelErr');
+    if(err) err.textContent='';
+  }
+
+  function buildPanel(){
+    if(panel) return panel;
+    panel=document.createElement('section');
+    panel.className='adm';
+    panel.id='adminStats';
+    panel.setAttribute('aria-label','관리자 방문자 통계');
+    panel.innerHTML=
+      '<div class="adm-head">'+
+        '<span class="adm-badge">ADMIN</span>'+
+        '<span class="adm-title">홈페이지 방문자 통계</span>'+
+        '<span class="adm-actions">'+
+          '<button type="button" class="adm-btn" id="admRefresh">새로고침</button>'+
+          '<button type="button" class="adm-btn" id="admHide">관리자 숨기기</button>'+
+        '</span>'+
+      '</div>'+
+      '<div class="adm-nums">'+
+        '<div class="adm-num"><span>오늘 방문자</span><b id="admToday">–</b></div>'+
+        '<div class="adm-num"><span>누적 방문자</span><b id="admTotal">–</b></div>'+
+        '<div class="adm-num"><span>최근 7일 합계</span><b id="admWeek">–</b></div>'+
+      '</div>'+
+      '<div class="adm-trend">'+
+        '<div class="adm-trend-t"><span>최근 7일 추이</span><span id="admTrendMeta"></span></div>'+
+        '<div class="adm-bars" id="admBars"></div>'+
+      '</div>'+
+      '<div class="adm-foot"><span id="admGen"></span><span>관리자 키가 저장된 이 브라우저에만 보입니다</span></div>'+
+      '<div class="adm-err" id="admPanelErr" role="alert"></div>';
+    var mt=document.querySelector('.mtabs');
+    if(mt&&mt.parentNode) mt.parentNode.insertBefore(panel,mt); else document.body.appendChild(panel);
+    panel.querySelector('#admRefresh').addEventListener('click',function(){ loadStats(true); });
+    panel.querySelector('#admHide').addEventListener('click',function(){
+      dropKey(); data=null;
+      if(panel&&panel.parentNode) panel.parentNode.removeChild(panel);
+      panel=null;
+    });
+    return panel;
+  }
+
+  function loadStats(userAction){
+    if(!getKey()||loading) return;
+    loading=true;
+    buildPanel();
+    var err=panel.querySelector('#admPanelErr');
+    if(err) err.textContent='';
+    var btn=panel.querySelector('#admRefresh');
+    if(btn){ btn.disabled=true; btn.textContent=userAction?'불러오는 중…':'새로고침'; }
+    fetchStats(getKey()).then(function(r){
+      loading=false;
+      if(btn){ btn.disabled=false; btn.textContent='새로고침'; }
+      if(r.status==='ok'){ data=r.data; renderData(); return; }
+      if(r.status==='bad'){ if(err) err.textContent='키가 맞지 않습니다. “관리자 숨기기” 후 다시 입력하세요.'; return; }
+      if(r.status==='neterr'){ if(err) err.textContent='통계 서버에 연결할 수 없습니다. 잠시 후 새로고침해 주세요.'; return; }
+      if(err) err.textContent='통계를 불러오지 못했습니다'+(r.code?' (HTTP '+r.code+')':'')+'.';
+    });
+  }
+
+  function buildModal(){
+    if(modal) return modal;
+    modal=document.createElement('div');
+    modal.className='adm-ov';
+    modal.id='admModal';
+    modal.hidden=true;
+    modal.setAttribute('role','dialog');
+    modal.setAttribute('aria-modal','true');
+    modal.setAttribute('aria-label','관리자 키 입력');
+    modal.innerHTML=
+      '<div class="adm-dlg">'+
+        '<h3>관리자 모드</h3>'+
+        '<p>방문자 통계를 보려면 관리자 키를 입력하세요. 키는 이 브라우저에만 저장되고 화면에 표시되지 않습니다.</p>'+
+        '<form id="admForm" autocomplete="off" novalidate>'+
+          '<input id="admKeyInput" type="password" placeholder="관리자 키" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="관리자 키">'+
+          '<div class="adm-err" id="admKeyErr" role="alert"></div>'+
+          '<div class="adm-dlg-actions">'+
+            '<button type="button" class="adm-btn" id="admCancel">닫기</button>'+
+            '<button type="submit" class="adm-btn primary" id="admSubmit">확인</button>'+
+          '</div>'+
+        '</form>'+
+      '</div>';
+    document.body.appendChild(modal);
+    var form=modal.querySelector('#admForm');
+    var input=modal.querySelector('#admKeyInput');
+    var err=modal.querySelector('#admKeyErr');
+    var submit=modal.querySelector('#admSubmit');
+    modal.querySelector('#admCancel').addEventListener('click',closeModal);
+    modal.addEventListener('click',function(e){ if(e.target===modal) closeModal(); });
+    modal.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var key=input.value.trim();
+      if(!key){ err.textContent='키를 입력하세요.'; input.focus(); return; }
+      err.textContent='';
+      submit.disabled=true; submit.textContent='확인 중…';
+      fetchStats(key).then(function(r){
+        submit.disabled=false; submit.textContent='확인';
+        if(r.status==='ok'){
+          saveKey(key);
+          input.value='';
+          closeModal();
+          data=r.data;
+          buildPanel();
+          renderData();
+          var perr=panel.querySelector('#admPanelErr'); if(perr) perr.textContent='';
+          cleanAdminUrl();
+          return;
+        }
+        if(r.status==='bad'){ err.textContent='키가 맞지 않습니다'; input.select(); return; }
+        if(r.status==='neterr'){ err.textContent='서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'; return; }
+        err.textContent='확인에 실패했습니다'+(r.code?' (HTTP '+r.code+')':'')+'.';
+      });
+    });
+    return modal;
+  }
+
+  function openModal(){
+    var m=buildModal();
+    m.hidden=false;
+    var input=m.querySelector('#admKeyInput');
+    var err=m.querySelector('#admKeyErr');
+    if(err) err.textContent='';
+    setTimeout(function(){ try{input.focus();}catch(e){} },30);
+  }
+
+  function closeModal(){
+    if(!modal) return;
+    modal.hidden=true;
+    var input=modal.querySelector('#admKeyInput');
+    if(input) input.value='';
+    var err=modal.querySelector('#admKeyErr');
+    if(err) err.textContent='';
+  }
+
+  function cleanAdminUrl(){
+    try{
+      if(location.hash==='#admin') history.replaceState(null,'',location.pathname+location.search);
+      if(/[?&]admin=1(?:&|$)/.test(location.search)){
+        var sp=new URLSearchParams(location.search); sp.delete('admin');
+        var qs=sp.toString();
+        history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+      }
+    }catch(e){}
+  }
+
+  window.addEventListener('hashchange',function(){ if(location.hash==='#admin') openModal(); });
+
+  var ver=document.querySelector('.f-ver');
+  if(ver){
+    var clicks=[];
+    ver.addEventListener('click',function(){
+      var now=Date.now();
+      clicks=clicks.filter(function(t){ return now-t<1000; });
+      clicks.push(now);
+      if(clicks.length>=3){ clicks=[]; openModal(); }
+    });
+    ver.addEventListener('dblclick',function(){ openModal(); });
+  }
+
+  if(location.hash==='#admin'||/[?&]admin=1(?:&|$)/.test(location.search)) openModal();
+  if(getKey()) loadStats(false);
 })();
 </script>
 </body>

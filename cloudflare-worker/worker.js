@@ -51,6 +51,21 @@ const visitCors = (request) => {
   return { Vary: 'Origin' };
 };
 
+// /stats 는 Authorization 헤더(프리플라이트 유발)로 호출하므로 허용 Origin 에 한해 해당 헤더를 명시한다.
+const statsCors = (request) => {
+  const origin = request.headers.get('Origin') || '';
+  if (VISIT_ORIGINS.has(origin)) {
+    return {
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+      'Access-Control-Max-Age': '600',
+      Vary: 'Origin',
+    };
+  }
+  return { Vary: 'Origin' };
+};
+
 const toInt = (v) => {
   const n = parseInt(v || '0', 10);
   return Number.isFinite(n) && n > 0 ? n : 0;
@@ -97,8 +112,9 @@ async function handleVisit(request, env) {
 
 // GET /stats — Authorization: Bearer <STATS_ADMIN_KEY> 또는 ?key=<STATS_ADMIN_KEY> 일 때만.
 async function handleStats(request, env) {
+  const cors = statsCors(request);
   if (request.method !== 'GET') {
-    return jsonResponse({ error: 'method_not_allowed' }, 405, { Allow: 'GET' });
+    return jsonResponse({ error: 'method_not_allowed' }, 405, { ...cors, Allow: 'GET' });
   }
   const url = new URL(request.url);
   const auth = request.headers.get('Authorization') || '';
@@ -106,9 +122,9 @@ async function handleStats(request, env) {
   if (!given) given = (url.searchParams.get('key') || '').trim();
   const expected = (env.STATS_ADMIN_KEY || '').trim();
   if (!expected || !given || !safeEqual(given, expected)) {
-    return jsonResponse({ error: 'unauthorized' }, 401, { 'Cache-Control': 'no-store' });
+    return jsonResponse({ error: 'unauthorized' }, 401, { ...cors, 'Cache-Control': 'no-store' });
   }
-  if (!env.VISITOR_STATS) return jsonResponse({ error: 'kv_unbound' }, 500, { 'Cache-Control': 'no-store' });
+  if (!env.VISITOR_STATS) return jsonResponse({ error: 'kv_unbound' }, 500, { ...cors, 'Cache-Control': 'no-store' });
 
   const dates = lastNDates(14);
   const [totalRaw, ...dailies] = await Promise.all([
@@ -127,7 +143,7 @@ async function handleStats(request, env) {
       generated_at: dateTimeKst(now, pad),
     },
     200,
-    { 'Cache-Control': 'no-store' }
+    { ...cors, 'Cache-Control': 'no-store' }
   );
 }
 
@@ -145,6 +161,9 @@ export default {
     if (request.method === 'OPTIONS') {
       if (url.pathname === '/visit') {
         return new Response(null, { status: 204, headers: visitCors(request) });
+      }
+      if (url.pathname === '/stats') {
+        return new Response(null, { status: 204, headers: statsCors(request) });
       }
       return new Response(null, {
         status: 204,
