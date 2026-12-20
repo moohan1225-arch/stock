@@ -779,7 +779,12 @@ html[data-theme="dark"] .cn-badge.wait{color:#FCD34D;background:#3A2A08}
 .crit b{display:block;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:-.01em}
 .crit span{display:block;margin-top:4px;font-size:12.3px;color:var(--ink-2);line-height:1.55}
 /* ── 코인 탭 — 국장·미장형 랭킹 리스트 (.rank / .rank-row 통일) ── */
-.coin-rank .rank-row{grid-template-columns:26px minmax(0,1fr) auto;gap:8px 14px;padding:12px 18px 12px 14px}
+.coin-rank .rank-row{grid-template-columns:26px minmax(0,1fr) auto;gap:2px 14px;padding:12px 18px 12px 14px;align-items:center}
+.coin-rank .rk-no{grid-column:1;grid-row:1;align-self:center}
+.coin-rank .rk-body{grid-column:2;grid-row:1;align-self:center}
+.coin-rank .rk-quote{grid-column:3;grid-row:1;align-self:center}
+.coin-rank .ck-meta{grid-column:3;grid-row:2;align-self:start;justify-content:flex-end;margin-top:1px}
+.coin-rank .rk-why{grid-column:2 / 4;grid-row:3;margin-top:6px;font-size:12.3px;line-height:1.5}
 .market-ticker + .coin-rank{margin-top:10px}
 .coin-rank .rk-ch:not(.up):not(.down){color:var(--ink)}
 .coin-rank .ck-day{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 18px 9px 16px;background:var(--paper);border-top:1px solid var(--line-soft);font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
@@ -788,11 +793,10 @@ html[data-theme="dark"] .cn-badge.wait{color:#FCD34D;background:#3A2A08}
 .coin-rank .ck-day em{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0}
 .coin-rank .ck-day + .rank-row{border-top:0}
 .ck-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:4px}
-.ck-chip{display:inline-flex;align-items:baseline;gap:4px;font-size:11px;font-weight:600;color:var(--muted);background:var(--line-soft);border-radius:6px;padding:1px 7px;white-space:nowrap;line-height:1.6}
-.ck-chip b{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
-.ck-chip b.up{color:var(--up)}
-.ck-chip b.down{color:var(--down)}
-.ck-chip i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.ck-chip{display:inline-flex;align-items:baseline;gap:4px;font-size:10.5px;font-weight:500;color:var(--muted);background:transparent;border-radius:0;padding:0;white-space:nowrap;line-height:1.5}
+.ck-chip b{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink);letter-spacing:-.02em}
+.ck-chip i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.ck-dot{color:var(--muted);font-size:10.5px;line-height:1.5}
 .ck-note{margin-top:4px;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.55}
 .ck-note b{font-family:var(--mono);font-weight:600;color:var(--ink);letter-spacing:-.02em}
 .ck-note b.up{color:var(--up)}
@@ -800,15 +804,21 @@ html[data-theme="dark"] .cn-badge.wait{color:#FCD34D;background:#3A2A08}
 .rk-empty-ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--line-soft);border:1px solid var(--line);color:var(--muted)}
 .rk-empty-ico svg{width:16px;height:16px;display:block}
 @media (max-width:760px){
-  .coin-rank .rank-row{grid-template-columns:22px minmax(0,1fr);gap:4px 10px;padding:11px 15px 12px 12px}
+  .coin-rank .rank-row{grid-template-columns:22px minmax(0,1fr);gap:3px 10px;padding:11px 15px 12px 12px;align-items:start}
+  .coin-rank .rk-no{grid-column:1;grid-row:1;align-self:start;padding-top:1px}
+  .coin-rank .rk-body{grid-column:2;grid-row:1;align-self:start}
+  .coin-rank .rk-quote{grid-column:2;grid-row:2;justify-content:flex-start;text-align:left;margin-top:3px}
+  .coin-rank .ck-meta{grid-column:2;grid-row:3;justify-content:flex-start;margin-top:1px;gap:2px 5px}
+  .coin-rank .rk-why{grid-column:2;grid-row:4;margin-top:4px}
   .coin-rank .ck-day{padding:8px 15px 8px 12px}
-  .ck-meta{gap:4px 5px}
 }
 @media (max-width:560px){
   .coin-rank .rk-nm{font-size:15.5px}
-  .ck-chip{font-size:10.5px;padding:1px 6px;gap:3px}
-  .ck-chip b{font-size:11px}
-  .ck-chip i{font-size:10px}
+  .coin-rank .rk-why{font-size:11.8px}
+  .ck-chip{font-size:10px;gap:3px}
+  .ck-chip b{font-size:10.5px}
+  .ck-chip i{font-size:9.5px}
+  .ck-dot{font-size:10px}
 }
 @media (max-width:860px){
   .coin-crit{grid-template-columns:minmax(0,1fr)}
@@ -2294,7 +2304,8 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
           <div class="ti"><span class="ti-n">테더</span><span class="ti-p">1,357</span><span class="ti-c">0.00%</span></div>
         </div>
 
-        <!-- COIN-RANK:START — 날짜별 .ck-day 소제목 바 + .rank-row 종목 행을 이 카드 안에 나열 -->
+        <!-- COIN-RANK:START — 날짜별 .ck-day 소제목 바 + .rank-row 종목 행을 이 카드 안에 나열.
+             행 구성(위→아래): ① .rk-body>.rk-line(종목명·코드) → ② .rk-quote(주가·등락률·거래대금) → ③ .ck-meta(주가 아래 무채색 작은 이격도, b에 up/down 색 클래스 없음) → ④ p.rk-why(작은 파동·수급 관점 한 줄) -->
         <div class="rank coin-rank">
           <div class="ck-day"><b>2026.12.20 (일) 09:30 기준</b></div>
 
@@ -2305,16 +2316,18 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
                 <span class="rk-nm">헤이엘사</span>
                 <span class="rk-code">KRW-ELSA</span>
               </div>
-              <div class="ck-meta">
-                <span class="ck-chip">60일선 <b class="up">+22.7%</b></span>
-                <span class="ck-chip">26일 기준선 <b class="up">+5.6%</b></span>
-              </div>
             </div>
             <div class="rk-quote">
               <span class="rk-px">141원</span>
               <span class="rk-ch">0.0%</span>
               <span class="rk-vol">24h 10.4억</span>
             </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+22.7%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>+5.6%</b></span>
+            </div>
+            <p class="rk-why">60일선 위 장기 안착 후 거래량 감소 속 양·음봉 교차 눌림, 기준선 상단 지지.</p>
           </article>
 
           <article class="rank-row">
@@ -2324,16 +2337,18 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
                 <span class="rk-nm">알고랜드</span>
                 <span class="rk-code">KRW-ALGO</span>
               </div>
-              <div class="ck-meta">
-                <span class="ck-chip">60일선 <b class="up">+13.0%</b></span>
-                <span class="ck-chip">26일 기준선 <b class="down">-3.7%</b></span>
-              </div>
             </div>
             <div class="rk-quote">
               <span class="rk-px">142원</span>
               <span class="rk-ch">0.0%</span>
               <span class="rk-vol">24h 34.6억</span>
             </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+13.0%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>-3.7%</b></span>
+            </div>
+            <p class="rk-why">60일선 돌파 파동 후 대금 34.6억 유지하며 기준선 부근 눌림 조정.</p>
           </article>
 
           <div class="ck-day"><b>2026.12.19 (토)</b><em>20:42 KST 기준</em></div>
@@ -2345,16 +2360,18 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
                 <span class="rk-nm">인튜이션</span>
                 <span class="rk-code">KRW-TRUST</span>
               </div>
-              <div class="ck-meta">
-                <span class="ck-chip">60일선 <b class="up">+37.9%</b><i>(75.4원)</i></span>
-                <span class="ck-chip">26일 기준선 <b class="up">+19.8%</b><i>(86.8원)</i></span>
-              </div>
             </div>
             <div class="rk-quote">
               <span class="rk-px">104원</span>
               <span class="rk-ch up">+15.30%</span>
               <span class="rk-vol">24h 88.9억</span>
             </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+37.9%</b> <i>(75.4원)</i></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>+19.8%</b> <i>(86.8원)</i></span>
+            </div>
+            <p class="rk-why">60일선 위 급등 파동 후 거래량 축소되며 기준선 부근 저점 다지기.</p>
           </article>
 
           <article class="rank-row">
@@ -2364,16 +2381,18 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
                 <span class="rk-nm">알고랜드</span>
                 <span class="rk-code">KRW-ALGO</span>
               </div>
-              <div class="ck-meta">
-                <span class="ck-chip">60일선 <b class="up">+14.5%</b><i>(125.8원)</i></span>
-                <span class="ck-chip">26일 기준선 <b class="down">-2.4%</b><i>(147.5원)</i></span>
-              </div>
             </div>
             <div class="rk-quote">
               <span class="rk-px">144원</span>
               <span class="rk-ch up">+1.41%</span>
               <span class="rk-vol">24h 41.1억</span>
             </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+14.5%</b> <i>(125.8원)</i></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>-2.4%</b> <i>(147.5원)</i></span>
+            </div>
+            <p class="rk-why">60일선 돌파 후 대금 41.1억 유지 속 기준선 부근 횡보 눌림.</p>
           </article>
         </div>
         <!-- COIN-RANK:END -->
