@@ -836,6 +836,8 @@ html[data-theme="dark"] .cn-badge.wait{color:#FCD34D;background:#3A2A08}
 /* ── 숨은 관리자 모드 — 관리자 키가 이 브라우저에 있을 때만 JS가 패널을 만든다(일반 방문자 화면에는 아무것도 없음) ── */
 .f-ver{margin-top:14px;font-family:var(--mono);font-size:10.5px;color:rgba(183,198,219,.5);display:flex;align-items:center;gap:6px;flex-wrap:wrap;-webkit-user-select:none;user-select:none}
 .f-ver .f-dot{display:inline-block;padding:5px 6px;line-height:1;cursor:default;color:rgba(183,198,219,.4)}
+.f-ver .f-adm{appearance:none;background:none;border:1px solid rgba(183,198,219,.26);color:rgba(183,198,219,.6);font-family:inherit;font-size:10.5px;font-weight:600;line-height:1;padding:5px 9px;border-radius:6px;cursor:pointer;margin-left:auto;transition:color .15s ease,border-color .15s ease,background .15s ease}
+.f-ver .f-adm:hover,.f-ver .f-adm:focus-visible{color:var(--ink-2);border-color:rgba(183,198,219,.5);background:rgba(183,198,219,.08)}
 .adm{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px 18px 13px}
 .adm-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .adm-badge{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;color:#fff;background:var(--navy);border-radius:999px;padding:3px 8px}
@@ -2453,7 +2455,7 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
       <strong>면책 안내</strong> — 본 페이지는 정보 제공 목적의 리서치 보드이며, 특정 종목의 매수·매도 권유가 아닙니다. 표시된 지수·가격·거래대금은 작성 시점의 값으로 이후 달라질 수 있고, 테마 점수와 종목 선별은 작성자의 관찰과 판단입니다.
       <strong>투자 판단과 그에 따른 최종 책임은 투자자 본인에게 있습니다.</strong> 어떤 내용도 수익을 보장하지 않습니다.
     </p>
-    <p class="f-ver"><span>© 2026 같은폼다른공 · 마켓 보드</span><span class="f-dot" id="admDot" aria-hidden="true">·</span><span>v1.0</span></p>
+    <p class="f-ver"><span>© 2026 같은폼다른공 · 마켓 보드</span><span class="f-dot" id="admDot" aria-hidden="true">·</span><span>v1.0</span><button type="button" class="f-adm" id="admBtn" aria-label="관리자 모드">관리자</button></p>
   </div>
 </footer>
 
@@ -2652,7 +2654,7 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
   try{
     // 외부 방문자만 집계 — 관리자 본인 브라우저·자동화/검증 브라우저·?nocount=1 접속은 제외
     if(/[?&]nocount=1(?:&|$)/.test(location.search)) return;
-    try{ if(localStorage.getItem('stock_stats_admin_key')) return; }catch(e){}
+    try{ if(localStorage.getItem('stock_stats_admin_key')||localStorage.getItem('stock_stats_is_admin')==='1') return; }catch(e){}
     if(navigator.webdriver===true) return;
     if(/HeadlessChrome/i.test(navigator.userAgent||'')) return;
     var VISIT_URL='https://stock-market-proxy.moohan1225.workers.dev/visit';
@@ -2677,7 +2679,7 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
   var panel=null, modal=null, data=null, loading=false;
 
   function getKey(){ try{return localStorage.getItem(STORE_KEY)||'';}catch(e){return '';} }
-  function saveKey(k){ try{localStorage.setItem(STORE_KEY,k);}catch(e){} }
+  function saveKey(k){ try{localStorage.setItem(STORE_KEY,k);localStorage.setItem('stock_stats_is_admin','1');}catch(e){} }
   function dropKey(){ try{localStorage.removeItem(STORE_KEY);}catch(e){} }
   function fmtNum(n){ try{return Number(n).toLocaleString('ko-KR');}catch(e){return String(n);} }
 
@@ -2766,6 +2768,7 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
     if(mt&&mt.parentNode) mt.parentNode.insertBefore(panel,mt); else document.body.appendChild(panel);
     panel.querySelector('#admRefresh').addEventListener('click',function(){ loadStats(true); });
     panel.querySelector('#admHide').addEventListener('click',function(){
+      try{localStorage.setItem('stock_stats_is_admin','1');}catch(e){}
       dropKey(); data=null;
       if(panel&&panel.parentNode) panel.parentNode.removeChild(panel);
       panel=null;
@@ -2891,8 +2894,21 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
     ver.addEventListener('dblclick',function(){ openModal(); });
   }
 
+  var admBtn=document.getElementById('admBtn');
+  if(admBtn){
+    admBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(getKey()){
+        loadStats(false);
+        var p=panel||buildPanel();
+        if(p&&p.scrollIntoView){ try{p.scrollIntoView({behavior:'smooth',block:'center'});}catch(err){ p.scrollIntoView(); } }
+      }else openModal();
+    });
+    admBtn.addEventListener('dblclick',function(e){ e.stopPropagation(); });
+  }
+
   if(location.hash==='#admin'||/[?&]admin=1(?:&|$)/.test(location.search)) openModal();
-  if(getKey()) loadStats(false);
+  if(getKey()){ try{localStorage.setItem('stock_stats_is_admin','1');}catch(e){} loadStats(false); }
 })();
 </script>
 </body>

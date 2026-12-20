@@ -1385,7 +1385,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
   try{
     // 외부 방문자만 집계 — 관리자 본인 브라우저·자동화/검증 브라우저·?nocount=1 접속은 제외
     if(/[?&]nocount=1(?:&|$)/.test(location.search)) return;
-    try{ if(localStorage.getItem('stock_stats_admin_key')) return; }catch(e){}
+    try{ if(localStorage.getItem('stock_stats_admin_key')||localStorage.getItem('stock_stats_is_admin')==='1') return; }catch(e){}
     if(navigator.webdriver===true) return;
     if(/HeadlessChrome/i.test(navigator.userAgent||'')) return;
     var VISIT_URL='https://stock-market-proxy.moohan1225.workers.dev/visit';
