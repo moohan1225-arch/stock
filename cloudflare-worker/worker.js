@@ -1,10 +1,12 @@
-// stock-market-proxy — 네이버 증권 실시간 지수 중계 + 조용한 방문자 집계(비공개 통계).
+// stock-market-proxy — 네이버 증권 실시간 지수 중계 + 조용한 방문자 집계(비공개 통계) + 한국투자증권 OpenAPI 중계.
 //   GET  /        실시간 시세 JSON (홈페이지 지수 영역)
 //   POST /visit   방문 1회 기록 (하루 1명·IP+UA 해시 중복 방지, 방문자 수치 미반환)
 //   GET  /stats   관리자 키(STATS_ADMIN_KEY)가 일치할 때만 오늘·누적·최근 14일 기록 반환
+//   GET·POST /kis/*  한국투자증권 OpenAPI(openapi.koreainvestment.com:9443) 중계 — X-Proxy-Key(STATS_ADMIN_KEY) 일치 시에만
 
 const VISIT_ORIGINS = new Set(['https://moohan1225-arch.github.io']);
 const KST_OFFSET_MS = 9 * 3600 * 1000;
+const KIS_ORIGIN = 'https://openapi.koreainvestment.com:9443';
 
 const jsonResponse = (obj, status = 200, extra = {}) =>
   new Response(JSON.stringify(obj), {
@@ -154,6 +156,49 @@ function dateTimeKst(d, pad) {
   );
 }
 
+// /kis/* — 한국투자증권 OpenAPI(9443) 중계. X-Proxy-Key 헤더가 STATS_ADMIN_KEY 와 일치할 때만 통과한다.
+async function handleKisProxy(request, env) {
+  if (request.method !== 'GET' && request.method !== 'POST') {
+    return jsonResponse({ error: 'method_not_allowed' }, 405, {
+      Allow: 'GET, POST, OPTIONS',
+      'Cache-Control': 'no-store',
+    });
+  }
+
+  const given = (request.headers.get('X-Proxy-Key') || '').trim();
+  const expected = (env.STATS_ADMIN_KEY || '').trim();
+  if (!expected || !given || !safeEqual(given, expected)) {
+    return jsonResponse({ error: 'unauthorized' }, 401, { 'Cache-Control': 'no-store' });
+  }
+
+  const url = new URL(request.url);
+  const targetUrl = KIS_ORIGIN + url.pathname.slice(4) + url.search;
+
+  // 요청에서 온 KIS 헤더(Content-Type, Authorization, appkey, appsecret, tr_id, custtype 등)를 그대로 전달.
+  const headers = new Headers();
+  for (const [k, v] of request.headers) {
+    const lk = k.toLowerCase();
+    if (lk === 'x-proxy-key' || lk === 'host' || lk === 'content-length') continue;
+    headers.set(k, v);
+  }
+
+  try {
+    const init = { method: request.method, headers };
+    if (request.method !== 'GET') init.body = await request.text();
+    const upstream = await fetch(targetUrl, init);
+    const body = await upstream.text();
+    return new Response(body, {
+      status: upstream.status,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+      },
+    });
+  } catch (e) {
+    return jsonResponse({ error: String(e) }, 502, { 'Cache-Control': 'no-store' });
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -164,6 +209,17 @@ export default {
       }
       if (url.pathname === '/stats') {
         return new Response(null, { status: 204, headers: statsCors(request) });
+      }
+      if (url.pathname.startsWith('/kis/')) {
+        return new Response(null, {
+          status: 204,
+          headers: {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type, Authorization, appkey, appsecret, tr_id, custtype, X-Proxy-Key',
+            'Access-Control-Max-Age': '600',
+          },
+        });
       }
       return new Response(null, {
         status: 204,
@@ -176,6 +232,7 @@ export default {
 
     if (url.pathname === '/visit') return handleVisit(request, env);
     if (url.pathname === '/stats') return handleStats(request, env);
+    if (url.pathname.startsWith('/kis/')) return handleKisProxy(request, env);
 
     const h = {
       'User-Agent': 'Mozilla/5.0 (compatible; sameform-board/1.0)',
