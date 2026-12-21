@@ -386,6 +386,28 @@ html[data-theme="dark"] .rk-badge.keep{color:#A9B7CB;background:rgba(169,183,203
 .day.today .d-time{color:var(--accent)}
 .day.past .d-item,.day.past .d-time,.day.past .d-date{color:var(--muted)}
 .day.past .d-date em{color:var(--teal)}
+/* 정책일정주 · D-14 선매집 감시 */
+.pwatch{margin-top:14px;position:relative;overflow:hidden}
+.col-side .card.pwatch{flex:0 0 auto}
+.pwatch::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#DC2626,#F97316)}
+.pw-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;padding:13px 16px 11px 18px;border-bottom:1px solid var(--line-soft)}
+.pw-title{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.4}
+.pw-time{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.pw-grp+.pw-grp{border-top:1px solid var(--line)}
+.pw-ev{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;padding:9px 16px 8px 18px;background:var(--paper)}
+html[data-theme="dark"] .pw-ev{background:#0D1828}
+.pw-date{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.pw-ev-nm{font-size:12.8px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.4}
+.pw-row{padding:10px 16px 10px 18px;border-top:1px dashed var(--line-soft);min-width:0}
+.pw-ev+.pw-row{border-top:0}
+.pw-top{display:flex;align-items:baseline;gap:2px 7px;flex-wrap:wrap;min-width:0}
+.pw-nm{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.4}
+.pw-code{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:0}
+.pw-q{display:inline-flex;align-items:baseline;gap:1px 7px;flex-wrap:wrap;margin-left:auto;min-width:0}
+.pw-px{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+.pw-ch{font-family:var(--mono);font-size:12px;font-weight:600;white-space:nowrap}
+.pw-vol{font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.pw-why{margin-top:3px;font-size:11.8px;color:var(--ink-2);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 
 /* footnote */
 .note{
@@ -1435,6 +1457,57 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
             <div class="d-items">
               <div class="d-item"><span class="d-time">04:00</span><span>미 연준 12월 FOMC(12/8~9) 의사록 공개(한국 시간 · 미 12/30 14:00 ET)</span></div>
               <div class="d-item"><span class="d-time">—</span><span>국내 증시 연말 휴장 · 식약처 바이오의약품 CDMO 특별법 시행</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card pwatch" id="policy-watch">
+          <div class="pw-head">
+            <h3 class="pw-title">정책일정주 · D-14 선매집 감시</h3>
+            <span class="pw-time">12/21 11:08 기준</span>
+          </div>
+          <div class="pw-grp">
+            <div class="pw-ev"><span class="pw-date">12/23(수)</span><span class="tag dday">D-2</span><b class="pw-ev-nm">해양 SMR MOU</b></div>
+            <div class="pw-row">
+              <div class="pw-top"><span class="pw-nm">두산에너빌리티</span><span class="pw-code">034020</span><span class="pw-q"><span class="pw-px">52,100원</span><span class="pw-ch up">+3.37%</span><span class="pw-vol">· 500억</span></span></div>
+              <div class="pw-why">기관 5일 연속 순매수(10일 중 6일, +12.5만 주)</div>
+            </div>
+            <div class="pw-row">
+              <div class="pw-top"><span class="pw-nm">한전기술</span><span class="pw-code">052690</span><span class="pw-q"><span class="pw-px">77,600원</span><span class="pw-ch down">-3.48%</span><span class="pw-vol">· 84.5억</span></span></div>
+              <div class="pw-why">외인 6일 연속(10일 중 9일, +22.6만 주) · 기관 3일 연속</div>
+            </div>
+          </div>
+          <div class="pw-grp">
+            <div class="pw-ev"><span class="pw-date">12/24(목)</span><span class="tag dday">D-3</span><b class="pw-ev-nm">비대면진료 제도화 시행</b></div>
+            <div class="pw-row">
+              <div class="pw-top"><span class="pw-nm">씨어스</span><span class="pw-code">458870</span><span class="pw-q"><span class="pw-px">23,000원</span><span class="pw-ch up">+13.58%</span><span class="pw-vol">· 116억</span></span></div>
+              <div class="pw-why">기관 10일 누적 +134만 주(2일 연속)</div>
+            </div>
+            <div class="pw-row">
+              <div class="pw-top"><span class="pw-nm">GC메디아이</span><span class="pw-code">032620</span><span class="pw-q"><span class="pw-px">4,545원</span><span class="pw-ch up">+7.32%</span><span class="pw-vol">· 82.9억</span></span></div>
+              <div class="pw-why">외인 5일 연속(+40.5만)·기관 3일 연속(+128.6만) 쌍끌이</div>
+            </div>
+            <div class="pw-row">
+              <div class="pw-top"><span class="pw-nm">비트컴퓨터</span><span class="pw-code">032850</span><span class="pw-q"><span class="pw-px">5,070원</span><span class="pw-ch up">+4.97%</span><span class="pw-vol">· 29.9억</span></span></div>
+              <div class="pw-why">기관 4일 연속 순매수(10일 중 6일)</div>
+            </div>
+          </div>
+          <div class="pw-grp">
+            <div class="pw-ev"><span class="pw-date">12/31(목)</span><span class="tag info">D-10</span><b class="pw-ev-nm">CDMO 특별법 시행</b></div>
+            <div class="pw-row">
+              <div class="pw-top"><span class="pw-nm">삼성바이오로직스</span><span class="pw-code">207940</span><span class="pw-q"><span class="pw-px">1,361,000원</span><span class="pw-ch down">-1.16%</span><span class="pw-vol">· 309억</span></span></div>
+              <div class="pw-why">기관 10일 중 8일 순매수(+6.4만 주)</div>
+            </div>
+          </div>
+          <div class="pw-grp">
+            <div class="pw-ev"><span class="pw-date">1/4(월)</span><span class="tag info">D-14</span><b class="pw-ev-nm">CES 2027 개막</b></div>
+            <div class="pw-row">
+              <div class="pw-top"><span class="pw-nm">삼성전기</span><span class="pw-code">009150</span><span class="pw-q"><span class="pw-px">982,000원</span><span class="pw-ch up">+0.51%</span><span class="pw-vol">· 1,980억</span></span></div>
+              <div class="pw-why">기관 5일 연속(10일 중 6일, +14.9만 주)</div>
+            </div>
+            <div class="pw-row">
+              <div class="pw-top"><span class="pw-nm">LG전자</span><span class="pw-code">066570</span><span class="pw-q"><span class="pw-px">171,500원</span><span class="pw-ch up">+6.06%</span><span class="pw-vol">· 1,427억</span></span></div>
+              <div class="pw-why">기관 5일 연속(10일 중 6일) + 메타 ASIC 재료</div>
             </div>
           </div>
         </div>
