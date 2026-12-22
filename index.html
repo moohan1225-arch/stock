@@ -769,6 +769,9 @@ html[data-theme="dark"] .mtab[aria-selected="true"]{background:linear-gradient(1
 html[data-theme="dark"] .mtab[aria-selected="true"] .mt-dot{background:#BFDBFE}
 .mkt-panel[hidden]{display:none!important}
 .mkt-panel{min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}
+/* 상단 코스피 전광판(지수 4칸·티커·상태줄)은 국장 탭에서만 표시 — 미장·코인 탭에서는 숨기고 탭 바를 히어로 아래로 당긴다 */
+html[data-market-tab="us"] .market,html[data-market-tab="coin"] .market{display:none!important}
+html[data-market-tab="us"] .mtabs,html[data-market-tab="coin"] .mtabs{margin-top:-60px;position:relative;z-index:3}
 .mkt-other{padding:14px 0 10px;min-width:0;max-width:100%}
 .scan-line{margin:10px 0 16px;font-size:12px;color:var(--muted);line-height:1.6}
 .scan-line b{color:var(--ink);font-weight:700}
@@ -853,6 +856,7 @@ html[data-theme="dark"] .cn-badge.wait{color:#FCD34D;background:#3A2A08}
 }
 @media (max-width:560px){
   .mtabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  html[data-market-tab="us"] .mtabs,html[data-market-tab="coin"] .mtabs{margin-top:-52px}
   .mtab{justify-content:center;padding:9px 6px;gap:6px}
   .mtab span{display:none}
   .mtab b{font-size:14px}
@@ -909,6 +913,9 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
   .adm-col span{font-size:8.5px}
 }
 </style>
+<script>/* 미장·코인 탭 해시(#us·#coin)로 바로 들어올 때 상단 코스피 전광판이 잠깐 보이지 않도록 첫 페인트 전에 탭 상태를 정한다. */
+(function(){var h=(location.hash||'').replace('#','').toLowerCase();if(h==='us'||h==='coin')document.documentElement.setAttribute('data-market-tab',h);})();
+</script>
 </head>
 <body>
 
@@ -2305,12 +2312,13 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
           <span class="sec-aside">2026.12.22 09:30 KST 기준</span>
         </div>
 
+        <!-- 업비트 공개 시세 API로 새로고침 시 실시간 반영(60초마다) — 아래는 12/23 08:18 KST 기준 정적 기본값 -->
         <div class="market-ticker" aria-label="업비트 주요 코인">
-          <div class="ti"><span class="ti-n">비트코인</span><span class="ti-p">61,000,000</span><span class="ti-c down">-0.12%</span></div>
-          <div class="ti"><span class="ti-n">이더리움</span><span class="ti-p">2,013,000</span><span class="ti-c down">-0.15%</span></div>
-          <div class="ti"><span class="ti-n">리플</span><span class="ti-p">1,020</span><span class="ti-c down">-0.29%</span></div>
-          <div class="ti"><span class="ti-n">솔라나</span><span class="ti-p">78,450</span><span class="ti-c down">-0.32%</span></div>
-          <div class="ti"><span class="ti-n">테더</span><span class="ti-p">1,354</span><span class="ti-c down">-0.22%</span></div>
+          <div class="ti" data-coin="KRW-BTC"><span class="ti-n">비트코인</span><span class="ti-p" data-f="price">65,172,000</span><span class="ti-c up" data-f="chg">+6.71%</span></div>
+          <div class="ti" data-coin="KRW-ETH"><span class="ti-n">이더리움</span><span class="ti-p" data-f="price">2,098,000</span><span class="ti-c up" data-f="chg">+4.07%</span></div>
+          <div class="ti" data-coin="KRW-XRP"><span class="ti-n">리플</span><span class="ti-p" data-f="price">1,055</span><span class="ti-c up" data-f="chg">+3.13%</span></div>
+          <div class="ti" data-coin="KRW-SOL"><span class="ti-n">솔라나</span><span class="ti-p" data-f="price">82,450</span><span class="ti-c up" data-f="chg">+4.76%</span></div>
+          <div class="ti" data-coin="KRW-USDT"><span class="ti-n">테더</span><span class="ti-p" data-f="price">1,348</span><span class="ti-c down" data-f="chg">-0.66%</span></div>
         </div>
 
         <!-- COIN-RANK:START — 날짜별 .ck-day 소제목 바 + .rank-row 종목 행을 이 카드 안에 나열.
@@ -2848,7 +2856,35 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
       .then(render)
       .catch(function(){ /* 정적 값 유지 */ });
   }
+  /* 업비트 주요 코인 시세 — 공개 ticker API(CORS 허용), 실패 시 정적 값 유지 */
+  var COIN_URL='https://api.upbit.com/v1/ticker?markets=KRW-BTC,KRW-ETH,KRW-XRP,KRW-SOL,KRW-USDT';
+  function renderCoins(list){
+    if(!Array.isArray(list)) return;
+    list.forEach(function(t){
+      if(!t||!t.market) return;
+      document.querySelectorAll('[data-coin="'+t.market+'"]').forEach(function(box){
+        var p=box.querySelector('[data-f="price"]');
+        var price=Math.round(Number(t.trade_price));
+        if(p&&isFinite(price)) p.textContent=price.toLocaleString('ko-KR');
+        var r=(Number(t.signed_change_rate)||0)*100;
+        var c=box.querySelector('[data-f="chg"]');
+        if(c){
+          c.textContent=(r>0?'+':r<0?'-':'')+Math.abs(r).toFixed(2)+'%';
+          c.classList.remove('up','down');
+          if(r>0) c.classList.add('up'); else if(r<0) c.classList.add('down');
+        }
+      });
+    });
+    document.documentElement.setAttribute('data-coin','live');
+  }
+  function loadCoins(){
+    fetch(COIN_URL,{cache:'no-store'})
+      .then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
+      .then(renderCoins)
+      .catch(function(){ /* 정적 값 유지 */ });
+  }
   function load(){
+    loadCoins();
     fetch(LIVE_URL+'?v='+Date.now(),{cache:'no-store'})
       .then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
       .then(function(d){ if(!d||!d.quotes||!d.quotes.length) throw new Error('empty'); render(d); })
