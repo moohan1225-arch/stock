@@ -681,9 +681,14 @@ html[data-theme="dark"] .wday-name{background:#1E3A8A;color:#EAF0FA}
 /* ── 06 12월 빅이벤트 캘린더 ────────────── */
 .cal{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .cal-week+.cal-week{border-top:1px solid var(--line-soft)}
-.cal-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:13px 18px;background:linear-gradient(180deg,rgba(29,78,216,.05),transparent)}
+.cal-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:13px 18px;background:linear-gradient(180deg,rgba(29,78,216,.05),transparent);cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}
+.cal-h::-webkit-details-marker{display:none}
+.cal-h::marker{content:""}
+.cal-h:hover h3{color:var(--accent)}
 html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,255,.07),transparent)}
-.cal-h h3{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.cal-h h3{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;transition:color .15s}
+.cal-chev{width:15px;height:15px;flex:0 0 auto;color:var(--muted);transition:transform .18s ease}
+details.cal-week[open] .cal-chev{transform:rotate(180deg)}
 .cal-rng{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .cal-st{margin-left:auto;flex:0 0 auto}
 .cal-flat{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 15px}
@@ -1782,102 +1787,20 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
         <div class="sec-title">
           <span class="sec-num">06</span>
           <h2>12월 증시 빅이벤트 캘린더</h2>
-          <span class="hint">지난 주 → 이번 주 → 연말까지</span>
+          <span class="hint">최신 주 먼저 · 지난 주는 눌러서 펼침</span>
         </div>
         <span class="sec-aside">3주 · 66건</span>
       </div>
 
       <div class="cal">
-        <!-- 둘째 주 (지나감) -->
-        <div class="cal-week">
-          <div class="cal-h">
-            <h3>12월 둘째 주</h3>
-            <span class="cal-rng">12/07 ~ 12/11</span>
-            <span class="tag info cal-st">지나간 주</span>
-          </div>
-          <div class="cal-flat">
-            <span class="flat"><b>美 11월 CPI</b> 발표</span>
-            <span class="flat"><b>12월 FOMC</b> 8~9일 · 기준금리 0.25%p 인상</span>
-            <span class="flat"><b>엔비디아 10-Q</b> 제출</span>
-            <span class="flat"><b>美 상원 CR</b> 임시예산안 통과</span>
-          </div>
-        </div>
-
-        <!-- 셋째 주 (이번 주) -->
-        <div class="cal-week">
-          <div class="cal-h">
-            <h3>12월 셋째 주</h3>
-            <span class="cal-rng">12/14 ~ 12/19</span>
-            <span class="tag info cal-st">지나간 주</span>
-          </div>
-          <div class="cal-days">
-            <div class="cal-day past">
-              <div class="cal-d">12/14<em>월 · 완료</em></div>
-              <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">산업부–현대차·기아 전기차 생태계 협약식(국내생산 세액공제 최대 50%)</span><span class="tag calm">정책</span><span class="cal-x">14:30</span></div>
-                <div class="cal-it"><span class="cal-t">마이애미 G20 정상회의 개막</span><span class="cal-x">~12/16</span></div>
-                <div class="cal-it"><span class="cal-t">오라클 2분기 실적 — 매출 221억 달러(+38%)·클라우드 +80%</span><span class="tag info">실적</span><span class="cal-x">시간외 +4% · FCF -244억 달러</span></div>
-                <div class="cal-it"><span class="cal-t">코스피 5,131.24(+1.32%)·코스닥 734.17(+3.71%) 마감</span><span class="cal-x">보안 상한가 4곳 · 대한항공 52주 신고가</span></div>
-              </div>
-            </div>
-            <div class="cal-day past">
-              <div class="cal-d">12/15<em>화 · 완료</em></div>
-              <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">과기부·KISA 보안 AI(특파모) 사업설명회 1,200억</span><span class="tag calm">정책</span><span class="cal-x">14:00</span></div>
-                <div class="cal-it"><span class="cal-t">조선업 노사정 공동선언식</span><span class="cal-x">15:30 · 프레스센터</span></div>
-                <div class="cal-it"><span class="cal-t">금융위 전자금융거래법 시행령 국무회의</span><span class="cal-x">10:00</span></div>
-                <div class="cal-it"><span class="cal-t">‘모두의 AI’ 정식 출시 · 국민참여 부처 업무보고 시작</span></div>
-                <div class="cal-it"><span class="cal-t">미 BIS 양자·반도체 4개 기술 수출통제 발효</span><span class="tag warn">수출통제</span></div>
-                <div class="cal-it"><span class="cal-t">코스피 5,010.04(-2.36%)·코스닥 740.52(+0.86%) 마감</span><span class="cal-x">피지컬 AI 로봇·지역화폐 강세 · 항공 -7.29%</span></div>
-              </div>
-            </div>
-            <div class="cal-day past">
-              <div class="cal-d">12/16<em>수 · 완료</em></div>
-              <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">미·중 정상 트럼프-시진핑 마러라고 단독 만찬 — 중국 측 readout: 트럼프 “반도체 수출 확대 용의”·대만 현 총통 비지지, 반도체 협력 합의 (무역휴전 연장·희토류·미국 측 발표는 미확인)</span><span class="tag dday">결과</span><span class="cal-x">08:24~11:00 · 2시간 36분</span></div>
-                <div class="cal-it"><span class="cal-t">국가바이오혁신위원회 제2차 전체회의 — 2030년 거점 바이오 클러스터 최대 5곳·바이오데이터 AI 통합 플랫폼(GPU 2,500장)·K-뷰티 기초원료 국산화·규제개선 16건 의결</span><span class="tag calm">정책</span><span class="cal-x">14:00 · 한성숙 총리 주재</span></div>
-                <div class="cal-it"><span class="cal-t">외환건전성협의회 겸 MSCI 선진국지수 편입 추진 TF — 선도은행 평가서 주간 실적 제외·야간 3배 가중, 한은 원화국제결제망 내년 1월 18일 정식 가동·RFI-K 보고의무 유예</span><span class="tag calm">정책</span><span class="cal-x">10:00 · 보도 15:00</span></div>
-                <div class="cal-it"><span class="cal-t">과기정통부 AI반도체 미래기술컨퍼런스 · 국가전략기술 서밋</span><span class="tag calm">정책</span><span class="cal-x">10:00 / 10:30</span></div>
-                <div class="cal-it"><span class="cal-t">「전기사업법」·「분산에너지법」 시행령 시행 — 햇빛소득마을 전력망 우선접속</span><span class="tag calm">정책</span></div>
-                <div class="cal-it"><span class="cal-t">美 11월 소매판매</span><span class="tag info">지표</span><span class="cal-x">22:30</span></div>
-                <div class="cal-it"><span class="cal-t">배터리 232조 안보 조사 의견수렴 연방관보 게재</span><span class="tag calm">의견수렴</span><span class="cal-x">연방관보</span></div>
-                <div class="cal-it"><span class="cal-t">코스피 5,039.69(+0.59%)·코스닥 732.52(-1.08%) 마감</span><span class="cal-x">장중 -2.95% 낙폭 딛고 5,000선 사수 · 자율주행·지역화폐·방산보안 강세</span></div>
-                <div class="cal-it"><span class="cal-t">장 마감 후 공시 — SK하이닉스 20조 원 자사주 매입 종료(누적 20조 77억 원·76만 1,851주) · 우노머티리얼즈의 TS트릴리온 경영권 인수(305억 원·지분 약 51%) · HLB펩 120억 원 제3자배정 유증(계열사 전량 참여)</span><span class="tag dday">공시</span><span class="cal-x">17:14~17:26</span></div>
-              </div>
-            </div>
-            <div class="cal-day past">
-              <div class="cal-d">12/17<em>목 · 완료</em></div>
-              <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">美 상원 은행위 — 러트닉 상무장관 공개 청문회 (엔비디아 대중 우회·수출통제 지연)</span><span class="tag dday">결과</span><span class="cal-x">엔비디아 직접 밀수 가능성 낮게 평가 · 나스닥 +4.14%·엔비디아 +11.9%</span></div>
-                <div class="cal-it"><span class="cal-t">ECB · 영란은행 금리 결정</span><span class="tag warn">금리</span><span class="cal-x">22:15</span></div>
-                <div class="cal-it"><span class="cal-t">재경부 그린북(최근 경제동향)</span><span class="tag calm">정책</span></div>
-              </div>
-            </div>
-            <div class="cal-day past">
-              <div class="cal-d">12/18<em>금 · 완료</em></div>
-              <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">마이크론 FY27 1분기 실적 — 매출 $63.61B(예상 $62.12B)·조정 EPS $39.93, 2분기 가이던스 $68.0B로 예상 상회 · 2027년 HBM 완판</span><span class="tag dday">결과</span><span class="cal-x">한국 06:00 발표</span></div>
-                <div class="cal-it"><span class="cal-t">다비오 코스닥 신규 상장 — 다출처 데이터 융합 AI 데이터 인텔리전스 플랫폼 (공모가 10,000원 · 주선 대신증권)</span><span class="tag dday">신규 상장</span><span class="cal-x">첫 거래 개시</span></div>
-                <div class="cal-it"><span class="cal-t">일본은행(BOJ) 금리 결정 — 1.25%→1.50%(+0.25%p) 인상, 1995년 이후 31년 만의 최고</span><span class="tag dday">결과</span><span class="cal-x">11:53 발표 · 15:30 우에다 회견</span></div>
-                <div class="cal-it"><span class="cal-t">통계청 소비자물가(CPI) 개편</span><span class="tag calm">지표</span></div>
-              </div>
-            </div>
-            <div class="cal-day past">
-              <div class="cal-d">12/19<em>토 · 완료</em></div>
-              <div class="cal-items">
-                <div class="cal-it"><span class="cal-t">한미 정상회담(마러라고) — 핵잠·원자력 내년 초 실무협의 재개 · 조선 협력 가속, 안보협의·정보공유 재개 (88일 만의 4차 정상회담)</span><span class="tag dday">결과</span><span class="cal-x">한국 06:00 · 미 현지 12/18 16:00 · 위성락 실장 브리핑</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 넷째 주 & 연말 (이번 주 ~ 연말) -->
-        <div class="cal-week">
-          <div class="cal-h">
+        <!-- 넷째 주 & 연말 (이번 주 · 펼침) -->
+        <details class="cal-week" open>
+          <summary class="cal-h">
             <h3>12월 넷째 주 · 연말</h3>
             <span class="cal-rng">12/21 ~ 12/31</span>
             <span class="tag dday cal-st">이번 주</span>
-          </div>
+            <svg class="cal-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
           <div class="cal-flat">
             <span class="flat"><b>12/22 13:30 확정 「2027년 경제정책방향」</b> 합동브리핑 · 3대 민생·3대 메가·7대 SEED · 10:30 7대 SEED 포럼</span>
             <span class="flat"><b>12/23 10:00 2차 공공기관 지방 이전</b> 합동 브리핑 · 11:00 한은 금융안정보고서 · 14:00 해양 SMR MOU · 수출바우처·충남경제자유구역·자율주행법 시행</span>
@@ -1972,7 +1895,92 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
               </div>
             </div>
           </div>
-        </div>
+        </details>
+
+        <!-- 셋째 주 (지나간 주 · 접힘) -->
+        <details class="cal-week">
+          <summary class="cal-h">
+            <h3>12월 셋째 주</h3>
+            <span class="cal-rng">12/14 ~ 12/19</span>
+            <span class="tag info cal-st">지나간 주</span>
+            <svg class="cal-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="cal-days">
+            <div class="cal-day past">
+              <div class="cal-d">12/14<em>월 · 완료</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">산업부–현대차·기아 전기차 생태계 협약식(국내생산 세액공제 최대 50%)</span><span class="tag calm">정책</span><span class="cal-x">14:30</span></div>
+                <div class="cal-it"><span class="cal-t">마이애미 G20 정상회의 개막</span><span class="cal-x">~12/16</span></div>
+                <div class="cal-it"><span class="cal-t">오라클 2분기 실적 — 매출 221억 달러(+38%)·클라우드 +80%</span><span class="tag info">실적</span><span class="cal-x">시간외 +4% · FCF -244억 달러</span></div>
+                <div class="cal-it"><span class="cal-t">코스피 5,131.24(+1.32%)·코스닥 734.17(+3.71%) 마감</span><span class="cal-x">보안 상한가 4곳 · 대한항공 52주 신고가</span></div>
+              </div>
+            </div>
+            <div class="cal-day past">
+              <div class="cal-d">12/15<em>화 · 완료</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">과기부·KISA 보안 AI(특파모) 사업설명회 1,200억</span><span class="tag calm">정책</span><span class="cal-x">14:00</span></div>
+                <div class="cal-it"><span class="cal-t">조선업 노사정 공동선언식</span><span class="cal-x">15:30 · 프레스센터</span></div>
+                <div class="cal-it"><span class="cal-t">금융위 전자금융거래법 시행령 국무회의</span><span class="cal-x">10:00</span></div>
+                <div class="cal-it"><span class="cal-t">‘모두의 AI’ 정식 출시 · 국민참여 부처 업무보고 시작</span></div>
+                <div class="cal-it"><span class="cal-t">미 BIS 양자·반도체 4개 기술 수출통제 발효</span><span class="tag warn">수출통제</span></div>
+                <div class="cal-it"><span class="cal-t">코스피 5,010.04(-2.36%)·코스닥 740.52(+0.86%) 마감</span><span class="cal-x">피지컬 AI 로봇·지역화폐 강세 · 항공 -7.29%</span></div>
+              </div>
+            </div>
+            <div class="cal-day past">
+              <div class="cal-d">12/16<em>수 · 완료</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">미·중 정상 트럼프-시진핑 마러라고 단독 만찬 — 중국 측 readout: 트럼프 “반도체 수출 확대 용의”·대만 현 총통 비지지, 반도체 협력 합의 (무역휴전 연장·희토류·미국 측 발표는 미확인)</span><span class="tag dday">결과</span><span class="cal-x">08:24~11:00 · 2시간 36분</span></div>
+                <div class="cal-it"><span class="cal-t">국가바이오혁신위원회 제2차 전체회의 — 2030년 거점 바이오 클러스터 최대 5곳·바이오데이터 AI 통합 플랫폼(GPU 2,500장)·K-뷰티 기초원료 국산화·규제개선 16건 의결</span><span class="tag calm">정책</span><span class="cal-x">14:00 · 한성숙 총리 주재</span></div>
+                <div class="cal-it"><span class="cal-t">외환건전성협의회 겸 MSCI 선진국지수 편입 추진 TF — 선도은행 평가서 주간 실적 제외·야간 3배 가중, 한은 원화국제결제망 내년 1월 18일 정식 가동·RFI-K 보고의무 유예</span><span class="tag calm">정책</span><span class="cal-x">10:00 · 보도 15:00</span></div>
+                <div class="cal-it"><span class="cal-t">과기정통부 AI반도체 미래기술컨퍼런스 · 국가전략기술 서밋</span><span class="tag calm">정책</span><span class="cal-x">10:00 / 10:30</span></div>
+                <div class="cal-it"><span class="cal-t">「전기사업법」·「분산에너지법」 시행령 시행 — 햇빛소득마을 전력망 우선접속</span><span class="tag calm">정책</span></div>
+                <div class="cal-it"><span class="cal-t">美 11월 소매판매</span><span class="tag info">지표</span><span class="cal-x">22:30</span></div>
+                <div class="cal-it"><span class="cal-t">배터리 232조 안보 조사 의견수렴 연방관보 게재</span><span class="tag calm">의견수렴</span><span class="cal-x">연방관보</span></div>
+                <div class="cal-it"><span class="cal-t">코스피 5,039.69(+0.59%)·코스닥 732.52(-1.08%) 마감</span><span class="cal-x">장중 -2.95% 낙폭 딛고 5,000선 사수 · 자율주행·지역화폐·방산보안 강세</span></div>
+                <div class="cal-it"><span class="cal-t">장 마감 후 공시 — SK하이닉스 20조 원 자사주 매입 종료(누적 20조 77억 원·76만 1,851주) · 우노머티리얼즈의 TS트릴리온 경영권 인수(305억 원·지분 약 51%) · HLB펩 120억 원 제3자배정 유증(계열사 전량 참여)</span><span class="tag dday">공시</span><span class="cal-x">17:14~17:26</span></div>
+              </div>
+            </div>
+            <div class="cal-day past">
+              <div class="cal-d">12/17<em>목 · 완료</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">美 상원 은행위 — 러트닉 상무장관 공개 청문회 (엔비디아 대중 우회·수출통제 지연)</span><span class="tag dday">결과</span><span class="cal-x">엔비디아 직접 밀수 가능성 낮게 평가 · 나스닥 +4.14%·엔비디아 +11.9%</span></div>
+                <div class="cal-it"><span class="cal-t">ECB · 영란은행 금리 결정</span><span class="tag warn">금리</span><span class="cal-x">22:15</span></div>
+                <div class="cal-it"><span class="cal-t">재경부 그린북(최근 경제동향)</span><span class="tag calm">정책</span></div>
+              </div>
+            </div>
+            <div class="cal-day past">
+              <div class="cal-d">12/18<em>금 · 완료</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">마이크론 FY27 1분기 실적 — 매출 $63.61B(예상 $62.12B)·조정 EPS $39.93, 2분기 가이던스 $68.0B로 예상 상회 · 2027년 HBM 완판</span><span class="tag dday">결과</span><span class="cal-x">한국 06:00 발표</span></div>
+                <div class="cal-it"><span class="cal-t">다비오 코스닥 신규 상장 — 다출처 데이터 융합 AI 데이터 인텔리전스 플랫폼 (공모가 10,000원 · 주선 대신증권)</span><span class="tag dday">신규 상장</span><span class="cal-x">첫 거래 개시</span></div>
+                <div class="cal-it"><span class="cal-t">일본은행(BOJ) 금리 결정 — 1.25%→1.50%(+0.25%p) 인상, 1995년 이후 31년 만의 최고</span><span class="tag dday">결과</span><span class="cal-x">11:53 발표 · 15:30 우에다 회견</span></div>
+                <div class="cal-it"><span class="cal-t">통계청 소비자물가(CPI) 개편</span><span class="tag calm">지표</span></div>
+              </div>
+            </div>
+            <div class="cal-day past">
+              <div class="cal-d">12/19<em>토 · 완료</em></div>
+              <div class="cal-items">
+                <div class="cal-it"><span class="cal-t">한미 정상회담(마러라고) — 핵잠·원자력 내년 초 실무협의 재개 · 조선 협력 가속, 안보협의·정보공유 재개 (88일 만의 4차 정상회담)</span><span class="tag dday">결과</span><span class="cal-x">한국 06:00 · 미 현지 12/18 16:00 · 위성락 실장 브리핑</span></div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 둘째 주 (지나간 주 · 접힘) -->
+        <details class="cal-week">
+          <summary class="cal-h">
+            <h3>12월 둘째 주</h3>
+            <span class="cal-rng">12/07 ~ 12/11</span>
+            <span class="tag info cal-st">지나간 주</span>
+            <svg class="cal-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="cal-flat">
+            <span class="flat"><b>美 11월 CPI</b> 발표</span>
+            <span class="flat"><b>12월 FOMC</b> 8~9일 · 기준금리 0.25%p 인상</span>
+            <span class="flat"><b>엔비디아 10-Q</b> 제출</span>
+            <span class="flat"><b>美 상원 CR</b> 임시예산안 통과</span>
+          </div>
+        </details>
       </div>
 
       <div class="note cal-note">
