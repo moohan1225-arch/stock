@@ -786,6 +786,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
           <a href="#flow">주별 흐름</a>
           <a href="#coin-rank">코인 랭킹</a>
           <a href="#coin-scan">코인 조정</a>
+          <a href="#us-rank">미장 랭킹</a>
         </div>
         <button class="theme-btn" id="themeToggle" type="button" aria-label="다크 모드 전환">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
@@ -798,13 +799,14 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       <div class="hero-left">
         <div class="eyebrow"><span class="live"></span>ARCHIVE · 지난 기록 보관함</div>
         <h1>지난 추천과 이슈·일정·흐름을 <em>날짜별로</em> 한곳에</h1>
-        <p>메인 화면에는 어제·오늘(최근 2거래일) 시간대별 추천 기록만 보이고, 그보다 앞선 기록은 이 페이지에 <b>날짜별 한 줄</b>로 묶여 쌓입니다. 12/14부터 오늘(12/23)까지 추천 기록 전부와 지난 주요 이슈 회차, 끝난 주의 정책 일정, 주별 테마 흐름, 그리고 메인 코인 탭에서 밀려난 <b>코인 60일선 위 조정(12/19~12/22 · 4일 · 12종목)</b>을 최근 순으로 정리했습니다. 코인 10점 랭킹은 메인에 최근 2일치만 쌓이고 2일이 지나면 이 페이지 <b>코인 랭킹 보관함</b>으로 옮겨집니다.</p>
+        <p>메인 화면에는 어제·오늘(최근 2거래일) 시간대별 추천 기록만 보이고, 그보다 앞선 기록은 이 페이지에 <b>날짜별 한 줄</b>로 묶여 쌓입니다. 12/14부터 오늘(12/23)까지 추천 기록 전부와 지난 주요 이슈 회차, 끝난 주의 정책 일정, 주별 테마 흐름, 그리고 메인 코인 탭에서 밀려난 <b>코인 60일선 위 조정(12/19~12/22 · 4일 · 12종목)</b>을 최근 순으로 정리했습니다. 코인 10점 랭킹은 메인에 최근 2일치만 쌓이고 2일이 지나면 이 페이지 <b>코인 랭킹 보관함</b>으로 옮겨집니다. 미장 10점 랭킹은 메인에 최근 1일치만 남기고 하루(1일)가 지나면 이 페이지 <b>미장 랭킹 보관함</b>으로 옮겨집니다.</p>
         <div class="hero-meta">
           <span class="chip"><span class="dot"></span>12/14 ~ 12/23 · 8일 · 72종목</span>
           <span class="chip">주요 이슈 30회차 기록</span>
           <span class="chip">지난 정책 일정 3일 · 주별 흐름 3주(최신순)</span>
           <span class="chip">코인 60일선 조정 4일 · 12종목</span>
           <span class="chip">코인 랭킹 2일 지난 회차부터 보관</span>
+          <span class="chip">미장 랭킹 1일 지난 회차부터 보관</span>
           <span class="chip">최신이 위 · 날짜별 묶음</span>
         </div>
       </div>
@@ -821,6 +823,7 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
     <a href="#flow"><b>05</b>주별 흐름</a>
     <a href="#coin-rank"><b>C1</b>코인 랭킹</a>
     <a href="#coin-scan"><b>C2</b>코인 조정</a>
+    <a href="#us-rank"><b>U1</b>미장 랭킹</a>
   </div>
 
   <main>
@@ -1734,6 +1737,27 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       </div>
       <p class="hist-cap">메인 코인 02에는 <b>가장 최근 하루치(1일치) · 최대 2종목</b>만 남기고, 날이 지난 날짜는 이곳으로 옮겨 보관합니다. 각 줄은 그날 09:30 스캔 당시 가격·등락률·거래대금과 60일선·26일 기준선 이격, 파동·수급 한 줄 설명입니다.</p>
       <div class="hist-foot"><a class="hist-more" href="index.html#coin-scan">오늘 60일선 조정 보기 →</a></div>
+    </section>
+
+    <!-- 지난 기록 · 미장 10점 랭킹 (메인에서 1일이 지난 회차부터) -->
+    <section class="sec" id="us-rank">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">U1</span>
+          <h2>미장 10점 랭킹 보관함 · 날짜별 통합</h2>
+          <span class="hint">1일 지난 회차부터 · 그날 TOP 3에 든 종목을 중복 없이 한 줄로 · 점수는 그날 최고점</span>
+        </div>
+        <span class="sec-aside">이관 대기 · 최근 1일은 메인</span>
+      </div>
+      <div class="card hist">
+        <!-- US-RANK-HISTORY-DAY: 국장 01·코인 01 보관함(#rank·#coin-rank)과 같은 형식. 메인 미장 02 '시간대별 추천 기록'(US-HISTORY)에서
+             하루(1일)가 지난 날짜 행을 그날 TOP 3 기준으로 중복 없이 한 줄로 옮긴다 — 점수는 그날 최고점('9.0점'),
+             2회 이상이면 '9.0점 · 2회'로 적고 가격·등락률은 가장 최근 회차 값. 정렬은 점수 내림차순 → 등장 횟수 순.
+             .h-slots 줄에 기록 시간대와 종목 수를 갱신하고, 새 날짜는 맨 위에 하루 1행으로 추가한다. -->
+        <div class="hist-empty">아직 1일이 지나 옮겨 온 미장 랭킹 기록이 없습니다.<br>메인 02에는 12/24 00:12 회차가 있고, 1일 이내인 직전 12/23 23:45 회차가 메인 02 '시간대별 추천 기록'에 남아 있어 지금은 이관 대기 상태입니다. 하루(1일)가 지나면 이곳에 <b>날짜별 한 줄</b>로 쌓입니다.</div>
+      </div>
+      <p class="hist-cap">미장 10점 랭킹 TOP 3는 메인 미장 02의 '시간대별 추천 기록'에 최근 1일치만 쌓이고, 하루(1일)가 지난 날짜는 이 보관함에 <b>날짜별 한 줄</b>로 합쳐집니다. 점수는 그날 최고 점수, 뒤의 숫자는 그날 등장한 횟수입니다.</p>
+      <div class="hist-foot"><a class="hist-more" href="index.html#us-picks">메인 미장 랭킹 보기 →</a></div>
     </section>
   </main>
 </div>
