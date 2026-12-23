@@ -1,5 +1,6 @@
 // stock-market-proxy — 네이버 증권 실시간 지수 중계 + 조용한 방문자 집계(비공개 통계) + 한국투자증권 OpenAPI 중계.
 //   GET  /        실시간 시세 JSON (홈페이지 지수 영역)
+//   GET  /stocks?codes=034020,083650  국내주식 실시간 시세 JSON (정책일정주 카드 — 네이버 polling 중계)
 //   POST /visit   방문 1회 기록 (하루 1명·IP+UA 해시 중복 방지, 방문자 수치 미반환)
 //   GET  /stats   관리자 키(STATS_ADMIN_KEY)가 일치할 때만 오늘·누적·최근 14일 기록 반환
 //   GET·POST /kis/*  한국투자증권 OpenAPI(openapi.koreainvestment.com:9443) 중계 — X-Proxy-Key(STATS_ADMIN_KEY) 일치 시에만
@@ -156,6 +157,84 @@ function dateTimeKst(d, pad) {
   );
 }
 
+// GET /stocks?codes=034020,083650 — 네이버 실시간 국내주식 시세 중계(공개 CORS).
+//   종목코드는 숫자/영문 6자리만 허용하고, 응답은 { stocks: [{ code, name, price, ratio, dir, status, tradedAt }] }.
+async function handleStocks(request) {
+  const cors = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  };
+  if (request.method !== 'GET') {
+    return jsonResponse({ error: 'method_not_allowed' }, 405, { ...cors, Allow: 'GET, OPTIONS' });
+  }
+
+  const url = new URL(request.url);
+  const codes = [];
+  for (const raw of (url.searchParams.get('codes') || '').split(',')) {
+    const c = raw.trim();
+    if (/^[0-9A-Za-z]{6}$/.test(c) && !codes.includes(c)) codes.push(c);
+  }
+  if (!codes.length) {
+    return jsonResponse({ error: 'invalid_codes' }, 400, { ...cors, 'Cache-Control': 'no-store' });
+  }
+  if (codes.length > 40) {
+    return jsonResponse({ error: 'too_many_codes' }, 400, { ...cors, 'Cache-Control': 'no-store' });
+  }
+
+  try {
+    const upstream = await fetch(
+      'https://polling.finance.naver.com/api/realtime/domestic/stock/' + codes.join(','),
+      {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; sameform-board/1.0)',
+          'Accept': 'application/json',
+          'Referer': 'https://m.stock.naver.com/',
+        },
+      }
+    );
+    if (!upstream.ok) throw new Error('naver HTTP ' + upstream.status);
+    const data = await upstream.json();
+
+    const byCode = new Map();
+    for (const d of (data && data.datas) || []) {
+      const code = String(d.itemCode || d.symbolCode || '').trim();
+      if (!code) continue;
+      const ratioRaw = parseFloat(
+        String(d.fluctuationsRatio == null ? '0' : d.fluctuationsRatio).replace(/[%,]/g, '')
+      ) || 0;
+      byCode.set(code, {
+        code,
+        name: String(d.stockName || '').trim(),
+        price: String(d.closePrice || '').trim(),
+        ratio: ratioRaw.toFixed(2),
+        dir: ratioRaw > 0 ? 'up' : ratioRaw < 0 ? 'down' : 'flat',
+        status: String(d.marketStatus || '').toUpperCase() || '—',
+        tradedAt: d.localTradedAt || null,
+      });
+    }
+
+    const now = new Date(Date.now() + KST_OFFSET_MS);
+    const pad = (n) => String(n).padStart(2, '0');
+    const stamp =
+      pad(now.getUTCMonth() + 1) + '/' + pad(now.getUTCDate()) + ' ' +
+      pad(now.getUTCHours()) + ':' + pad(now.getUTCMinutes()) + ':' + pad(now.getUTCSeconds()) +
+      ' 실시간';
+
+    return jsonResponse(
+      {
+        stamp,
+        generatedAt: new Date().toISOString(),
+        source: '네이버 증권 실시간 (Cloudflare Worker)',
+        stocks: codes.map((c) => byCode.get(c)).filter(Boolean),
+      },
+      200,
+      { ...cors, 'Cache-Control': 'public, max-age=10' }
+    );
+  } catch (e) {
+    return jsonResponse({ error: String(e) }, 502, { ...cors, 'Cache-Control': 'no-store' });
+  }
+}
+
 // /kis/* — 한국투자증권 OpenAPI(9443) 중계. X-Proxy-Key 헤더가 STATS_ADMIN_KEY 와 일치할 때만 통과한다.
 async function handleKisProxy(request, env) {
   if (request.method !== 'GET' && request.method !== 'POST') {
@@ -232,6 +311,7 @@ export default {
 
     if (url.pathname === '/visit') return handleVisit(request, env);
     if (url.pathname === '/stats') return handleStats(request, env);
+    if (url.pathname === '/stocks') return handleStocks(request);
     if (url.pathname.startsWith('/kis/')) return handleKisProxy(request, env);
 
     const h = {
