@@ -261,6 +261,43 @@ html[data-theme="dark"] .e-rel-list .sp.caut{color:#FCD34D}
 .e-prev li::before{content:"·";flex:0 0 auto;color:var(--muted)}
 .e-prev b{font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
 
+/* ── 코인 보관함 — 코인 60일선 위 조정(.rank.coin-rank) ── */
+.coin-rank .rank-row{grid-template-columns:26px minmax(0,1fr) auto;gap:2px 14px;padding:12px 18px 12px 14px;align-items:center}
+.coin-rank .rk-no{grid-column:1;grid-row:1;align-self:center}
+.coin-rank .rk-body{grid-column:2;grid-row:1;align-self:center}
+.coin-rank .rk-quote{grid-column:3;grid-row:1;align-self:center}
+.coin-rank .ck-meta{grid-column:3;grid-row:2;align-self:start;justify-content:flex-end;margin-top:1px}
+.coin-rank .rk-why{grid-column:2 / 4;grid-row:3;margin-top:6px;font-size:12.3px;line-height:1.5}
+.coin-rank .rk-ch:not(.up):not(.down){color:var(--ink)}
+.coin-rank .ck-day{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 18px 9px 16px;background:var(--paper);border-top:1px solid var(--line-soft);font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+.coin-rank .ck-day:first-child{border-top:0}
+.coin-rank .ck-day b{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.coin-rank .ck-day em{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+.coin-rank .ck-day + .rank-row{border-top:0}
+.ck-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:4px}
+.ck-chip{display:inline-flex;align-items:baseline;gap:4px;font-size:10.5px;font-weight:500;color:var(--muted);background:transparent;border-radius:0;padding:0;white-space:nowrap;line-height:1.5}
+.ck-chip b{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink);letter-spacing:-.02em}
+.ck-chip i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.ck-dot{color:var(--muted);font-size:10.5px;line-height:1.5}
+.hist-empty{padding:20px 18px;font-size:12.3px;color:var(--muted);line-height:1.65;text-align:center}
+@media (max-width:760px){
+  .coin-rank .rank-row{grid-template-columns:22px minmax(0,1fr);gap:3px 10px;padding:11px 15px 12px 12px;align-items:start}
+  .coin-rank .rk-no{grid-column:1;grid-row:1;align-self:start;padding-top:1px}
+  .coin-rank .rk-body{grid-column:2;grid-row:1;align-self:start}
+  .coin-rank .rk-quote{grid-column:2;grid-row:2;justify-content:flex-start;text-align:left;margin-top:3px}
+  .coin-rank .ck-meta{grid-column:2;grid-row:3;justify-content:flex-start;margin-top:1px;gap:2px 5px}
+  .coin-rank .rk-why{grid-column:2;grid-row:4;margin-top:4px}
+  .coin-rank .ck-day{padding:8px 15px 8px 12px}
+}
+@media (max-width:560px){
+  .coin-rank .rk-nm{font-size:15.5px}
+  .coin-rank .rk-why{font-size:11.8px}
+  .ck-chip{font-size:10px;gap:3px}
+  .ck-chip b{font-size:10.5px}
+  .ck-chip i{font-size:9.5px}
+  .ck-dot{font-size:10px}
+}
+
 /* themes */
 .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .theme{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 19px;position:relative;overflow:hidden;display:flex;flex-direction:column}
@@ -747,6 +784,8 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
           <a href="#issues">이슈·뉴스</a>
           <a href="#policy">정책·일정</a>
           <a href="#flow">주별 흐름</a>
+          <a href="#coin-rank">코인 랭킹</a>
+          <a href="#coin-scan">코인 조정</a>
         </div>
         <button class="theme-btn" id="themeToggle" type="button" aria-label="다크 모드 전환">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
@@ -759,11 +798,13 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
       <div class="hero-left">
         <div class="eyebrow"><span class="live"></span>ARCHIVE · 지난 기록 보관함</div>
         <h1>지난 추천과 이슈·일정·흐름을 <em>날짜별로</em> 한곳에</h1>
-        <p>메인 화면에는 어제·오늘(최근 2거래일) 시간대별 추천 기록만 보이고, 그보다 앞선 기록은 이 페이지에 <b>날짜별 한 줄</b>로 묶여 쌓입니다. 12/14부터 오늘(12/23)까지 추천 기록 전부와 지난 주요 이슈 회차, 끝난 주의 정책 일정, 그리고 이번 주까지 포함한 주별 테마 흐름을 <b>최근 주부터 역순</b>으로 정리했습니다.</p>
+        <p>메인 화면에는 어제·오늘(최근 2거래일) 시간대별 추천 기록만 보이고, 그보다 앞선 기록은 이 페이지에 <b>날짜별 한 줄</b>로 묶여 쌓입니다. 12/14부터 오늘(12/23)까지 추천 기록 전부와 지난 주요 이슈 회차, 끝난 주의 정책 일정, 주별 테마 흐름, 그리고 메인 코인 탭에서 밀려난 <b>코인 60일선 위 조정(12/19~12/22 · 4일 · 12종목)</b>을 최근 순으로 정리했습니다. 코인 10점 랭킹은 메인에 최근 2일치만 쌓이고 2일이 지나면 이 페이지 <b>코인 랭킹 보관함</b>으로 옮겨집니다.</p>
         <div class="hero-meta">
           <span class="chip"><span class="dot"></span>12/14 ~ 12/23 · 8일 · 72종목</span>
           <span class="chip">주요 이슈 30회차 기록</span>
           <span class="chip">지난 정책 일정 3일 · 주별 흐름 3주(최신순)</span>
+          <span class="chip">코인 60일선 조정 4일 · 12종목</span>
+          <span class="chip">코인 랭킹 2일 지난 회차부터 보관</span>
           <span class="chip">최신이 위 · 날짜별 묶음</span>
         </div>
       </div>
@@ -778,6 +819,8 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
     <a href="#policy"><b>02</b>정책 · 일정</a>
     <a href="#issues"><b>03</b>이슈 · 뉴스</a>
     <a href="#flow"><b>05</b>주별 흐름</a>
+    <a href="#coin-rank"><b>C1</b>코인 랭킹</a>
+    <a href="#coin-scan"><b>C2</b>코인 조정</a>
   </div>
 
   <main>
@@ -1395,6 +1438,302 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
 
       <p class="hist-cap">요일별 주도 테마는 매주 금요일 장 마감 뒤 쇼츠로 정리한 표를 그대로 옮긴 것입니다. <b>최근 주부터 과거 순(역순)</b>으로 쌓이며, 이번 주(12/14 ~ 12/18)까지 포함해 3주 · 15거래일을 한곳에 모았습니다. 메인 05에는 이번 주만 보입니다.</p>
       <div class="hist-foot"><a class="hist-more" href="index.html#weekly">이번 주 흐름 보기 →</a></div>
+    </section>
+
+    <!-- 지난 기록 · 코인 10점 랭킹 (메인에서 2일이 지난 회차부터) -->
+    <section class="sec" id="coin-rank">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">C1</span>
+          <h2>코인 10점 랭킹 보관함 · 날짜별 통합</h2>
+          <span class="hint">2일 지난 회차부터 · 그날 TOP 3에 든 코인을 중복 없이 한 줄로 · 점수는 그날 최고점</span>
+        </div>
+        <span class="sec-aside">이관 대기 · 최근 2일은 메인</span>
+      </div>
+      <div class="card hist">
+        <!-- COIN-RANK-HISTORY-DAY: 국장 01 추천 기록 보관함(#rank)과 같은 형식. 메인 코인 01 '시간대별 추천 기록'에서
+             2일이 지난 날짜 행을 그날 TOP 3 기준으로 중복 없이 한 줄로 옮긴다 — 점수는 그날 최고점('8.3점'),
+             2회 이상이면 '8.3점 · 2회'로 적고 가격·등락률은 가장 최근 회차 값. 정렬은 점수 내림차순 → 등장 횟수 순.
+             .h-slots 줄에 기록 시간대와 코인 수를 갱신하고, 새 날짜는 맨 위에 하루 1행으로 추가한다. -->
+        <div class="hist-empty">아직 2일이 지나 옮겨 온 코인 랭킹 기록이 없습니다.<br>메인 01의 최근 2일 기록(12/23 16:27 · 20:05, TOP 3)이 2일 지나면 이곳에 <b>날짜별 한 줄</b>로 쌓입니다.</div>
+      </div>
+      <p class="hist-cap">코인 10점 랭킹 TOP 3는 메인 코인 01의 '시간대별 추천 기록'에 최근 2일치만 쌓이고, 2일이 지난 날짜는 이 보관함에 <b>날짜별 한 줄</b>로 합쳐집니다. 점수는 그날 최고 점수, 뒤의 숫자는 그날 등장한 횟수입니다.</p>
+      <div class="hist-foot"><a class="hist-more" href="index.html#coin-picks">메인 코인 랭킹 보기 →</a></div>
+    </section>
+
+    <!-- 지난 기록 · 코인 60일선 위 조정 -->
+    <section class="sec" id="coin-scan">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">C2</span>
+          <h2>코인 60일선 위 조정 보관함</h2>
+          <span class="hint">12/19 ~ 12/22 · 4일 · 그날 추린 종목 그대로 · 최신이 위</span>
+        </div>
+        <span class="sec-aside">4일 · 12종목</span>
+      </div>
+      <div class="rank coin-rank">
+          <div class="ck-day"><b>2026.12.22 (화) 09:30 기준</b></div>
+
+          <article class="rank-row top">
+            <div class="rk-no">1</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">알고랜드</span>
+                <span class="rk-code">KRW-ALGO</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">131원</span>
+              <span class="rk-ch">0.00%</span>
+              <span class="rk-vol">24h 57.3억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+4.6%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>-11.5%</b></span>
+            </div>
+            <p class="rk-why">60일선 위에서 고점 대비 눌리며 단기 바닥 다지기.</p>
+          </article>
+
+          <article class="rank-row">
+            <div class="rk-no">2</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">너보스</span>
+                <span class="rk-code">KRW-CKB</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">1.66원</span>
+              <span class="rk-ch down">-2.35%</span>
+              <span class="rk-vol">24h 37.2억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+10.9%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>-16.2%</b></span>
+            </div>
+            <p class="rk-why">60일선 위 조정 이어지며 반등 자리 탐색.</p>
+          </article>
+
+          <article class="rank-row">
+            <div class="rk-no">3</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">문버드</span>
+                <span class="rk-code">KRW-BIRB</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">120원</span>
+              <span class="rk-ch">0.00%</span>
+              <span class="rk-vol">24h 19.4억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+27.4%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>+30.2%</b></span>
+            </div>
+            <p class="rk-why">60일선 위 양·음봉 교차하며 얕은 눌림(-5.5%) 유지.</p>
+          </article>
+
+          <article class="rank-row">
+            <div class="rk-no">4</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">센티언트</span>
+                <span class="rk-code">KRW-SENT</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">33.8원</span>
+              <span class="rk-ch down">-0.88%</span>
+              <span class="rk-vol">24h 12.1억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+15.9%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>+4.0%</b></span>
+            </div>
+            <p class="rk-why">최근 6일 3양봉·3음봉 교차하며 정석 눌림(-12.2%) 진행.</p>
+          </article>
+
+          <article class="rank-row">
+            <div class="rk-no">5</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">콘크리트</span>
+                <span class="rk-code">KRW-CT</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">204원</span>
+              <span class="rk-ch down">-0.97%</span>
+              <span class="rk-vol">24h 11.8억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+11.9%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>+14.0%</b></span>
+            </div>
+            <p class="rk-why">60일선·기준선 위에서 -4.2% 완만한 횡보 조정.</p>
+          </article>
+
+          <div class="ck-day"><b>2026.12.21 (월) 09:30 기준</b></div>
+
+          <article class="rank-row top">
+            <div class="rk-no">1</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">알고랜드</span>
+                <span class="rk-code">KRW-ALGO</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">147원</span>
+              <span class="rk-ch up">+2.08%</span>
+              <span class="rk-vol">24h 75.9억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+16.9%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>-0.7%</b></span>
+            </div>
+            <p class="rk-why">60일선 위 안착 후 기준선 부근에서 양·음봉 교차하며 재안착 시도.</p>
+          </article>
+
+          <article class="rank-row">
+            <div class="rk-no">2</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">너보스</span>
+                <span class="rk-code">KRW-CKB</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">1.92원</span>
+              <span class="rk-ch up">+1.05%</span>
+              <span class="rk-vol">24h 39.6억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+27.4%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>-3.0%</b></span>
+            </div>
+            <p class="rk-why">60일선 위 고점 대비 -8.6% 눌린 뒤 26일 기준선 부근에서 바닥 다지기.</p>
+          </article>
+
+          <article class="rank-row">
+            <div class="rk-no">3</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">문버드</span>
+                <span class="rk-code">KRW-BIRB</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">116원</span>
+              <span class="rk-ch down">-0.85%</span>
+              <span class="rk-vol">24h 35.4억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+23.6%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>+25.9%</b></span>
+            </div>
+            <p class="rk-why">60일선·기준선 위에서 양·음봉 섞이며 고점 대비 -8.7% 숨고르기.</p>
+          </article>
+
+          <div class="ck-day"><b>2026.12.20 (일) 09:30 기준</b></div>
+
+          <article class="rank-row top">
+            <div class="rk-no">1</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">헤이엘사</span>
+                <span class="rk-code">KRW-ELSA</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">141원</span>
+              <span class="rk-ch">0.0%</span>
+              <span class="rk-vol">24h 10.4억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+22.7%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>+5.6%</b></span>
+            </div>
+            <p class="rk-why">60일선 위 장기 안착 후 거래량 감소 속 양·음봉 교차 눌림, 기준선 상단 지지.</p>
+          </article>
+
+          <article class="rank-row">
+            <div class="rk-no">2</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">알고랜드</span>
+                <span class="rk-code">KRW-ALGO</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">142원</span>
+              <span class="rk-ch">0.0%</span>
+              <span class="rk-vol">24h 34.6억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+13.0%</b></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>-3.7%</b></span>
+            </div>
+            <p class="rk-why">60일선 돌파 파동 후 대금 34.6억 유지하며 기준선 부근 눌림 조정.</p>
+          </article>
+
+          <div class="ck-day"><b>2026.12.19 (토)</b><em>20:42 KST 기준</em></div>
+
+          <article class="rank-row top">
+            <div class="rk-no">1</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">인튜이션</span>
+                <span class="rk-code">KRW-TRUST</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">104원</span>
+              <span class="rk-ch up">+15.30%</span>
+              <span class="rk-vol">24h 88.9억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+37.9%</b> <i>(75.4원)</i></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>+19.8%</b> <i>(86.8원)</i></span>
+            </div>
+            <p class="rk-why">60일선 위 급등 파동 후 거래량 축소되며 기준선 부근 저점 다지기.</p>
+          </article>
+
+          <article class="rank-row">
+            <div class="rk-no">2</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">알고랜드</span>
+                <span class="rk-code">KRW-ALGO</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">144원</span>
+              <span class="rk-ch up">+1.41%</span>
+              <span class="rk-vol">24h 41.1억</span>
+            </div>
+            <div class="ck-meta">
+              <span class="ck-chip">60일선 <b>+14.5%</b> <i>(125.8원)</i></span>
+              <span class="ck-dot" aria-hidden="true">·</span>
+              <span class="ck-chip">26일 기준선 <b>-2.4%</b> <i>(147.5원)</i></span>
+            </div>
+            <p class="rk-why">60일선 돌파 후 대금 41.1억 유지 속 기준선 부근 횡보 눌림.</p>
+          </article>
+      </div>
+      <p class="hist-cap">메인 코인 02에는 <b>가장 최근 하루치(1일치) · 최대 2종목</b>만 남기고, 날이 지난 날짜는 이곳으로 옮겨 보관합니다. 각 줄은 그날 09:30 스캔 당시 가격·등락률·거래대금과 60일선·26일 기준선 이격, 파동·수급 한 줄 설명입니다.</p>
+      <div class="hist-foot"><a class="hist-more" href="index.html#coin-scan">오늘 60일선 조정 보기 →</a></div>
     </section>
   </main>
 </div>
