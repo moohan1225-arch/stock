@@ -2388,15 +2388,15 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
   <div class="mkt-panel" id="panel-coin" data-market-panel="coin" hidden>
     <div class="mkt-other">
 
-      <!-- 01 오늘의 코인 추천 · 10점 랭킹 TOP 3 — 업비트 원화 마켓 296종목 전수 스캔(유의종목·스테이블코인 제외) -->
+      <!-- 01 오늘의 코인 추천 · 10점 랭킹 TOP 3 -->
       <section class="sec sec-first" id="coin-picks">
         <div class="sec-head">
           <div class="sec-title has-time">
             <span class="sec-num">01</span>
             <h2>오늘의 코인 추천 · 10점 랭킹 TOP 3</h2>
-            <span class="hint sec-time">2026.12.23 20:05 기준</span>
+            <span class="hint sec-time">2026.12.24 09:44 기준</span>
           </div>
-          <span class="sec-aside">2026.12.23 20:05 KST · 3종목</span>
+          <span class="sec-aside">2026.12.24 09:44 KST · 3종목</span>
         </div>
 
         <!-- COIN-TOP3:START — 업비트 전체 10점 랭킹 갱신 때 이 주석부터 COIN-TOP3:END까지 통째로 교체.
@@ -2409,20 +2409,36 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
             <div class="rk-no">1</div>
             <div class="rk-body">
               <div class="rk-line">
-                <span class="rk-nm">칠리즈</span>
-                <span class="rk-code">KRW-CHZ</span>
+                <span class="rk-nm">크레딧코인</span>
+                <span class="rk-code">KRW-CTC</span>
               </div>
             </div>
             <div class="rk-quote">
-              <span class="rk-px">9.54원</span>
-              <span class="rk-ch up">+10.80%</span>
-              <span class="rk-vol">24h 194.5억</span>
+              <span class="rk-px">92.8원</span>
+              <span class="rk-ch up">+21.78%</span>
+              <span class="rk-vol">24h 73.9억</span>
             </div>
-            <div class="rk-sc"><b>8.1</b><span>점</span></div>
+            <div class="rk-sc"><b>9.5</b><span>점</span></div>
           </article>
 
           <article class="rank-row">
             <div class="rk-no">2</div>
+            <div class="rk-body">
+              <div class="rk-line">
+                <span class="rk-nm">베니스토큰</span>
+                <span class="rk-code">KRW-VVV</span>
+              </div>
+            </div>
+            <div class="rk-quote">
+              <span class="rk-px">44,000원</span>
+              <span class="rk-ch up">+0.62%</span>
+              <span class="rk-vol">24h 22.3억</span>
+            </div>
+            <div class="rk-sc"><b>7.2</b><span>점</span></div>
+          </article>
+
+          <article class="rank-row">
+            <div class="rk-no">3</div>
             <div class="rk-body">
               <div class="rk-line">
                 <span class="rk-nm">블록스트리트</span>
@@ -2430,34 +2446,18 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
               </div>
             </div>
             <div class="rk-quote">
-              <span class="rk-px">87.10원</span>
-              <span class="rk-ch up">+7.40%</span>
-              <span class="rk-vol">24h 69.1억</span>
+              <span class="rk-px">88.9원</span>
+              <span class="rk-ch up">+1.48%</span>
+              <span class="rk-vol">24h 129.6억</span>
             </div>
-            <div class="rk-sc"><b>8.1</b><span>점</span></div>
-          </article>
-
-          <article class="rank-row">
-            <div class="rk-no">3</div>
-            <div class="rk-body">
-              <div class="rk-line">
-                <span class="rk-nm">월드리버티파이낸셜</span>
-                <span class="rk-code">KRW-WLFI</span>
-              </div>
-            </div>
-            <div class="rk-quote">
-              <span class="rk-px">9.46원</span>
-              <span class="rk-ch up">+8.74%</span>
-              <span class="rk-vol">24h 89.2억</span>
-            </div>
-            <div class="rk-sc"><b>6.6</b><span>점</span></div>
+            <div class="rk-sc"><b>6.7</b><span>점</span></div>
           </article>
 
         </div>
         <!-- COIN-TOP3:END -->
         <div class="sub-head">
           <h3>시간대별 추천 기록</h3>
-          <span id="coinHistMeta" data-hist-meta>12/23 · 1개 시간대 · 최근 2일 · 최신이 위</span>
+          <span id="coinHistMeta" data-hist-meta>12/23 · 2개 시간대 · 최근 2거래일 · 최신이 위</span>
           <i class="line"></i>
         </div>
 
@@ -2466,6 +2466,14 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
                중복 금지: 메인 TOP 3에 표시 중인 최신 회차는 이 기록에 넣지 않고, 다음 회차가 올 때 직전 메인 회차를 아래로 내린다.
                기존 기록은 지우지 않는다. 메인에는 최근 2일(오늘·어제) 기록만 남기고, 2일이 지난 날짜는 archive.html#coin-rank에
                날짜별 1행(그날 최고점·등장 횟수 통합)으로 옮긴다 — 국장 01 추천 기록 보관함(#rank)과 같은 형식. -->
+          <div class="h-row" data-date="2026-12-23">
+            <div class="h-time">20:05<em>12/23 (수) · 10점 랭킹 TOP 3</em></div>
+            <div class="h-items">
+              <span class="h-item"><span class="h-rk">1</span><span class="h-nm">칠리즈</span><span class="h-px">9.54원</span><span class="h-ch up">+10.80%</span><span class="h-sc">8.1점</span></span>
+              <span class="h-item"><span class="h-rk">2</span><span class="h-nm">블록스트리트</span><span class="h-px">87.10원</span><span class="h-ch up">+7.40%</span><span class="h-sc">8.1점</span></span>
+              <span class="h-item"><span class="h-rk">3</span><span class="h-nm">월드리버티파이낸셜</span><span class="h-px">9.46원</span><span class="h-ch up">+8.74%</span><span class="h-sc">6.6점</span></span>
+            </div>
+          </div>
           <div class="h-row" data-date="2026-12-23">
             <div class="h-time">16:27<em>12/23 (수) · 10점 랭킹 TOP 3</em></div>
             <div class="h-items">
