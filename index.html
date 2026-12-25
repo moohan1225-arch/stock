@@ -936,7 +936,7 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
 }
 </style>
 <script>/* 미장·코인 탭 해시(#us·#coin)로 바로 들어올 때 상단 코스피 전광판이 잠깐 보이지 않도록 첫 페인트 전에 탭 상태를 정한다. */
-(function(){var h=(location.hash||'').replace('#','').toLowerCase();if(h==='us'||h==='coin')document.documentElement.setAttribute('data-market-tab',h);})();
+(function(){var h=(location.hash||'').replace('#','').toLowerCase();var m=(h==='us'||h.indexOf('us-')===0)?'us':((h==='coin'||h.indexOf('coin-')===0)?'coin':'');if(m)document.documentElement.setAttribute('data-market-tab',m);})();
 </script>
 </head>
 <body>
@@ -2831,15 +2831,35 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
       clearHash();show(tabs[n].dataset.market,{scroll:false});
     });
   });
-  // 초기 활성 탭: URL 해시가 정확히 #us 또는 #coin 일 때만 그 탭, 그 외(기본 주소·#kr·기타 해시)는 무조건 국장(kr).
+  // 초기 활성 탭: 해시가 #us·#us-*(미장 섹션)면 미장, #coin·#coin-*(코인 섹션)이면 코인, 그 외(기본 주소·#kr·기타 해시)는 국장(kr).
+  function marketForHash(h){
+    if(h==='us'||h.indexOf('us-')===0) return 'us';
+    if(h==='coin'||h.indexOf('coin-')===0) return 'coin';
+    return 'kr';
+  }
   function fromHash(){
     var h=(location.hash||'').replace('#','').toLowerCase();
-    if(h==='us'||h==='coin'){show(h);return;}
-    show('kr');
+    var key=marketForHash(h);
+    show(key);
+    // 숨겨진 패널 안의 섹션(#coin-picks·#coin-scan·#us-picks)으로 들어오면 브라우저가 먼저 내려가지 못하므로, 탭을 켠 뒤 그 섹션으로 이동한다.
+    if(key!=='kr'&&h){
+      requestAnimationFrame(function(){
+        var el=document.getElementById(h);
+        if(el&&!el.hidden) el.scrollIntoView({block:'start'});
+      });
+    }
   }
   window.addEventListener('hashchange',fromHash);
   window.addEventListener('pageshow',function(e){ if(e.persisted) fromHash(); });
   fromHash();
+  // 보관함(archive.html)으로 가는 링크는 출발한 시장 탭을 ?from=coin·?from=us 로 남긴다 — 보관함의 '메인으로 돌아가기'가 그 탭으로 돌아오도록.
+  [].slice.call(document.querySelectorAll('a[href^="archive.html"]')).forEach(function(a){
+    var panel=a.closest?a.closest('[data-market-panel]'):null;
+    var mk=panel?panel.getAttribute('data-market-panel'):'';
+    if(mk!=='us'&&mk!=='coin') return;
+    var raw=a.getAttribute('href');
+    if(raw.indexOf('?')<0) a.setAttribute('href',raw.replace('archive.html','archive.html?from='+mk));
+  });
 })();
 </script>
 <script>

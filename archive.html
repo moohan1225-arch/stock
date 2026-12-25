@@ -1941,6 +1941,35 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
 })();
 </script>
 
+<script>
+/* 메인으로 돌아가기 — 코인·미장 탭에서 보관함으로 들어왔으면 그 탭으로 돌아간다.
+   ?from=coin|us 를 먼저 보고, 없으면 해시(#coin-rank·#coin-scan·#us-rank 등)로 출발 시장을 판정한다. */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('a[href]')).filter(function(a){
+    var h=a.getAttribute('href');
+    return h==='index.html'&&a.textContent.indexOf('메인으로 돌아가기')>=0;
+  });
+  if(!links.length) return;
+  function fromQuery(){
+    var m=/[?&]from=(coin|us)(?:&|$)/.exec(location.search||'');
+    return m?m[1]:'';
+  }
+  function fromHash(){
+    var h=(location.hash||'').replace('#','').toLowerCase();
+    if(h==='us'||h.indexOf('us-')===0) return 'us';
+    if(h==='coin'||h.indexOf('coin-')===0) return 'coin';
+    return '';
+  }
+  function apply(){
+    var m=fromQuery()||fromHash();
+    var target=m==='us'?'index.html#us':(m==='coin'?'index.html#coin':'index.html');
+    links.forEach(function(a){ a.setAttribute('href',target); });
+  }
+  apply();
+  window.addEventListener('hashchange',apply);
+})();
+</script>
+
 <!-- 방문 기록 — 하루 한 번, 조용히 Worker에 익명 방문을 알린다(화면 표시 없음, 실패해도 무시). -->
 <script>
 (function(){
