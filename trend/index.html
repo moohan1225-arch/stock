@@ -3,30 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WORLD TREND BRIEFING — 세상을 읽는 5가지 흐름</title>
-  <meta name="description" content="미국·중국·한국 신기술과 소비·생활 변화를 매주 화·토 정리하는 에디토리얼 트렌드 브리핑 아카이브" />
+  <title>세상 트렌드 5선</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF9F6;
-      --paper: #FFFFFF;
-      --ink: #18181B;
-      --muted: #52525B;
-      --subtle: #71717A;
-      --border: #E4E4E7;
-      --border-strong: #18181B;
-      --accent: #C2410C;
-      --accent-soft: #FFF7ED;
-      --indigo: #3730A3;
-      --indigo-soft: #EEF2FF;
-      --green: #15803D;
-      --green-soft: #F0FDF4;
-      --plum: #7E22CE;
-      --plum-soft: #FAF5FF;
-      --teal: #0F766E;
-      --teal-soft: #F0FDFA;
+      --bg: #F3F4F6;
+      --card: #FFFFFF;
+      --text: #111827;
+      --sub: #4B5563;
+      --muted: #6B7280;
+      --line: #E5E7EB;
+      --blue: #2563EB;
+      --blue-bg: #EFF6FF;
+      --red: #DC2626;
+      --red-bg: #FEF2F2;
+      --green: #16A34A;
+      --green-bg: #F0FDF4;
+      --purple: #7C3AED;
+      --purple-bg: #F5F3FF;
+      --teal: #0D9488;
+      --teal-bg: #F0FDFA;
     }
 
     * { box-sizing: border-box; }
@@ -34,410 +32,259 @@
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 980px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 20px 16px 56px;
     }
 
-    /* Editorial Masthead */
-    .masthead {
-      border-top: 3px solid var(--border-strong);
-      border-bottom: 1px solid var(--border);
-      padding: 22px 0 18px;
-      margin-bottom: 24px;
-    }
-
-    .masthead-top {
+    /* Simple Top Header */
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
       flex-wrap: wrap;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--subtle);
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .masthead-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    h1.brand {
-      margin: 0 0 6px;
-      font-family: 'Noto Serif KR', Georgia, serif;
-      font-size: clamp(28px, 4.5vw, 40px);
+    .top-title {
+      margin: 0;
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.2;
     }
 
-    .subtitle {
-      margin: 0;
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    /* Radar / Summary Strip */
-    .radar-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .radar-cell {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .radar-label {
-      font-size: 11px;
+    .top-date {
+      font-size: 13px;
       font-weight: 600;
-      color: var(--subtle);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 5px 11px;
+      border-radius: 999px;
     }
 
-    .radar-val {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* Controls: Category Filter & Search */
+    /* Filter Chips & Search */
     .controls {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 26px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .filter-btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--muted);
-      padding: 7px 13px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--sub);
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
     }
 
     .filter-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
+      background: var(--text);
+      border-color: var(--text);
       color: #FFFFFF;
-    }
-
-    .search-box {
-      position: relative;
-      min-width: 220px;
-      flex: 0 1 260px;
     }
 
     .search-input {
       width: 100%;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--paper);
-      font-size: 13px;
-      color: var(--ink);
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      font-size: 14px;
+      color: var(--text);
       outline: none;
     }
 
     .search-input:focus {
-      border-color: var(--ink);
+      border-color: var(--text);
     }
 
-    /* Featured Issue Header */
-    .issue-hero {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin-bottom: 22px;
-    }
-
-    .issue-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .issue-headline {
-      margin: 0 0 8px;
-      font-family: 'Noto Serif KR', Georgia, serif;
-      font-size: clamp(20px, 3vw, 25px);
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .issue-summary {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag-chip {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: #F4F4F5;
-      color: var(--muted);
-    }
-
-    /* Cards Grid */
+    /* Clean Chat-Card Style Stack */
     .cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 42px;
-    }
-
-    .trend-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 22px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .trend-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(24, 24, 27, 0.05);
-    }
-
-    .card-top {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
     }
 
-    .cat-pill {
-      display: inline-block;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .badge {
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
+      padding: 3px 9px;
+      border-radius: 8px;
     }
 
-    .cat-us { background: var(--indigo-soft); color: var(--indigo); }
-    .cat-cn { background: var(--accent-soft); color: var(--accent); }
-    .cat-kr { background: var(--green-soft); color: var(--green); }
-    .cat-shop { background: var(--plum-soft); color: var(--plum); }
-    .cat-life { background: var(--teal-soft); color: var(--teal); }
-
-    .card-no {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--subtle);
-    }
+    .cat-us { background: var(--blue-bg); color: var(--blue); }
+    .cat-cn { background: var(--red-bg); color: var(--red); }
+    .cat-kr { background: var(--green-bg); color: var(--green); }
+    .cat-shop { background: var(--purple-bg); color: var(--purple); }
+    .cat-life { background: var(--teal-bg); color: var(--teal); }
 
     .card-title {
       margin: 0 0 12px;
-      font-family: 'Noto Serif KR', Georgia, serif;
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 700;
       line-height: 1.4;
     }
 
-    .card-block {
-      margin: 0 0 10px;
-      font-size: 14.5px;
-      color: #27272A;
-    }
-
-    .card-block strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .card-why {
-      background: #FAF9F6;
-      border-left: 3px solid var(--border-strong);
-      padding: 10px 13px;
-      border-radius: 0 8px 8px 0;
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    /* Archive Section */
-    .section-title {
-      font-family: 'Noto Serif KR', Georgia, serif;
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--border-strong);
+    .row {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-line {
+      font-size: 14.5px;
+      color: var(--sub);
+      margin: 0;
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      background: #F3F4F6;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--muted);
+      background: #F9FAFB;
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Past Records */
+    .archive-head {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--sub);
+      margin: 0 0 10px;
     }
 
     .archive-empty {
-      background: var(--paper);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 20px;
+      background: var(--card);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 18px;
       text-align: center;
-      color: var(--subtle);
-      font-size: 14px;
+      color: var(--muted);
+      font-size: 13.5px;
     }
 
-    .archive-item {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    details.arch {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
       margin-bottom: 10px;
-      overflow: hidden;
     }
 
-    .archive-item summary {
+    details.arch summary {
       cursor: pointer;
-      padding: 14px 18px;
+      padding: 14px 16px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
     }
 
-    .archive-item summary::-webkit-details-marker { display: none; }
+    details.arch summary::-webkit-details-marker { display: none; }
 
-    .archive-body {
-      padding: 0 18px 16px;
-      border-top: 1px solid var(--border);
+    .arch-body {
+      padding: 0 14px 14px;
     }
 
     .empty-state {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
       text-align: center;
-      padding: 36px 16px;
-      color: var(--subtle);
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    footer {
-      margin-top: 48px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--subtle);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="masthead">
-      <div class="masthead-top">
-        <span class="masthead-badge">🌍 WORLD TREND BRIEFING</span>
-        <span id="meta-schedule">매주 화·토 오전 11시 업데이트</span>
-      </div>
-      <h1 class="brand">세상을 읽는 5가지 흐름</h1>
-      <p class="subtitle" id="meta-subtitle">미국·중국·한국 신기술과 소비·생활 변화 아카이브</p>
+    <header class="top-bar">
+      <h1 class="top-title">🌍 세상 트렌드 5선</h1>
+      <span class="top-date" id="top-date">2026.12.26 (토)</span>
     </header>
-
-    <section class="radar-bar">
-      <div class="radar-cell">
-        <div class="radar-label">발행 호수</div>
-        <div class="radar-val" id="stat-issues">Issue #01</div>
-      </div>
-      <div class="radar-cell">
-        <div class="radar-label">최근 업데이트</div>
-        <div class="radar-val" id="stat-updated">2026-12-26 (토)</div>
-      </div>
-      <div class="radar-cell">
-        <div class="radar-label">누적 분석 흐름</div>
-        <div class="radar-val" id="stat-items">5개 흐름</div>
-      </div>
-    </section>
 
     <div class="controls">
       <div class="filters" id="filter-bar">
         <button class="filter-btn active" data-cat="전체">전체</button>
-        <button class="filter-btn" data-cat="미국 기술">🇺🇸 미국 기술</button>
-        <button class="filter-btn" data-cat="중국 기술">🇨🇳 중국 기술</button>
-        <button class="filter-btn" data-cat="한국 플랫폼">🇰🇷 한국 플랫폼</button>
+        <button class="filter-btn" data-cat="미국 기술">🇺🇸 미국</button>
+        <button class="filter-btn" data-cat="중국 기술">🇨🇳 중국</button>
+        <button class="filter-btn" data-cat="한국 플랫폼">🇰🇷 한국</button>
         <button class="filter-btn" data-cat="소비·상품">🛍️ 소비·상품</button>
         <button class="filter-btn" data-cat="생활·금융">💳 생활·금융</button>
       </div>
-      <div class="search-box">
-        <input class="search-input" id="search-input" type="search" placeholder="키워드 검색 (예: AI, 로봇, 결제)" />
-      </div>
+      <input class="search-input" id="search-input" type="search" placeholder="키워드 검색 (예: AI, 로봇, 결제)" />
     </div>
 
-    <main id="main-content"></main>
+    <main id="main-content" class="cards"></main>
 
-    <section aria-label="지난 브리핑 아카이브">
-      <h2 class="section-title">
-        <span>📚 지난 브리핑 아카이브</span>
-        <span style="font-size:12px;font-weight:500;color:var(--subtle);">회차가 쌓이면 이곳에 보관됩니다</span>
-      </h2>
+    <section>
+      <h2 class="archive-head">지난 기록</h2>
       <div id="archive-list"></div>
     </section>
-
-    <footer>
-      <span>WORLD TREND BRIEFING · by 같은폼다른공</span>
-      <span>주식 관련주 제외 · 기술·소비·생활 흐름 전용</span>
-    </footer>
   </div>
 
   <script>
@@ -468,17 +315,19 @@
 
     function renderCard(item) {
       const cls = CAT_CLASS[item.category] || 'cat-us';
-      const tags = (item.keywords || []).map(k => `<span class="tag-chip">#${esc(k)}</span>`).join('');
+      const tags = (item.keywords || []).map(k => `<span class="tag">#${esc(k)}</span>`).join('');
       return `
-        <article class="trend-card">
-          <div class="card-top">
-            <span class="cat-pill ${cls}">${esc(item.badge || item.category)}</span>
-            <span class="card-no">FLOW 0${esc(item.no)}</span>
+        <article class="card">
+          <div class="card-head">
+            <span class="num">${esc(item.no)}.</span>
+            <span class="badge ${cls}">${esc(item.badge || item.category)}</span>
           </div>
-          <h3 class="card-title">${esc(item.title)}</h3>
-          <p class="card-block"><strong>변화</strong> · ${esc(item.what)}</p>
-          <div class="card-why"><strong>의미</strong> · ${esc(item.why)}</div>
-          <div class="tag-row">${tags}</div>
+          <h2 class="card-title">${esc(item.title)}</h2>
+          <div class="row">
+            <p class="item-line"><span class="label">변화</span>${esc(item.what)}</p>
+            <p class="item-line"><span class="label">의미</span>${esc(item.why)}</p>
+          </div>
+          <div class="tags">${tags}</div>
         </article>
       `;
     }
@@ -489,45 +338,26 @@
 
       const latest = data.issues[0];
       const older = data.issues.slice(1);
-      const totalItems = data.issues.reduce((acc, iss) => acc + (iss.items ? iss.items.length : 0), 0);
 
-      document.getElementById('stat-issues').textContent = `Issue #${String(latest.number).padStart(2, '0')}`;
-      document.getElementById('stat-updated').textContent = `${latest.date} (${latest.weekday})`;
-      document.getElementById('stat-items').textContent = `${totalItems}개 흐름`;
+      document.getElementById('top-date').textContent = `${latest.date.replace(/-/g, '.')} (${latest.weekday})`;
 
       const filtered = latest.items.filter(it => matchItem(it, cat, query));
-      const heroTags = (latest.tags || []).map(t => `<span class="tag-chip">${esc(t)}</span>`).join('');
-
-      document.getElementById('main-content').innerHTML = `
-        <section class="issue-hero">
-          <div class="issue-meta">
-            <span>ISSUE #${String(latest.number).padStart(2, '0')}</span>
-            <span>·</span>
-            <span>${esc(latest.date)} (${esc(latest.weekday)})</span>
-          </div>
-          <h2 class="issue-headline">${esc(latest.headline)}</h2>
-          <p class="issue-summary">${esc(latest.summary)}</p>
-          <div class="tag-row">${heroTags}</div>
-        </section>
-        <section class="cards">
-          ${filtered.length ? filtered.map(renderCard).join('') : '<div class="empty-state">해당 조건에 맞는 흐름이 없습니다.</div>'}
-        </section>
-      `;
+      document.getElementById('main-content').innerHTML =
+        filtered.length ? filtered.map(renderCard).join('') : '<div class="empty-state">조건에 맞는 항목이 없습니다.</div>';
 
       const archiveEl = document.getElementById('archive-list');
       if (!older.length) {
-        archiveEl.innerHTML = '<div class="archive-empty">오늘 첫 창간호(Issue #01)가 발행되었습니다. 다음 화요일(12/29) 브리핑부터 지난 회차가 이곳에 차곡차곡 쌓입니다.</div>';
+        archiveEl.innerHTML = '<div class="archive-empty">다음 회차(화·토 오전 11시)부터 지난 기록이 아래에 쌓입니다.</div>';
       } else {
         archiveEl.innerHTML = older.map(iss => {
           const items = iss.items.filter(it => matchItem(it, cat, query));
           return `
-            <details class="archive-item">
+            <details class="arch">
               <summary>
-                <span>Issue #${String(iss.number).padStart(2, '0')} · ${esc(iss.headline)}</span>
-                <span style="font-size:12px;font-weight:500;color:var(--subtle);">${esc(iss.date)} (${esc(iss.weekday)})</span>
+                <span>${esc(iss.date.replace(/-/g, '.'))} (${esc(iss.weekday)})</span>
+                <span style="font-size:12px;font-weight:500;color:var(--muted);">${items.length}개</span>
               </summary>
-              <div class="archive-body">
-                <p style="font-size:14px;color:var(--muted);margin:12px 0;">${esc(iss.summary)}</p>
+              <div class="arch-body">
                 <div class="cards" style="margin-bottom:0;">
                   ${items.map(renderCard).join('')}
                 </div>
@@ -559,7 +389,7 @@
         render();
       })
       .catch(() => {
-        document.getElementById('main-content').innerHTML = '<div class="empty-state">브리핑 데이터를 불러오지 못했습니다.</div>';
+        document.getElementById('main-content').innerHTML = '<div class="empty-state">데이터를 불러오지 못했습니다.</div>';
       });
   </script>
 </body>
