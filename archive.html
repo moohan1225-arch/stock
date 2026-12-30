@@ -2334,7 +2334,8 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
 })();
 </script>
 
-<!-- 방문 기록 — 하루 한 번, 조용히 Worker에 익명 방문을 알린다(화면 표시 없음, 실패해도 무시). -->
+<!-- 방문 기록 — 하루 한 번, 조용히 Worker에 익명 방문을 알린다(화면 표시 없음, 실패해도 무시).
+     유입 경로는 document.referrer, 페이지는 경로+해시만 보내고 Worker는 도메인·4구분 버킷만 익명 저장한다(원문 URL·IP·UA 저장 안 함). -->
 <script>
 (function(){
   try{
@@ -2349,7 +2350,9 @@ html[data-theme="dark"] .cal-h{background:linear-gradient(180deg,rgba(127,168,25
     var last=null;
     try{last=localStorage.getItem('stock_visit_day');}catch(e){}
     if(last===today) return;
-    fetch(VISIT_URL,{method:'POST',body:JSON.stringify({isNewDaily:true}),keepalive:true})
+    var ref=''; try{ ref=document.referrer||''; }catch(e){}
+    var page=''; try{ page=location.pathname+location.hash; }catch(e){}
+    fetch(VISIT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:ref,page:page}),keepalive:true})
       .then(function(res){ if(res.ok){ try{localStorage.setItem('stock_visit_day',today);}catch(e){} } })
       .catch(function(){});
   }catch(e){}

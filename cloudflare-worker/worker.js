@@ -1,13 +1,17 @@
 // stock-market-proxy — 네이버 증권 실시간 지수 중계 + 조용한 방문자 집계(비공개 통계) + 한국투자증권 OpenAPI 중계.
 //   GET  /        실시간 시세 JSON (홈페이지 지수 영역)
 //   GET  /stocks?codes=034020,083650  국내주식 실시간 시세 JSON (정책일정주 카드 — 네이버 polling 중계)
-//   POST /visit   방문 1회 기록 (하루 1명·IP+UA 해시 중복 방지, 방문자 수치 미반환)
-//   GET  /stats   관리자 키(STATS_ADMIN_KEY)가 일치할 때만 오늘·누적·최근 14일 기록 반환
+//   POST /visit   방문 1회 기록 (하루 1명·IP+UA 해시 중복 방지, 방문자 수치 미반환) — 선택 본문 { ref, page }로 익명 유입 경로·페이지 분포 집계
+//   GET  /stats   관리자 키(STATS_ADMIN_KEY)가 일치할 때만 오늘·누적·최근 14일 기록 + 유입 경로·페이지 분포 반환
 //   GET·POST /kis/*  한국투자증권 OpenAPI(openapi.koreainvestment.com:9443) 중계 — X-Proxy-Key(STATS_ADMIN_KEY) 일치 시에만
 
 const VISIT_ORIGINS = new Set(['https://moohan1225-arch.github.io']);
+const SITE_HOST = 'moohan1225-arch.github.io';
 const KST_OFFSET_MS = 9 * 3600 * 1000;
 const KIS_ORIGIN = 'https://openapi.koreainvestment.com:9443';
+// 유입 경로·페이지 분포: 일별 맵은 45일 보관, 누적 맵은 만료 없음.
+const BREAKDOWN_TTL = 45 * 24 * 3600;
+const MAX_OTHER_HOSTS = 40;
 
 const jsonResponse = (obj, status = 200, extra = {}) =>
   new Response(JSON.stringify(obj), {
@@ -74,6 +78,70 @@ const toInt = (v) => {
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 
+const hostIs = (host, domain) => host === domain || host.endsWith('.' + domain);
+
+// 유입 경로 버킷 — 전체 리퍼러 URL·IP·UA 는 저장하지 않고 도메인 단위 이름만 남긴다.
+function classifyReferrer(ref) {
+  let host = '';
+  if (typeof ref === 'string' && ref && ref.length <= 2048) {
+    try {
+      const u = new URL(ref);
+      if (u.protocol === 'https:' || u.protocol === 'http:') host = u.hostname.toLowerCase().replace(/\.+$/, '');
+    } catch (e) {
+      host = '';
+    }
+  }
+  if (!host) return 'direct';
+  if (hostIs(host, SITE_HOST)) return 'direct';
+  if (/^(?:[a-z0-9-]+\.)*google\.[a-z]{2,3}(?:\.[a-z]{2})?$/.test(host)) return 'google';
+  if (hostIs(host, 'youtube.com') || hostIs(host, 'youtu.be')) return 'youtube';
+  if (hostIs(host, 'naver.com')) return 'naver';
+  if (hostIs(host, 'instagram.com')) return 'instagram';
+  if (host === 't.co' || hostIs(host, 'x.com') || hostIs(host, 'twitter.com')) return 'x';
+  if (host.includes('kakao') || hostIs(host, 'daum.net')) return 'kakao_daum';
+  const clean = host.replace(/^www\./, '');
+  if (/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,24}$/.test(clean)) {
+    return ('other:' + clean).slice(0, 40);
+  }
+  return 'other';
+}
+
+// 페이지 버킷 — 경로·해시 원문은 저장하지 않고 네 갈래(archive·us·coin·kr)로만 센다.
+function classifyPage(page) {
+  const s = typeof page === 'string' ? page.slice(0, 512).toLowerCase() : '';
+  const i = s.indexOf('#');
+  const pathPart = i >= 0 ? s.slice(0, i) : s;
+  const hash = i >= 0 ? s.slice(i) : '';
+  if (pathPart.includes('archive.html')) return 'archive';
+  if (hash === '#us' || hash.startsWith('#us-')) return 'us';
+  if (hash === '#coin' || hash.startsWith('#coin-')) return 'coin';
+  return 'kr';
+}
+
+function parseBucketMap(raw) {
+  const out = {};
+  if (!raw) return out;
+  try {
+    const obj = JSON.parse(raw);
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return out;
+    for (const k of Object.keys(obj)) {
+      const n = Number(obj[k]);
+      if (k && k.length <= 60 && Number.isFinite(n) && n > 0) out[k] = Math.floor(n);
+    }
+  } catch (e) {}
+  return out;
+}
+
+function bumpBucket(raw, bucket) {
+  const map = parseBucketMap(raw);
+  let key = bucket;
+  if (key.startsWith('other:') && !Object.prototype.hasOwnProperty.call(map, key)) {
+    if (Object.keys(map).filter((k) => k.startsWith('other:')).length >= MAX_OTHER_HOSTS) key = 'other';
+  }
+  map[key] = (map[key] || 0) + 1;
+  return map;
+}
+
 // POST /visit — KST 날짜 기준 일일·누적 방문자 기록. 공개 응답에는 수치를 싣지 않는다.
 async function handleVisit(request, env) {
   const cors = visitCors(request);
@@ -85,6 +153,20 @@ async function handleVisit(request, env) {
     return jsonResponse({ ok: false, error: 'forbidden_origin' }, 403, { ...cors, 'Cache-Control': 'no-store' });
   }
   if (!env.VISITOR_STATS) return jsonResponse({ ok: false, error: 'kv_unbound' }, 500, cors);
+
+  // 선택 본문 { ref, page } — 없거나 오래된 클라이언트면(null) 분포는 건너뛴다.
+  let breakdown = null;
+  try {
+    const text = await request.text();
+    if (text && text.length <= 2048) {
+      const body = JSON.parse(text);
+      if (body && typeof body === 'object' && (typeof body.ref !== 'undefined' || typeof body.page !== 'undefined')) {
+        breakdown = { ref: classifyReferrer(body.ref), page: classifyPage(body.page) };
+      }
+    }
+  } catch (e) {
+    breakdown = null;
+  }
 
   const date = kstDateStr();
   const ip = request.headers.get('CF-Connecting-IP') || '';
@@ -110,6 +192,27 @@ async function handleVisit(request, env) {
     return jsonResponse({ ok: false, error: 'kv_error' }, 500, { ...cors, 'Cache-Control': 'no-store' });
   }
 
+  // 새 방문자로 집계된 경우에만 익명 유입 경로·페이지 분포 카운터를 올린다. 실패해도 방문자 집계는 그대로 둔다.
+  if (counted && breakdown) {
+    try {
+      const kv = env.VISITOR_STATS;
+      const refDayKey = 'ref:' + date;
+      const pageDayKey = 'page:' + date;
+      const [refDayRaw, refTotalRaw, pageDayRaw, pageTotalRaw] = await Promise.all([
+        kv.get(refDayKey),
+        kv.get('ref:total'),
+        kv.get(pageDayKey),
+        kv.get('page:total'),
+      ]);
+      await Promise.all([
+        kv.put(refDayKey, JSON.stringify(bumpBucket(refDayRaw, breakdown.ref)), { expirationTtl: BREAKDOWN_TTL }),
+        kv.put('ref:total', JSON.stringify(bumpBucket(refTotalRaw, breakdown.ref))),
+        kv.put(pageDayKey, JSON.stringify(bumpBucket(pageDayRaw, breakdown.page)), { expirationTtl: BREAKDOWN_TTL }),
+        kv.put('page:total', JSON.stringify(bumpBucket(pageTotalRaw, breakdown.page))),
+      ]);
+    } catch (e) {}
+  }
+
   return jsonResponse({ ok: true, counted }, 200, { ...cors, 'Cache-Control': 'no-store' });
 }
 
@@ -130,19 +233,36 @@ async function handleStats(request, env) {
   if (!env.VISITOR_STATS) return jsonResponse({ error: 'kv_unbound' }, 500, { ...cors, 'Cache-Control': 'no-store' });
 
   const dates = lastNDates(14);
-  const [totalRaw, ...dailies] = await Promise.all([
-    env.VISITOR_STATS.get('total_visitors'),
-    ...dates.map((d) => env.VISITOR_STATS.get('daily:' + d)),
+  const kv = env.VISITOR_STATS;
+  const [totalRaw, refTotalRaw, pageTotalRaw, ...rest] = await Promise.all([
+    kv.get('total_visitors'),
+    kv.get('ref:total'),
+    kv.get('page:total'),
+    ...dates.map((d) => kv.get('daily:' + d)),
+    ...dates.map((d) => kv.get('ref:' + d)),
+    ...dates.map((d) => kv.get('page:' + d)),
   ]);
+  const n = dates.length;
+  const dailies = rest.slice(0, n);
+  const refDailies = rest.slice(n, n * 2);
+  const pageDailies = rest.slice(n * 2, n * 3);
   const daily_history = dates.map((d, i) => ({ date: d, visitors: toInt(dailies[i]) }));
+  const referrer_history = dates.map((d, i) => ({ date: d, referrers: parseBucketMap(refDailies[i]) }));
+  const page_history = dates.map((d, i) => ({ date: d, pages: parseBucketMap(pageDailies[i]) }));
   const now = new Date(Date.now() + KST_OFFSET_MS);
-  const pad = (n) => String(n).padStart(2, '0');
+  const pad = (n2) => String(n2).padStart(2, '0');
   return jsonResponse(
     {
       today_date: dates[0],
       today_visitors: daily_history[0].visitors,
       total_visitors: toInt(totalRaw),
       daily_history,
+      today_referrers: referrer_history[0].referrers,
+      total_referrers: parseBucketMap(refTotalRaw),
+      today_pages: page_history[0].pages,
+      total_pages: parseBucketMap(pageTotalRaw),
+      referrer_history,
+      page_history,
       generated_at: dateTimeKst(now, pad),
     },
     200,

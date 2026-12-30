@@ -920,6 +920,20 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
 .adm-col span{font-family:var(--mono);font-size:9.5px;color:var(--muted);white-space:nowrap;line-height:1.2}
 .adm-foot{margin-top:9px;font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
 .adm-err{color:var(--up);font-size:11.5px;margin-top:6px}
+.adm-dist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.adm-sub{background:var(--paper);border:1px solid var(--line-soft);border-radius:11px;padding:10px 13px 10px;min-width:0}
+.adm-sub-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:7px}
+.adm-sub-t b{color:var(--ink-2);font-size:12px}
+.adm-sub-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm-sub-col{min-width:0}
+.adm-sub-col h4{margin:0 0 5px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.adm-list{display:flex;flex-direction:column;gap:4px}
+.adm-row{display:grid;grid-template-columns:minmax(0,72px) minmax(0,1fr) auto;align-items:center;gap:5px;font-size:10.5px;line-height:1.3}
+.adm-row-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2);font-weight:600}
+.adm-row-track{display:block;height:6px;border-radius:3px;background:var(--line-soft);overflow:hidden}
+.adm-row-track i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.adm-row-v{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.adm-empty{font-size:10.5px;color:var(--muted)}
 .adm-ov{position:fixed;inset:0;z-index:900;background:rgba(8,15,30,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px}
 .adm-ov[hidden]{display:none}
 .adm-dlg{width:100%;max-width:390px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);padding:20px 20px 17px}
@@ -934,6 +948,8 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
   .adm-actions{margin-left:0;width:100%}
   .adm-bars{gap:4px;height:78px}
   .adm-col span{font-size:8.5px}
+  .adm-dist{grid-template-columns:1fr}
+  .adm-row{grid-template-columns:minmax(0,84px) minmax(0,1fr) auto}
 }
 </style>
 <script>/* 미장·코인 탭 해시(#us·#coin)로 바로 들어올 때 상단 코스피 전광판이 잠깐 보이지 않도록 첫 페인트 전에 탭 상태를 정한다. */
@@ -2875,7 +2891,8 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
 })();
 </script>
 
-<!-- 방문 기록 — 하루 한 번, 조용히 Worker에 익명 방문을 알린다(화면 표시 없음, 실패해도 무시). -->
+<!-- 방문 기록 — 하루 한 번, 조용히 Worker에 익명 방문을 알린다(화면 표시 없음, 실패해도 무시).
+     유입 경로는 document.referrer, 페이지는 경로+해시만 보내고 Worker는 도메인·4구분 버킷만 익명 저장한다(원문 URL·IP·UA 저장 안 함). -->
 <script>
 (function(){
   try{
@@ -2890,7 +2907,9 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
     var last=null;
     try{last=localStorage.getItem('stock_visit_day');}catch(e){}
     if(last===today) return;
-    fetch(VISIT_URL,{method:'POST',body:JSON.stringify({isNewDaily:true}),keepalive:true})
+    var ref=''; try{ ref=document.referrer||''; }catch(e){}
+    var page=''; try{ page=location.pathname+location.hash; }catch(e){}
+    fetch(VISIT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:ref,page:page}),keepalive:true})
       .then(function(res){ if(res.ok){ try{localStorage.setItem('stock_visit_day',today);}catch(e){} } })
       .catch(function(){});
   }catch(e){}
@@ -2929,6 +2948,41 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
     if(el) el.innerHTML=fmtNum(n)+'<em>명</em>';
   }
 
+  // 유입 경로·페이지별 분포 — Worker가 아직 그 필드를 안 주면(구버전) “아직 집계 전”으로 표시한다.
+  var REF_LABELS={direct:'직접 방문',google:'구글',youtube:'유튜브',naver:'네이버',instagram:'인스타그램',x:'X (트위터)',kakao_daum:'카카오·다음',other:'기타 미분류'};
+  var PAGE_LABELS={kr:'국장 메인',us:'미장 탭',coin:'코인 탭',archive:'보관함'};
+  var DIST_MAX=6;
+  function isBucketMap(o){ return !!o&&typeof o==='object'&&!Array.isArray(o); }
+  function bucketLabel(k,labels){
+    if(labels[k]) return labels[k];
+    if(k.indexOf('other:')===0) return '기타 · '+k.slice(6);
+    return k==='other'?'기타':String(k);
+  }
+  function renderDist(id,map,labels){
+    if(!panel) return;
+    var el=panel.querySelector('#'+id);
+    if(!el) return;
+    el.innerHTML='';
+    function empty(){ var s=document.createElement('span'); s.className='adm-empty'; s.textContent='아직 집계 전'; el.appendChild(s); }
+    if(!isBucketMap(map)){ empty(); return; }
+    var keys=Object.keys(map).filter(function(k){ return Number(map[k])>0; });
+    if(!keys.length){ empty(); return; }
+    keys.sort(function(a,b){ var d=Number(map[b])-Number(map[a]); if(d) return d; return a<b?-1:a>b?1:0; });
+    var total=0; keys.forEach(function(k){ total+=Number(map[k]); });
+    keys.slice(0,DIST_MAX).forEach(function(k){
+      var v=Number(map[k]);
+      var pct=total>0?Math.round(v/total*100):0;
+      var row=document.createElement('div'); row.className='adm-row';
+      var lab=document.createElement('span'); lab.className='adm-row-l'; var name=bucketLabel(k,labels); lab.textContent=name; lab.title=name;
+      var track=document.createElement('span'); track.className='adm-row-track';
+      var fill=document.createElement('i'); fill.style.width=Math.max(3,pct)+'%'; track.appendChild(fill);
+      var val=document.createElement('b'); val.className='adm-row-v'; val.textContent=fmtNum(v)+' · '+pct+'%';
+      row.appendChild(lab); row.appendChild(track); row.appendChild(val);
+      el.appendChild(row);
+    });
+    if(keys.length>DIST_MAX){ var more=document.createElement('span'); more.className='adm-empty'; more.textContent='그 외 '+(keys.length-DIST_MAX)+'개 버킷'; el.appendChild(more); }
+  }
+
   function renderData(){
     if(!panel||!data) return;
     var d=data;
@@ -2959,6 +3013,10 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
     }
     var meta=panel.querySelector('#admTrendMeta');
     if(meta) meta.textContent='7일 합계 '+fmtNum(week)+'명';
+    renderDist('admRefToday',d.today_referrers,REF_LABELS);
+    renderDist('admRefTotal',d.total_referrers,REF_LABELS);
+    renderDist('admPageToday',d.today_pages,PAGE_LABELS);
+    renderDist('admPageTotal',d.total_pages,PAGE_LABELS);
     var gen=panel.querySelector('#admGen');
     if(gen) gen.textContent=d.generated_at?('기준 '+d.generated_at):'';
     var err=panel.querySelector('#admPanelErr');
@@ -2988,6 +3046,22 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
       '<div class="adm-trend">'+
         '<div class="adm-trend-t"><span>최근 7일 추이</span><span id="admTrendMeta"></span></div>'+
         '<div class="adm-bars" id="admBars"></div>'+
+      '</div>'+
+      '<div class="adm-dist">'+
+        '<div class="adm-sub">'+
+          '<div class="adm-sub-t"><span>유입 경로</span><span>도메인 단위 익명 집계</span></div>'+
+          '<div class="adm-sub-cols">'+
+            '<div class="adm-sub-col"><h4>오늘</h4><div class="adm-list" id="admRefToday"></div></div>'+
+            '<div class="adm-sub-col"><h4>누적</h4><div class="adm-list" id="admRefTotal"></div></div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="adm-sub">'+
+          '<div class="adm-sub-t"><span>페이지별 분포</span><span>국장·미장·코인·보관함</span></div>'+
+          '<div class="adm-sub-cols">'+
+            '<div class="adm-sub-col"><h4>오늘</h4><div class="adm-list" id="admPageToday"></div></div>'+
+            '<div class="adm-sub-col"><h4>누적</h4><div class="adm-list" id="admPageTotal"></div></div>'+
+          '</div>'+
+        '</div>'+
       '</div>'+
       '<div class="adm-foot"><span id="admGen"></span><span>관리자 키가 저장된 이 브라우저에만 보입니다</span></div>'+
       '<div class="adm-err" id="admPanelErr" role="alert"></div>';
