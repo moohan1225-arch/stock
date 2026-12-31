@@ -1,6 +1,6 @@
 {
-  "stamp": "12/31 11:50 기준 · 코스피 마감 · 나스닥 마감",
-  "generatedAt": "2026-12-31T11:50:06+09:00",
+  "stamp": "12/31 12:49 기준 · 코스피 마감 · 나스닥 마감",
+  "generatedAt": "2026-12-31T12:49:58+09:00",
   "source": "네이버 증권(m.stock.naver.com) · 하나은행 고시",
   "quotes": [
     {
@@ -46,12 +46,12 @@
     {
       "key": "usdkrw",
       "name": "원/달러",
-      "price": "1,331.50",
-      "ratio": "-0.37",
+      "price": "1,328.90",
+      "ratio": "-0.57",
       "dir": "down",
       "status": "OPEN",
       "note": "12/31 장중",
-      "tradedAt": "2026-12-31T11:44:53+09:00"
+      "tradedAt": "2026-12-31T12:47:23+09:00"
     },
     {
       "key": "dow",
@@ -66,22 +66,22 @@
     {
       "key": "nq_fut",
       "name": "나스닥100 선물",
-      "price": "27,810.75",
-      "ratio": "-0.03",
-      "dir": "down",
+      "price": "27,832.00",
+      "ratio": "0.05",
+      "dir": "up",
       "status": "OPEN",
       "note": "12/31 장중",
-      "tradedAt": "2026-12-30T20:40:05-06:00"
+      "tradedAt": "2026-12-30T21:39:26-06:00"
     },
     {
       "key": "wti",
       "name": "WTI",
-      "price": "78.49",
+      "price": "78.88",
       "ratio": "0.00",
       "dir": "flat",
       "status": "OPEN",
       "note": "12/31 장중",
-      "tradedAt": "2026-12-30T20:05:00-06:00"
+      "tradedAt": "2026-12-30T21:05:00-06:00"
     },
     {
       "key": "nikkei",
