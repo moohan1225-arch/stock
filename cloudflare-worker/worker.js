@@ -2,7 +2,8 @@
 //   GET  /        실시간 시세 JSON (홈페이지 지수 영역)
 //   GET  /stocks?codes=034020,083650  국내주식 실시간 시세 JSON (정책일정주 카드 — 네이버 polling 중계)
 //   POST /visit   방문 1회 기록 (하루 1명·IP+UA 해시 중복 방지, 방문자 수치 미반환) — 선택 본문 { ref, page }로 익명 유입 경로·페이지 분포 집계
-//   GET  /stats   관리자 키(STATS_ADMIN_KEY)가 일치할 때만 오늘·누적·최근 14일 기록 + 유입 경로·페이지 분포 반환
+//                 ?site=trend(또는 본문 site:'trend')면 'trend:' 접두사 네임스페이스에 따로 센다 — 미지정·stock 은 기존 키 그대로
+//   GET  /stats   관리자 키(STATS_ADMIN_KEY)가 일치할 때만 오늘·누적·최근 14일 기록 + 유입 경로·페이지 분포 반환 (?site=trend 면 trend 네임스페이스)
 //   GET·POST /kis/*  한국투자증권 OpenAPI(openapi.koreainvestment.com:9443) 중계 — X-Proxy-Key(STATS_ADMIN_KEY) 일치 시에만
 
 const VISIT_ORIGINS = new Set(['https://moohan1225-arch.github.io']);
@@ -80,6 +81,10 @@ const toInt = (v) => {
 
 const hostIs = (host, domain) => host === domain || host.endsWith('.' + domain);
 
+// 사이트 네임스페이스 — 기본(stock·미지정)은 기존 키를 그대로 쓰고, trend 는 모든 키에 'trend:' 접두사를 붙여 완전히 분리한다.
+const SITE_PREFIX = { stock: '', trend: 'trend:' };
+const normalizeSite = (v) => (String(v || '').trim().toLowerCase() === 'trend' ? 'trend' : 'stock');
+
 // 유입 경로 버킷 — 전체 리퍼러 URL·IP·UA 는 저장하지 않고 도메인 단위 이름만 남긴다.
 function classifyReferrer(ref) {
   let host = '';
@@ -106,12 +111,14 @@ function classifyReferrer(ref) {
   return 'other';
 }
 
-// 페이지 버킷 — 경로·해시 원문은 저장하지 않고 네 갈래(archive·us·coin·kr)로만 센다.
-function classifyPage(page) {
+// 페이지 버킷 — 경로·해시 원문은 저장하지 않고 구분 이름만 센다.
+//   stock: 네 갈래(archive·us·coin·kr) / trend: main·other
+function classifyPage(page, site) {
   const s = typeof page === 'string' ? page.slice(0, 512).toLowerCase() : '';
   const i = s.indexOf('#');
   const pathPart = i >= 0 ? s.slice(0, i) : s;
   const hash = i >= 0 ? s.slice(i) : '';
+  if (site === 'trend') return pathPart.includes('/trend') ? 'main' : 'other';
   if (pathPart.includes('archive.html')) return 'archive';
   if (hash === '#us' || hash.startsWith('#us-')) return 'us';
   if (hash === '#coin' || hash.startsWith('#coin-')) return 'coin';
@@ -154,24 +161,34 @@ async function handleVisit(request, env) {
   }
   if (!env.VISITOR_STATS) return jsonResponse({ ok: false, error: 'kv_unbound' }, 500, cors);
 
-  // 선택 본문 { ref, page } — 없거나 오래된 클라이언트면(null) 분포는 건너뛴다.
+  // 선택 본문 { ref, page, site } — 없거나 오래된 클라이언트면(null) 분포는 건너뛴다.
+  const url = new URL(request.url);
   let breakdown = null;
+  let bodySite = '';
   try {
     const text = await request.text();
     if (text && text.length <= 2048) {
       const body = JSON.parse(text);
-      if (body && typeof body === 'object' && (typeof body.ref !== 'undefined' || typeof body.page !== 'undefined')) {
-        breakdown = { ref: classifyReferrer(body.ref), page: classifyPage(body.page) };
+      if (body && typeof body === 'object') {
+        if (typeof body.site === 'string') bodySite = body.site;
+        if (typeof body.ref !== 'undefined' || typeof body.page !== 'undefined') {
+          breakdown = { ref: body.ref, page: body.page };
+        }
       }
     }
   } catch (e) {
     breakdown = null;
   }
 
+  // 사이트 결정: 본문 site → 쿼리 ?site= → 기본(stock). trend 는 'trend:' 접두사로 키를 완전히 분리한다.
+  const site = normalizeSite(bodySite || url.searchParams.get('site'));
+  const prefix = SITE_PREFIX[site];
+  if (breakdown) breakdown = { ref: classifyReferrer(breakdown.ref), page: classifyPage(breakdown.page, site) };
+
   const date = kstDateStr();
   const ip = request.headers.get('CF-Connecting-IP') || '';
   const ua = request.headers.get('User-Agent') || '';
-  const dedupKey = 'dedup:' + (await sha256Hex(date + '|' + ip + '|' + ua));
+  const dedupKey = prefix + 'dedup:' + (await sha256Hex(date + '|' + ip + '|' + ua));
 
   let counted = false;
   try {
@@ -179,12 +196,12 @@ async function handleVisit(request, env) {
     if (!seen) {
       await env.VISITOR_STATS.put(dedupKey, '1', { expirationTtl: 48 * 3600 });
       const [dailyRaw, totalRaw] = await Promise.all([
-        env.VISITOR_STATS.get('daily:' + date),
-        env.VISITOR_STATS.get('total_visitors'),
+        env.VISITOR_STATS.get(prefix + 'daily:' + date),
+        env.VISITOR_STATS.get(prefix + 'total_visitors'),
       ]);
       await Promise.all([
-        env.VISITOR_STATS.put('daily:' + date, String(toInt(dailyRaw) + 1)),
-        env.VISITOR_STATS.put('total_visitors', String(toInt(totalRaw) + 1)),
+        env.VISITOR_STATS.put(prefix + 'daily:' + date, String(toInt(dailyRaw) + 1)),
+        env.VISITOR_STATS.put(prefix + 'total_visitors', String(toInt(totalRaw) + 1)),
       ]);
       counted = true;
     }
@@ -196,19 +213,19 @@ async function handleVisit(request, env) {
   if (counted && breakdown) {
     try {
       const kv = env.VISITOR_STATS;
-      const refDayKey = 'ref:' + date;
-      const pageDayKey = 'page:' + date;
+      const refDayKey = prefix + 'ref:' + date;
+      const pageDayKey = prefix + 'page:' + date;
       const [refDayRaw, refTotalRaw, pageDayRaw, pageTotalRaw] = await Promise.all([
         kv.get(refDayKey),
-        kv.get('ref:total'),
+        kv.get(prefix + 'ref:total'),
         kv.get(pageDayKey),
-        kv.get('page:total'),
+        kv.get(prefix + 'page:total'),
       ]);
       await Promise.all([
         kv.put(refDayKey, JSON.stringify(bumpBucket(refDayRaw, breakdown.ref)), { expirationTtl: BREAKDOWN_TTL }),
-        kv.put('ref:total', JSON.stringify(bumpBucket(refTotalRaw, breakdown.ref))),
+        kv.put(prefix + 'ref:total', JSON.stringify(bumpBucket(refTotalRaw, breakdown.ref))),
         kv.put(pageDayKey, JSON.stringify(bumpBucket(pageDayRaw, breakdown.page)), { expirationTtl: BREAKDOWN_TTL }),
-        kv.put('page:total', JSON.stringify(bumpBucket(pageTotalRaw, breakdown.page))),
+        kv.put(prefix + 'page:total', JSON.stringify(bumpBucket(pageTotalRaw, breakdown.page))),
       ]);
     } catch (e) {}
   }
@@ -232,15 +249,17 @@ async function handleStats(request, env) {
   }
   if (!env.VISITOR_STATS) return jsonResponse({ error: 'kv_unbound' }, 500, { ...cors, 'Cache-Control': 'no-store' });
 
+  const site = normalizeSite(url.searchParams.get('site'));
+  const prefix = SITE_PREFIX[site];
   const dates = lastNDates(14);
   const kv = env.VISITOR_STATS;
   const [totalRaw, refTotalRaw, pageTotalRaw, ...rest] = await Promise.all([
-    kv.get('total_visitors'),
-    kv.get('ref:total'),
-    kv.get('page:total'),
-    ...dates.map((d) => kv.get('daily:' + d)),
-    ...dates.map((d) => kv.get('ref:' + d)),
-    ...dates.map((d) => kv.get('page:' + d)),
+    kv.get(prefix + 'total_visitors'),
+    kv.get(prefix + 'ref:total'),
+    kv.get(prefix + 'page:total'),
+    ...dates.map((d) => kv.get(prefix + 'daily:' + d)),
+    ...dates.map((d) => kv.get(prefix + 'ref:' + d)),
+    ...dates.map((d) => kv.get(prefix + 'page:' + d)),
   ]);
   const n = dates.length;
   const dailies = rest.slice(0, n);
@@ -263,6 +282,7 @@ async function handleStats(request, env) {
       total_pages: parseBucketMap(pageTotalRaw),
       referrer_history,
       page_history,
+      site,
       generated_at: dateTimeKst(now, pad),
     },
     200,
