@@ -790,138 +790,6 @@ details.cal-week[open] .cal-chev{transform:rotate(180deg)}
 .cal-x{font-size:11.5px;color:var(--muted);line-height:1.5}
 .cal-it .tag{flex:0 0 auto}
 .cal-note{margin-top:14px}
-/* ── 03 · 2027년 1월 주요 일정 (시안 A · 평일 5칸 + 주말 칩, 카테고리 색상) ── */
-.cala-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 9px}
-.cala-head h3{font-size:15px;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
-.cala-head .cala-hsub{font-size:11.8px;color:var(--muted);font-weight:500}
-.cala{
-  --ca-data:#1D4ED8; --ca-data-bg:#EAF1FE; --ca-data-bd:rgba(29,78,216,.30);
-  --ca-earn:#047857; --ca-earn-bg:#E3F6EF; --ca-earn-bd:rgba(4,120,87,.30);
-  --ca-event:#B45309; --ca-event-bg:#FDF1DF; --ca-event-bd:rgba(180,83,9,.30);
-  --ca-closed:#BE123C; --ca-closed-bg:#FCE7EC; --ca-closed-bd:rgba(190,18,60,.30);
-  --ca-major:#B91C1C; --ca-major-bg:#FDECEC; --ca-major-bd:rgba(185,28,28,.45);
-  --ca-wd:#1E3A5F; --ca-wd-bg:linear-gradient(180deg,#E8EFF8,#F3F6FB); --ca-wd-bd:#D8E1EF;
-  --ca-we-bg:#EEF2F8; --ca-we-bd:#D8E1EF; --ca-we-tx:#33445C;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px;
-}
-html[data-theme="dark"] .cala{
-  --ca-data:#93C5FD; --ca-data-bg:rgba(96,165,250,.14); --ca-data-bd:rgba(147,197,253,.36);
-  --ca-earn:#6EE7B7; --ca-earn-bg:rgba(52,211,153,.13); --ca-earn-bd:rgba(110,231,183,.34);
-  --ca-event:#FCD34D; --ca-event-bg:rgba(251,191,36,.13); --ca-event-bd:rgba(252,211,77,.34);
-  --ca-closed:#FDA4AF; --ca-closed-bg:rgba(251,113,133,.14); --ca-closed-bd:rgba(253,164,175,.36);
-  --ca-major:#FECACA; --ca-major-bg:rgba(248,113,113,.16); --ca-major-bd:rgba(254,202,202,.52);
-  --ca-wd:#C7D6EE; --ca-wd-bg:linear-gradient(180deg,rgba(127,168,255,.15),rgba(127,168,255,.04)); --ca-wd-bd:rgba(127,168,255,.24);
-  --ca-we-bg:#0F1C30; --ca-we-bd:#22304A; --ca-we-tx:#C7D6EE;
-}
-.cala-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:linear-gradient(180deg,rgba(29,78,216,.07),transparent);border-bottom:1px solid var(--line-soft)}
-html[data-theme="dark"] .cala-top{background:linear-gradient(180deg,rgba(127,168,255,.09),transparent)}
-.cala-month{display:flex;align-items:baseline;gap:8px}
-.cala-month b{font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
-.cala-month span{font-size:12px;color:var(--muted)}
-.cala-today{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:600;color:#fff;background:var(--navy);border-radius:999px;padding:3px 10px;letter-spacing:-.01em;white-space:nowrap}
-html[data-theme="dark"] .cala-today{background:#243B66;color:#EAF0FA}
-.cala-today i{width:6px;height:6px;border-radius:50%;background:#7FA8FF;display:inline-block}
-.cala-legend{margin-left:auto;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
-.cala-lg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;white-space:nowrap;color:var(--ca-we-tx)}
-.cala-lg .bar{display:inline-block;width:3px;height:11px;border-radius:2px;background:linear-gradient(180deg,#EF4444,#B91C1C)}
-html[data-theme="dark"] .cala-lg .bar{background:linear-gradient(180deg,#FCA5A5,#F87171)}
-.cala-lg.lg-major{color:var(--ca-major)}
-.cala-lg.cat-data{color:var(--ca-data)}
-.cala-lg.cat-earn{color:var(--ca-earn)}
-.cala-lg.cat-event{color:var(--ca-event)}
-.cala-lg.cat-closed{color:var(--ca-closed)}
-.cala-dot{display:inline-block;width:6px;height:6px;border-radius:50%;flex:0 0 auto;background:currentColor}
-.cala-dot.cat-data{background:var(--ca-data)}
-.cala-dot.cat-earn{background:var(--ca-earn)}
-.cala-dot.cat-event{background:var(--ca-event)}
-.cala-dot.cat-closed{background:var(--ca-closed)}
-.cala-next{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 16px;border-bottom:1px solid var(--line-soft);background:var(--paper)}
-html[data-theme="dark"] .cala-next{background:#0D1828}
-.cala-next-lb{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:-.01em;white-space:nowrap}
-.cala-next-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 8px;white-space:nowrap}
-.cala-next-chip em{font-style:normal;font-family:var(--mono);font-size:10px;font-weight:600;color:#fff;background:var(--accent);border-radius:4px;padding:0 4px;line-height:1.65}
-html[data-theme="dark"] .cala-next-chip em{color:#08111F}
-.cala-next-chip b{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink)}
-.cala-body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px}
-.cala-wdh{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.cala-wdh span{font-size:11px;font-weight:800;color:var(--ca-wd);background:var(--ca-wd-bg);border:1px solid var(--ca-wd-bd);border-radius:7px;padding:4px 9px;letter-spacing:.03em;text-align:left}
-.cala-wk{display:flex;flex-direction:column;gap:6px}
-.cala-wkdays{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.cala-day{position:relative;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:8px 8px 9px;display:flex;flex-direction:column;gap:5px;min-width:0;min-height:92px}
-html[data-theme="dark"] .cala-day{background:#0D1828;border-color:#22304A}
-.cala-day.ghost{background:transparent;border-style:dashed;color:var(--muted)}
-.cala-day.ghost .cala-dnum{color:var(--muted);opacity:.55;font-weight:400}
-.cala-glb{margin:auto 0;font-size:10.5px;color:var(--muted);opacity:.75}
-.cala-day.major{background:var(--card);border-color:var(--ca-major-bd);box-shadow:0 8px 18px -14px rgba(185,28,28,.5)}
-html[data-theme="dark"] .cala-day.major{background:var(--card);border-color:rgba(252,165,165,.34);box-shadow:0 8px 18px -14px rgba(248,113,113,.4)}
-.cala-day.major::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#EF4444,#B91C1C)}
-html[data-theme="dark"] .cala-day.major::before{background:linear-gradient(180deg,#FCA5A5,#F87171)}
-.cala-day.today{border-color:rgba(29,78,216,.55);background:linear-gradient(180deg,rgba(29,78,216,.10),rgba(29,78,216,.02) 72%)}
-html[data-theme="dark"] .cala-day.today{background:linear-gradient(180deg,rgba(127,168,255,.16),rgba(127,168,255,.03) 72%);border-color:rgba(127,168,255,.5)}
-.cala-day.past{opacity:.84}
-.cala-dh{display:flex;align-items:center;gap:5px;min-width:0}
-.cala-dnum{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:-.04em;color:var(--ink);line-height:1.1}
-.cala-dwd{font-size:10.5px;font-weight:800;color:var(--ca-wd)}
-.cala-chip{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:600;color:var(--accent);background:rgba(29,78,216,.08);border:1px solid rgba(29,78,216,.18);border-radius:5px;padding:0 5px;line-height:1.65;white-space:nowrap}
-html[data-theme="dark"] .cala-chip{color:#9CC0FF;background:rgba(127,168,255,.12);border-color:rgba(127,168,255,.3)}
-.cala-chip.on{background:var(--accent);border-color:transparent;color:#fff}
-html[data-theme="dark"] .cala-chip.on{background:var(--accent);color:#08111F}
-.cala-chip.done{color:var(--muted);background:var(--line-soft);border-color:var(--line)}
-html[data-theme="dark"] .cala-chip.done{color:var(--muted);background:var(--line-soft);border-color:var(--line)}
-.cala-evs{display:flex;flex-direction:column;gap:3px;min-width:0}
-.cala-ev{display:flex;align-items:flex-start;gap:5px;min-width:0;font-size:11.2px;line-height:1.42;letter-spacing:-.01em;color:var(--ink-2);background:transparent;border-left:2px solid transparent;border-radius:0 6px 6px 0;padding:2px 5px 2px 5px}
-.cala-ev .cala-dot{width:5.5px;height:5.5px;margin-top:4.5px}
-.cala-ev span{min-width:0;overflow-wrap:anywhere}
-.cala-ev.cat-data{color:var(--ca-data);background:var(--ca-data-bg);border-left-color:var(--ca-data-bd)}
-.cala-ev.cat-earn{color:var(--ca-earn);background:var(--ca-earn-bg);border-left-color:var(--ca-earn-bd)}
-.cala-ev.cat-event{color:var(--ca-event);background:var(--ca-event-bg);border-left-color:var(--ca-event-bd)}
-.cala-ev.cat-closed{color:var(--ca-closed);background:var(--ca-closed-bg);border-left-color:var(--ca-closed-bd)}
-.cala-ev.mj{color:var(--ca-major);background:var(--ca-major-bg);border-left-color:var(--ca-major);font-weight:800}
-.cala-we{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 8px;border-radius:9px;background:var(--ca-we-bg);border:1px solid var(--ca-we-bd)}
-.cala-we-lb{font-size:10px;font-weight:800;color:var(--ca-wd);letter-spacing:.06em;padding:2px 7px;border-radius:5px;background:rgba(30,58,95,.10);border:1px solid rgba(30,58,95,.14);white-space:nowrap}
-html[data-theme="dark"] .cala-we-lb{background:rgba(127,168,255,.14);border-color:rgba(127,168,255,.22)}
-.cala-we-chip{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:11.2px;font-weight:700;color:var(--ca-we-tx);background:var(--card);border:1px solid var(--ca-we-bd);border-left:3px solid var(--ca-we-bd);border-radius:7px;padding:2px 8px;min-width:0;white-space:nowrap}
-.cala-we-chip b{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ca-wd)}
-.cala-we-chip span{min-width:0}
-.cala-we-chip .cala-dot{width:6px;height:6px}
-.cala-we-chip.cat-data{color:var(--ca-data);background:var(--ca-data-bg);border-left-color:var(--ca-data)}
-.cala-we-chip.cat-earn{color:var(--ca-earn);background:var(--ca-earn-bg);border-left-color:var(--ca-earn)}
-.cala-we-chip.cat-event{color:var(--ca-event);background:var(--ca-event-bg);border-left-color:var(--ca-event)}
-.cala-we-chip.cat-closed{color:var(--ca-closed);background:var(--ca-closed-bg);border-left-color:var(--ca-closed)}
-.cala-we-chip.today{border-color:rgba(29,78,216,.5);box-shadow:0 0 0 2px rgba(29,78,216,.12)}
-.cala-we-chip em{font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:4px;padding:0 4px;line-height:1.65}
-html[data-theme="dark"] .cala-we-chip em{color:#08111F}
-.cala-foot{padding:9px 16px 11px;border-top:1px solid var(--line-soft);font-size:11.2px;color:var(--muted);line-height:1.62}
-.cala-foot b{color:var(--ink-2);font-weight:700}
-.cala-more{margin-top:2px}
-.cala-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);font-size:12.8px;font-weight:700;color:var(--ink);user-select:none;-webkit-user-select:none}
-.cala-more>summary::-webkit-details-marker{display:none}
-.cala-more>summary::marker{content:""}
-.cala-more>summary:hover{color:var(--accent);border-color:var(--accent)}
-.cala-more>summary em{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted)}
-.cala-more>summary .cal-chev{margin-left:auto}
-.cala-more[open]>summary{margin-bottom:10px}
-@media (max-width:720px){
-  .cala-top{padding:11px 12px;gap:7px}
-  .cala-legend{margin-left:0;width:100%;gap:9px}
-  .cala-next{padding:8px 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent 86%);mask-image:linear-gradient(90deg,#000 86%,transparent 86%)}
-  .cala-next::-webkit-scrollbar{display:none}
-  .cala-next-chip{flex:0 0 auto}
-  .cala-body{padding:10px 10px 12px;gap:8px}
-  .cala-wdh{display:none}
-  .cala-wkdays{grid-template-columns:minmax(0,1fr);gap:6px}
-  .cala-day{flex-direction:row;align-items:flex-start;min-height:0;padding:8px 9px;gap:8px}
-  .cala-day.ghost{display:none}
-  .cala-day.major::before{top:6px;bottom:6px}
-  .cala-dh{flex:0 0 62px;flex-direction:column;align-items:flex-start;gap:2px}
-  .cala-dnum{font-size:14px}
-  .cala-chip{margin-left:0}
-  .cala-evs{flex:1 1 auto;padding-top:1px}
-  .cala-ev{font-size:12.2px}
-  .cala-we{padding:5px 7px}
-  .cala-we-chip{white-space:normal;text-align:left;font-size:11.8px}
-  .cala-foot{padding:8px 12px 10px}
-}
 @media (max-width:1100px){
   .menu a{padding:8px 8px;font-size:13px}
 }
@@ -1882,23 +1750,10 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
         <div class="sec-title">
           <span class="sec-num">06</span>
           <h2>1월 증시 빅이벤트 캘린더</h2>
-          <span class="hint">2027년 1월 · 평일 5칸 + 주말 칩 · 오늘(한국 시간) 기준 D-day 자동</span>
+          <span class="hint">최신 주 먼저 · 지난 주는 눌러서 펼침</span>
         </div>
         <span class="sec-aside">5주 + 그 뒤 · 140건</span>
       </div>
-
-      <div class="cala-head">
-        <h3>📅 2027년 1월 주요 일정</h3>
-        <span class="cala-hsub">평일 5칸 + 주말 칩 · 오늘(한국 시간) 기준 D-day 자동 계산</span>
-      </div>
-      <div id="calaApp"></div>
-
-      <details class="cala-more">
-        <summary>
-          <span>상세 주간 목록 보기</span>
-          <em>5주 + 그 뒤 · 140건 · 주별 아코디언</em>
-          <svg class="cal-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </summary>
 
       <div class="cal">
         <!-- 다섯째 주 & 새해 첫 주 (이번 주 · 펼침) -->
@@ -2352,7 +2207,6 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
         <span>미국·유럽 현지 일정은 한국 시간으로 옮겨 적었고, 옆에 현지 날짜를 함께 적었습니다. 시각이 없는 항목은 발표 시각이 아직 확정되지 않았고, 미래 일정은 변경될 수 있습니다.</span>
       </div>
-      </details>
     </section>
 
     <!-- 07 투자이론 · 쇼츠 아카이브 -->
@@ -3653,102 +3507,5 @@ html[data-theme="dark"] .adm-badge{background:var(--accent);color:#0B1220}
   if(getKey()){ try{localStorage.setItem('stock_stats_is_admin','1');}catch(e){} loadStats(false); }
 })();
 </script>
-<script>
-/* 06 · 2027년 1월 주요 일정 — 시안 A(평일 5칸 + 주말 칩). 오늘·D-day는 접속일(한국 시간, KST) 기준으로 자동 계산한다. */
-(function(){
-  var CAL = {"days": {"1": [{"cat": "closed", "badge": "휴장", "t": "한·미·일·중 신정 휴장(1/1~2)", "src": "idx", "x": "다음 개장 1/4(월)", "d": "한·미·일·중 신정 휴장(1/1~2). 국내 증시는 12/30 폐장 뒤 1/4(월) 개장.", "rel": [], "major": true}, {"cat": "event", "badge": "정책", "t": "1월 시행 법령 164개", "src": "idx", "x": "국내생산세액공제·고배당 분리과세 등", "d": "2027년 1월 시행 법령 164개 — 국내생산세액공제·국가자원안보 특별법·고배당 배당 분리과세·금융투자업규정(전 증권사 유동성 규제)·정보보호 공시 확대·AI 조달 퀵-MAS.", "rel": [{"n": "금융·건설·내수"}, {"n": "보안"}, {"n": "증권"}], "major": false}, {"cat": "event", "badge": "미국·법안", "t": "美 수출통제 현대화법(S.6088) 자동 발효", "src": "idx", "x": "1/1~2 · 대중 AI칩 수출통제", "d": "美 「수출통제 현대화법(S.6088)」 무서명 자동 발효(1/1~2) — 대중 AI칩 수출통제 · 벌금 건당 $37.4만→$120만·공소시효 5→10년·원격접근 최종규칙 60일·MATCH 동맹 장비 통제 90~150일·칩 추적 1년.", "rel": [{"n": "유니온머티리얼"}, {"n": "유니온"}, {"n": "삼성전자"}, {"n": "SK하이닉스"}], "major": false}, {"cat": "data", "badge": "지표", "t": "산업부 2026년 연간·12월 수출입 동향", "src": "idx", "x": "12월 1~20일 수출 789억 달러(+83.5%)", "d": "산업부 2026년 연간·12월 수출입 동향 — 12월 1~20일 수출 789억 달러(+83.5%) 역대 최대 흐름 이어갈지.", "rel": [], "major": false}], "2": [{"cat": "closed", "badge": "휴장", "t": "한·미·일·중 신정 휴장 마지막 날", "src": "idx", "x": "1/1~2 · 다음 개장 1/4(월)", "d": "한·미·일·중 신정 휴장(1/1~2). 국내 증시 다음 개장은 1/4(월) 10시(프리마켓 없음).", "rel": [], "major": true}], "3": [{"cat": "event", "badge": "미국·의회", "t": "제120대 미국 의회 개원", "src": "idx", "x": "FY2027 예산·가상자산 시장구조법·국방수권법", "d": "제120대 미국 의회 개원 — FY2027 예산·가상자산 시장구조법·국방수권법 논의 개시.", "rel": [{"n": "가상자산"}, {"n": "방산"}, {"n": "인프라"}], "major": false}], "4": [{"cat": "event", "badge": "전시", "t": "CES 2027 미디어데이 개막(1/4~5)", "src": "idx", "x": "라스베이거스 · 1/4~5", "d": "CES 2027 미디어데이 개막(1/4~5 · 라스베이거스) — 삼성 「더 퍼스트 룩」 1/5 12:00 KST · LG 월드 프리미어 1/6 01:00 · AMD 1/6 03:00 · 기아 1/6 06:00 · Intel 1/6 08:00 · 웨이모 1/6 11:30.", "rel": [{"n": "LG전자", "c": "066570", "pw": true}, {"n": "두산로보틱스", "c": "454910", "pw": true}, {"n": "레인보우로보틱스", "c": "277810", "pw": true}, {"n": "에스피지", "c": "058610", "pw": true}, {"n": "클로봇", "c": "466100", "pw": true}, {"n": "유일로보틱스", "c": "388720", "pw": true}, {"n": "로보티즈", "c": "108490", "pw": true}], "major": true}, {"cat": "event", "badge": "개장", "t": "국내 증시 새해 첫 거래일", "src": "idx", "x": "10:00 개장 · 프리마켓 없음", "d": "국내 증시 새해 첫 거래일 — 12/30 폐장 뒤 1/4(월) 개장. 10시 개장, 프리마켓 없음(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "data", "badge": "지표", "t": "12월 수출입 동향 · 美 12월 제조업 PMI 확정", "src": "ref", "x": "관세청 · S&P 글로벌", "d": "관세청 12월 수출입 동향, 美 12월 제조업 PMI 확정치(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "5": [{"cat": "event", "badge": "전시", "t": "삼성전자 CES 「더 퍼스트 룩」", "src": "idx", "x": "12:00 KST · AI 가전·전장·피지컬 AI", "d": "12:00 KST 삼성전자 CES 2027 「더 퍼스트 룩」 — AI 가전·전장·피지컬 AI.", "rel": [], "major": true}, {"cat": "data", "badge": "지표", "t": "美 12월 ISM 제조업 · 11월 JOLTS", "src": "ref", "x": "미 동부", "d": "美 12월 ISM 제조업, 11월 JOLTS(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "6": [{"cat": "event", "badge": "전시", "t": "CES 미디어데이 키노트", "src": "idx", "x": "LG 01:00 · AMD 03:00 · 기아 06:00 · Intel 08:00 · 웨이모 11:30", "d": "01:00 LG 월드 프리미어 · 03:00 AMD · 06:00 기아 · 08:00 Intel · 11:30 웨이모 — CES 2027 미디어데이 키노트(한국 시간).", "rel": [{"n": "LG전자"}, {"n": "기아"}, {"n": "로봇"}, {"n": "피지컬AI"}], "major": true}, {"cat": "event", "badge": "전시", "t": "CES 2027 본행사 개막(1/6~9)", "src": "idx", "x": "라스베이거스", "d": "CES 2027 본행사 개막(1/6~9 · 라스베이거스).", "rel": [], "major": true}, {"cat": "data", "badge": "지표", "t": "美 12월 ADP 고용 · 서비스 PMI 확정", "src": "ref", "x": "", "d": "美 12월 ADP 고용, 12월 서비스 PMI 확정치(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "earn", "badge": "실적", "t": "컨스텔레이션 브랜즈(STZ)", "src": "ref", "x": "", "d": "컨스텔레이션 브랜즈 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "7": [{"cat": "event", "badge": "전시", "t": "CES 2027 전시 개막 03:00 KST", "src": "idx", "x": "퀄컴 03:40 · 레노버 10:00", "d": "03:00 KST CES 2027 전시 개막 · 03:40 퀄컴 키노트 · 10:00 레노버 키노트 — 온디바이스 AI·피지컬 AI.", "rel": [], "major": true}, {"cat": "event", "badge": "정책", "t": "과기정통부 「K-Innovation Night」", "src": "idx", "x": "18:00 현지 · 피지컬 AI·휴머노이드", "d": "18:00(현지) 과기정통부 「K-Innovation Night」 — 피지컬 AI·휴머노이드.", "rel": [], "major": false}, {"cat": "data", "badge": "지표", "t": "美 12월 ISM 서비스업 · 신규 실업수당청구", "src": "ref", "x": "", "d": "美 12월 ISM 서비스업, 신규 실업수당청구건수, 미국 챌린저 감원 보고서(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "8": [{"cat": "earn", "badge": "실적", "t": "삼성전자 4Q 잠정실적", "src": "idx", "x": "현지 발표", "d": "삼성전자 2026년 4분기 잠정실적 발표(한화투자증권 1월 캘린더).", "rel": [], "major": true}, {"cat": "event", "badge": "정책", "t": "한은 12월 금융안정회의 의사록 공개", "src": "idx", "x": "은행·부동산", "d": "한국은행 2026년 12월 금융안정회의 의사록 공개.", "rel": [{"n": "은행"}, {"n": "부동산"}], "major": false}, {"cat": "data", "badge": "지표", "t": "美 12월 고용보고서(비농업 +25K)", "src": "ref", "x": "실업률 4.1%", "d": "美 12월 고용보고서 — 비농업 +25K, 실업률 4.1%(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "data", "badge": "지표", "t": "美 1월 미시건대 소비자심리(잠정)", "src": "ref", "x": "", "d": "美 1월 미시건대 소비자심리지수 잠정치(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "event", "badge": "행사", "t": "TSMC 12월 매출", "src": "ref", "x": "", "d": "TSMC 12월 매출 발표(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "9": [{"cat": "event", "badge": "전시", "t": "CES 2027 폐막", "src": "idx", "x": "", "d": "CES 2027 폐막(1/6~9 라스베이거스).", "rel": [], "major": false}, {"cat": "data", "badge": "지표", "t": "中 12월 소비자·생산자물가지수", "src": "ref", "x": "", "d": "중국 12월 소비자·생산자물가지수(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "11": [{"cat": "event", "badge": "행사", "t": "JP모건 헬스케어 컨퍼런스(~1/14)", "src": "ref", "x": "", "d": "JP모건 헬스케어 컨퍼런스(1/11~14, 한화투자증권 1월 캘린더).", "rel": [], "major": false}], "12": [{"cat": "earn", "badge": "실적", "t": "델타항공", "src": "ref", "x": "", "d": "델타항공 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "data", "badge": "지표", "t": "美 12월 NFIB 소기업 낙관지수", "src": "ref", "x": "", "d": "美 12월 NFIB 소기업 낙관지수(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "13": [{"cat": "data", "badge": "지표", "t": "美 12월 소비자물가지수(CPI)", "src": "ref", "x": "", "d": "美 12월 소비자물가지수(CPI)(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "data", "badge": "지표", "t": "12월 수출입물가지수", "src": "ref", "x": "", "d": "12월 수출입물가지수(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "14": [{"cat": "event", "badge": "금리", "t": "한국은행 금통위(2027년 첫 기준금리)", "src": "idx", "x": "통화정책방향 결정", "d": "한국은행 금통위 통화정책방향 결정(2027년 첫 기준금리) — 연결: 은행·금융(신한지주·하나금융지주)·성장주.", "rel": [{"n": "신한지주", "c": "055550", "pw": true}, {"n": "하나금융지주", "c": "086790", "pw": true}], "major": true}, {"cat": "data", "badge": "지표", "t": "美 12월 생산자물가지수(PPI)", "src": "ref", "x": "", "d": "美 12월 생산자물가지수(PPI)(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "earn", "badge": "실적", "t": "JP모건·모건스탠리·웰스파고·씨티·TSMC", "src": "ref", "x": "", "d": "JP모건, 모건스탠리, 웰스파고, 씨티그룹, TSMC 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "event", "badge": "행사", "t": "KOSPI200 옵션 만기", "src": "ref", "x": "", "d": "KOSPI200 옵션 만기(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "15": [{"cat": "data", "badge": "지표", "t": "美 12월 소매판매·산업생산", "src": "ref", "x": "", "d": "美 12월 소매판매·산업생산(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "data", "badge": "지표", "t": "1월 뉴욕 연은 제조업지수", "src": "ref", "x": "", "d": "1월 뉴욕 연은 제조업지수(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "earn", "badge": "실적", "t": "뱅크오브아메리카·블랙록·BNY멜론·유나이티드헬스·PNC", "src": "ref", "x": "", "d": "뱅크오브아메리카, 블랙록, BNY멜론, 유나이티드헬스, PNC 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "18": [{"cat": "closed", "badge": "휴장", "t": "미국 증시 휴장(마틴 루터 킹 데이)", "src": "ref", "x": "", "d": "미국 증시 휴장(마틴 루터 킹 데이)(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "event", "badge": "정책", "t": "한은국제망 가동·외환거래규정 개정", "src": "idx", "x": "MSCI 선진국지수 편입 추진", "d": "한국은행·재정경제부 「한은국제망」 정식 가동 및 외환거래규정 개정 연계(MSCI 선진국지수 편입 추진).", "rel": [{"n": "증권"}, {"n": "은행"}], "major": false}, {"cat": "event", "badge": "국제", "t": "세계경제포럼 다보스 연차총회(1/18~22)", "src": "idx", "x": "지정학·에너지·AI", "d": "세계경제포럼 다보스 연차총회(1/18~22) — 연결: 지정학·에너지·AI.", "rel": [{"n": "지정학"}, {"n": "에너지"}, {"n": "AI"}], "major": false}, {"cat": "data", "badge": "지표", "t": "中 4분기 GDP·12월 산업생산·소매판매", "src": "ref", "x": "", "d": "중국 4분기 GDP, 12월 산업생산·소매판매(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "event", "badge": "행사", "t": "美 GENIUS Act 시행 · NXT 프리마켓 시가 단일가매매", "src": "ref", "x": "", "d": "美 GENIUS Act 시행 · NXT 프리마켓 시가 단일가매매 도입(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "19": [{"cat": "earn", "badge": "실적", "t": "골드만삭스", "src": "ref", "x": "", "d": "골드만삭스 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "20": [{"cat": "data", "badge": "지표", "t": "中 LPR 금리 결정", "src": "ref", "x": "", "d": "중국 LPR 금리 결정(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "earn", "badge": "실적", "t": "유나이티드항공·3M·트루이스트", "src": "ref", "x": "", "d": "유나이티드항공, 3M, 트루이스트 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "21": [{"cat": "data", "badge": "지표", "t": "韓 4분기 GDP(속보)", "src": "ref", "x": "", "d": "한국 4분기 GDP 속보치(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "data", "badge": "지표", "t": "美 1월 필라델피아 연은 제조업지수", "src": "ref", "x": "", "d": "美 1월 필라델피아 연은 제조업지수(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "earn", "badge": "실적", "t": "넷플릭스·GE에어로스페이스·찰스슈왑", "src": "ref", "x": "", "d": "넷플릭스, GE에어로스페이스, 찰스슈왑 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "22": [{"cat": "event", "badge": "금리", "t": "BOJ 금리 결정", "src": "ref", "x": "", "d": "일본은행(BOJ) 금리 결정(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "data", "badge": "지표", "t": "1월 S&P 글로벌 PMI(예비)·미시건대 확정", "src": "ref", "x": "", "d": "1월 S&P 글로벌 PMI 예비치, 미시건대 소비자심리 확정치(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "earn", "badge": "실적", "t": "인텔·P&G·애보트·인튜이티브서지컬·프리포트맥모란", "src": "ref", "x": "", "d": "인텔, P&G, 애보트, 인튜이티브 서지컬, 프리포트맥모란 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "25": [{"cat": "event", "badge": "정책", "t": "상호저축은행법 시행령 입법예고 마감", "src": "idx", "x": "DSR 연소득 산정 개편 시행(예정)", "d": "금융위·금감원 「상호저축은행법 시행령」 입법예고 마감 · DSR 연소득 산정 개편 시행(예정).", "rel": [{"n": "은행"}, {"n": "저축은행"}, {"n": "건설"}], "major": false}, {"cat": "event", "badge": "통상", "t": "미 USTR Section 301 관세 공청회 개시", "src": "idx", "x": "10:00 ET", "d": "미 USTR 대중국 등 Section 301 관세 제안 공청회 개시(10:00 ET).", "rel": [{"n": "제조"}, {"n": "항공우주"}, {"n": "무역민감주"}], "major": false}, {"cat": "earn", "badge": "실적", "t": "베이커휴즈", "src": "ref", "x": "", "d": "베이커휴즈 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "26": [{"cat": "event", "badge": "금리", "t": "美 연준 FOMC(1/26~27)", "src": "idx", "x": "한국 1/28 04:00 발표", "d": "미 연준 FOMC(2027년 첫 회의, 한국 1/28 04:00 발표) — 연결: 금리 민감주·달러.", "rel": [{"n": "금리 민감주"}, {"n": "달러"}], "major": true}, {"cat": "data", "badge": "지표", "t": "1월 컨퍼런스보드 소비자신뢰지수", "src": "ref", "x": "", "d": "1월 컨퍼런스보드 소비자신뢰지수(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "earn", "badge": "실적", "t": "J&J·UPS·할리버튼·노스롭그루먼·캐피털원", "src": "ref", "x": "", "d": "J&J, UPS, 할리버튼, 노스롭그루먼, 캐피털원 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "27": [{"cat": "event", "badge": "금리", "t": "FOMC 둘째 날(결과 1/28 04:00)", "src": "idx", "x": "", "d": "미 연준 FOMC 2일차 — 결과는 한국 1/28 04:00 발표.", "rel": [], "major": true}, {"cat": "event", "badge": "컨퍼런스", "t": "美 FDA Scientific Computing Days", "src": "idx", "x": "1/27~28 · Anthropic·DeepMind·AWS", "d": "美 FDA 제14회 Scientific Computing Days(1/27~28 · Anthropic·DeepMind·AWS 키노트, AI/SI 신약·바이오 심사) — 연결: AI신약·바이오·의료AI.", "rel": [{"n": "AI신약"}, {"n": "바이오"}, {"n": "의료AI"}], "major": false}, {"cat": "data", "badge": "지표", "t": "美 12월 내구재주문(잠정)", "src": "ref", "x": "", "d": "美 12월 내구재주문 잠정치(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "earn", "badge": "실적", "t": "ASML·AT&T·보잉·RTX·텍사스인스트루먼트", "src": "ref", "x": "", "d": "ASML, AT&T, 보잉, RTX, 텍사스인스트루먼트 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "28": [{"cat": "event", "badge": "금리", "t": "04:00 FOMC 결과 발표", "src": "idx", "x": "한국 시간", "d": "미 연준 FOMC 결과(한국 1/28 04:00 발표) — 금리 민감주·달러 변수.", "rel": [{"n": "금리 민감주"}, {"n": "달러"}], "major": true}, {"cat": "event", "badge": "정책", "t": "중대재해 예방 포상금 제도 시행", "src": "idx", "x": "", "d": "고용노동부 중대재해 예방 포상금 제도 시행(「안전한일터위원회」 1월 중 출범).", "rel": [{"n": "건설"}, {"n": "산업안전"}, {"n": "중공업"}], "major": false}, {"cat": "data", "badge": "지표", "t": "美 4분기 GDP(속보)·12월 PCE", "src": "ref", "x": "", "d": "美 4분기 GDP 속보치, 12월 PCE(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "data", "badge": "지표", "t": "韓 1월 기업경기조사", "src": "ref", "x": "", "d": "한국 1월 기업경기조사(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "earn", "badge": "실적", "t": "마이크로소프트·메타·테슬라·램리서치·IBM", "src": "ref", "x": "", "d": "마이크로소프트, 메타, 테슬라, 램리서치, IBM 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "29": [{"cat": "earn", "badge": "실적", "t": "애플", "src": "ref", "x": "", "d": "애플 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}, {"cat": "earn", "badge": "실적", "t": "비자·마스터카드·엑슨모빌·셰브론", "src": "ref", "x": "", "d": "비자, 마스터카드, 엑슨모빌, 셰브론 실적(한화투자증권 1월 캘린더).", "rel": [], "major": false}], "31": [{"cat": "data", "badge": "지표", "t": "中 1월 제조업·비제조업 PMI", "src": "ref", "x": "", "d": "중국 1월 제조업·비제조업 PMI(한화투자증권 1월 캘린더).", "rel": [], "major": false}]}, "memos": {"2": "신정 연휴 마지막 날. 국내 증시는 1/4(월) 개장이자 CES 2027 미디어데이 개막일(1/4~5)이다. 1/1 자동 발효된 美 수출통제 현대화법(S.6088)과 1월 시행 법령 164개가 첫 거래일 재료.", "4": "CES 2027 미디어데이 개막(1/4~5) + 국내 증시 새해 첫 거래일. 정책일정주 7종(LG전자·두산로보틱스·레인보우로보틱스·에스피지·클로봇·유일로보틱스·로보티즈)이 CES 개막 D-day에 몰려 있다. 삼성 「더 퍼스트 룩」은 1/5 12:00 KST.", "5": "삼성전자 「더 퍼스트 룩」 12:00 KST · CES 미디어데이 마지막 날(1/4~5).", "6": "CES 2027 본행사 개막(1/6~9). LG 월드 프리미어 01:00 · AMD 03:00 · 기아 06:00 · Intel 08:00 · 웨이모 11:30 KST.", "7": "CES 2027 전시 개막 03:00 KST(퀄컴 03:40 · 레노버 10:00). 과기정통부 K-Innovation Night 18:00(현지).", "8": "삼성전자 4Q 잠정실적 + 美 12월 고용보고서(비농업 +25K·실업률 4.1%) + 한은 금융안정회의 의사록이 겹치는 날.", "14": "2027년 첫 금통위. 정책일정주 신한지주·하나금융지주 추적 대상. 같은 날 KOSPI200 옵션 만기.", "18": "미국 증시 휴장(마틴 루터 킹 데이). 다보스 연차총회 개막(1/18~22), 한은국제망 정식 가동.", "26": "미 연준 FOMC 1일차(1/26~27). 결과는 한국 1/28 04:00 발표 — 금리 민감주·달러 변수.", "28": "04:00 FOMC 결과 + 美 4분기 GDP(속보)·12월 PCE + 마이크로소프트·메타·테슬라 실적이 겹치는 빅데이."}, "next": [[4, "CES 2027 미디어데이 개막"], [6, "CES 2027 본행사 개막"], [7, "CES 2027 전시 개막"], [8, "삼성전자 4Q 잠정실적"], [14, "한국은행 금통위"], [26, "美 연준 FOMC(1/26~27)"], [28, "04:00 FOMC 결과·GDP·PCE"]], "today": 2};
-  var DOW = ['일','월','화','수','목','금','토'];
-  var YE = 2027, MO = 1;               // 2027년 1월
-  var DAY = 86400000;
-  // 한국 시간(KST = UTC+9) 기준 오늘 — 브라우저 시간대와 무관하게 계산
-  var kn = new Date(Date.now() + 9 * 3600 * 1000);
-  var ty = kn.getUTCFullYear(), tm = kn.getUTCMonth() + 1, td = kn.getUTCDate(), tdow = kn.getUTCDay();
-  function serial(y, m, d){ return Math.floor(Date.UTC(y, m - 1, d) / DAY); }
-  function diff(y, m, d){ return serial(y, m, d) - serial(ty, tm, td); }
-  var days = CAL.days || {};
-  function evsOf(d){ return days[String(d)] || []; }
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function cellHtml(dt){
-    var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
-    var inMonth = (y === YE && m === MO);
-    var label = (m === MO ? 1 : 12) + '/' + d;
-    if(!inMonth){
-      return '<div class="cala-day ghost"><div class="cala-dh"><span class="cala-dnum">' + label + '</span></div><span class="cala-glb">' + (m === MO ? '' : '12월') + '</span></div>';
-    }
-    var ev = evsOf(d);
-    var n = diff(y, m, d);
-    var cls = ['cala-day'];
-    if(n === 0) cls.push('today');
-    if(n < 0) cls.push('past');
-    if(ev.some(function(e){ return e.major; })) cls.push('major');
-    var chip = n === 0 ? '<span class="cala-chip on">오늘</span>' : (n < 0 ? '<span class="cala-chip done">완료</span>' : '<span class="cala-chip">D-' + n + '</span>');
-    var items = ev.map(function(e){
-      return '<div class="cala-ev cat-' + e.cat + (e.major ? ' mj' : '') + '" title="' + esc(e.d) + '"><i class="cala-dot cat-' + e.cat + '"></i><span>' + esc(e.t) + '</span></div>';
-    }).join('');
-    return '<div class="' + cls.join(' ') + '">' +
-      '<div class="cala-dh"><span class="cala-dnum">' + label + '</span><span class="cala-dwd">' + DOW[dt.getUTCDay()] + '</span>' + chip + '</div>' +
-      (items ? '<div class="cala-evs">' + items + '</div>' : '') +
-    '</div>';
-  }
-
-  function weStrip(sat, sun){
-    var chips = [];
-    [sat, sun].forEach(function(dt){
-      var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
-      if(!(y === YE && m === MO)) return;
-      var n = diff(y, m, d);
-      evsOf(d).forEach(function(e){
-        var cls = 'cala-we-chip cat-' + e.cat + (n === 0 ? ' today' : '');
-        chips.push('<span class="' + cls + '" title="' + esc(e.d) + '"><b>1/' + d + ' ' + DOW[dt.getUTCDay()] + '</b>' +
-          (n === 0 ? '<em>오늘</em>' : '') + '<i class="cala-dot cat-' + e.cat + '"></i><span>' + esc(e.t) + '</span></span>');
-      });
-    });
-    if(!chips.length) return '';
-    return '<div class="cala-we"><span class="cala-we-lb">주말</span>' + chips.join('') + '</div>';
-  }
-
-  var weeks = [];
-  var cur = Date.UTC(2026, 11, 28);   // 월요일 시작
-  var end = Date.UTC(YE, MO, 1);      // 2027-02-01 (다음 달 1일)
-  while(cur < end){
-    var row = [];
-    for(var i = 0; i < 5; i++){ row.push(new Date(cur + i * DAY)); }
-    var sat = new Date(cur + 5 * DAY), sun = new Date(cur + 6 * DAY);
-    cur += 7 * DAY;
-    weeks.push({row: row, sat: sat, sun: sun});
-  }
-
-  var nexts = (CAL.next || []).filter(function(it){ return diff(YE, MO, it[0]) >= 0; }).slice(0, 5).map(function(it){
-    var d = it[0], n = diff(YE, MO, d);
-    return '<span class="cala-next-chip"><em>' + (n === 0 ? '오늘' : 'D-' + n) + '</em><b>1/' + d + '</b>' + esc(it[1]) + '</span>';
-  }).join('');
-
-  var app = document.getElementById('calaApp');
-  if(!app) return;
-  var html = '<div class="cala" data-month="2027-01">';
-  html += '<div class="cala-top">' +
-      '<div class="cala-month"><b>2027년 1월</b><span>월~금 5칸 달력 · 주말은 아래 칩</span></div>' +
-      '<span class="cala-today"><i></i>오늘 ' + tm + '/' + td + ' (' + DOW[tdow] + ')</span>' +
-      '<div class="cala-legend">' +
-        '<span class="cala-lg lg-major"><i class="bar"></i>핵심 일정</span>' +
-        '<span class="cala-lg cat-data"><i class="cala-dot cat-data"></i>지표</span>' +
-        '<span class="cala-lg cat-earn"><i class="cala-dot cat-earn"></i>실적</span>' +
-        '<span class="cala-lg cat-event"><i class="cala-dot cat-event"></i>정책·행사</span>' +
-        '<span class="cala-lg cat-closed"><i class="cala-dot cat-closed"></i>휴장</span>' +
-      '</div>' +
-    '</div>';
-  if(nexts) html += '<div class="cala-next"><span class="cala-next-lb">다음 빅이벤트</span>' + nexts + '</div>';
-  html += '<div class="cala-body">';
-  html += '<div class="cala-wdh"><span>월요일</span><span>화요일</span><span>수요일</span><span>목요일</span><span>금요일</span></div>';
-  weeks.forEach(function(w){
-    html += '<div class="cala-wk"><div class="cala-wkdays">' + w.row.map(cellHtml).join('') + '</div>' + weStrip(w.sat, w.sun) + '</div>';
-  });
-  html += '</div>';
-  html += '<div class="cala-foot">일정은 기존 <b>06 캘린더</b>의 2027년 1월 항목을 기본으로, 빠진 날은 <b>한화투자증권 1월 캘린더</b> 참고로 보완했습니다. 색은 지표(파랑)·실적(초록)·정책·행사(주황)·휴장(로즈), <b>붉은 굵게</b>는 핵심 빅이벤트입니다. 오늘과 D-day는 접속일(한국 시간) 기준으로 자동 계산됩니다.</div>';
-  html += '</div>';
-  app.innerHTML = html;
-})();
-</script>
-
 </body>
 </html>
